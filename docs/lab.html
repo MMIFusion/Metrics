@@ -12,19 +12,23 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preload" href="assets/fonts/skylens.woff2?v=a7bfbc5c7255" as="font" type="font/woff2" crossorigin>
   <title>在线计算 · MMIF Metrics</title>
-  <link rel="stylesheet" href="assets/common.css?v=fd64b399ccfe">
-  <link rel="stylesheet" href="assets/home.css?v=4640ac48f108">
+  <script src="assets/appearance.js?v=9ad1e2f68c9b"></script>
+  <link rel="stylesheet" href="assets/common.css?v=1cb469057299">
+  <link rel="stylesheet" href="assets/home.css?v=562225058fe4">
   <script defer src="assets/catalog.js?v=83b3e637b42d"></script>
   <script defer src="assets/papers.js?v=1c231395f37b"></script>
-  <script defer src="assets/nav.js?v=bb960de4bf85"></script>
+  <script defer src="assets/nav.js?v=1411019fa4d1"></script>
   <script defer src="assets/home.js?v=5b2e7885016f"></script>
   <script defer src="assets/compare.js?v=798c3878c245"></script>
   <link rel="stylesheet" href="assets/compare.css?v=fe03b8a0d012">
   <link rel="stylesheet" href="assets/metric-lab.css?v=fdcaf53f2cc5">
   <link rel="stylesheet" href="assets/bench.css?v=2139ce136c46">
+  <script defer src="assets/inspect.js?v=5c3da5797b73"></script>
+  <link rel="stylesheet" href="assets/inspect.css?v=b6c17d83d171">
   <script defer src="assets/bench.js?v=f0b3f99bfc1c"></script>
-  <script defer src="assets/metric-lab.js?v=f9e76d060c77"></script>
+  <script defer src="assets/metric-lab.js?v=9f638524dd45"></script>
   <noscript><style>.metric-lab {display:none}</style></noscript>
+  <link rel="stylesheet" href="assets/appearance.css?v=296c41dcf687">
 </head>
 <body class="calculator-page">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -38,6 +42,20 @@
     </nav>
     <div class="external">
       <a class="portal" href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站 <svg class="ico i-external" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+      <button class="appearance" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="moon" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+    <path fill="#1b3658" d="M6 2h5v2H9v5h2v2h2v1h4v-1h2v3h-2v2h-2v2H6v-1H4v-2H2v-3H1V8h1V6h1V4h3z"/>
+    <path fill="#ffca58" d="M6 4h1v6h2v2h2v2h4v1h-2v1H6v-1H5v-2H4v-1H3V8h1V6h2z"/>
+    <path fill="#fff1a7" d="M5 7h1v4H5zM6 5h1v2H6zM7 12h2v1H7z"/>
+    <path fill="#4679d6" d="M14 1h2v2h2v2h-2v2h-2V5h-2V3h2zM17 8h2v2h-2z"/>
+  </svg>
+  <svg class="sun" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+    <path fill="#ffcf6a" d="M9 0h2v3H9zm0 17h2v3H9zM0 9h3v2H0zm17 0h3v2h-3zM3 3h2v2H3zm12 0h2v2h-2zM3 15h2v2H3zm12 0h2v2h-2z"/>
+    <path fill="#ff954e" d="M8 4h4v1h2v2h1v1h1v4h-1v1h-1v2h-2v1H8v-1H6v-2H5v-1H4V8h1V7h1V5h2z"/>
+    <path fill="#ffe488" d="M8 5h4v2h2v5h-2v2H8v-1H6V8h1V7h1z"/>
+    <path fill="#fff" d="M8 7h2v2H8zm-1 2h1v2H7z"/>
+  </svg>
+</button>
       <a class="follow" href="https://mmifusion.github.io/about.html#connect" data-dialog="wechat-dialog" aria-controls="wechat-dialog" aria-haspopup="dialog" aria-label="关注公众号"><svg class="pixel-chat" aria-hidden="true" viewBox="0 0 24 22" shape-rendering="crispEdges"><path fill="#163c47" d="M5 1h9v1h2v2h2v3h3v1h2v2h1v7h-2v1h-1v3h-3v-1h-6v-1h-2v-2H8v-2H7v1H5v2H2v-5H1v-2H0V6h1V4h2V2h2z"/><path fill="#26c07b" d="M5 3h9v1h2v3h-4v1h-2v2H8v3H6v1H4v-2H3v-2H2V6h1V5h2z"/><path fill="white" d="M5 6h2v2H5zm6 0h2v2h-2zm2 3h7v1h1v1h1v5h-2v2h-2v-1h-6v-1h-2v-5h2v-1h1z"/><path fill="#163c47" d="M13 12h2v2h-2zm5 0h2v2h-2z"/></svg><span>关注公众号</span></a>
       <a class="github" aria-label="访问 GitHub 仓库" href="https://github.com/MMIFusion/Metrics" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.22c-3.34.73-4.04-1.42-4.04-1.42-.54-1.4-1.33-1.76-1.33-1.76-1.09-.74.09-.74.09-.74 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.98.1-.78.41-1.31.76-1.61-2.66-.31-5.46-1.34-5.46-5.94 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.24 1.94-.54 4.04-.54 5.99 0 2.29-1.56 3.29-1.24 3.29-1.24.66 1.66.25 2.88.12 3.19a4.68 4.68 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.48 5.93.43.37.82 1.1.82 2.22v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> GitHub</a>
     </div>
@@ -931,7 +949,20 @@
   }
 }
       </script>
-      <header class="measure-head">
+      <header class="measure-head"><button class="appearance" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="moon" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+    <path fill="#1b3658" d="M6 2h5v2H9v5h2v2h2v1h4v-1h2v3h-2v2h-2v2H6v-1H4v-2H2v-3H1V8h1V6h1V4h3z"/>
+    <path fill="#ffca58" d="M6 4h1v6h2v2h2v2h4v1h-2v1H6v-1H5v-2H4v-1H3V8h1V6h2z"/>
+    <path fill="#fff1a7" d="M5 7h1v4H5zM6 5h1v2H6zM7 12h2v1H7z"/>
+    <path fill="#4679d6" d="M14 1h2v2h2v2h-2v2h-2V5h-2V3h2zM17 8h2v2h-2z"/>
+  </svg>
+  <svg class="sun" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+    <path fill="#ffcf6a" d="M9 0h2v3H9zm0 17h2v3H9zM0 9h3v2H0zm17 0h3v2h-3zM3 3h2v2H3zm12 0h2v2h-2zM3 15h2v2H3zm12 0h2v2h-2z"/>
+    <path fill="#ff954e" d="M8 4h4v1h2v2h1v1h1v4h-1v1h-1v2h-2v1H8v-1H6v-2H5v-1H4V8h1V7h1V5h2z"/>
+    <path fill="#ffe488" d="M8 5h4v2h2v5h-2v2H8v-1H6V8h1V7h1z"/>
+    <path fill="#fff" d="M8 7h2v2H8zm-1 2h1v2H7z"/>
+  </svg>
+</button>
         <div><h1><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/badges.svg#camera"/></svg>在线计算</h1><p>选择示例或本地图像，计算在浏览器内完成，图像不会上传。</p></div>
         <a href="#metric-guide">查看指标目录 ↓</a>
       </header>
@@ -941,7 +972,7 @@
         <div class="measure-source" data-source="ir"><button type="button" class="measure-frame" data-enlarge="ir" disabled aria-label="放大输入 IR" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 IR</strong><span data-image-name>待选择</span></div><div class="file-line"><label class="measure-file">选择图片<input id="metric-file-ir" type="file" data-metric-file="ir" aria-label="选择输入 IR" accept="image/png,image/jpeg,image/webp,image/bmp"></label><small class="dimensions"></small></div></div>
         <div class="measure-source" data-source="vis"><button type="button" class="measure-frame" data-enlarge="vis" disabled aria-label="放大输入 VIS" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 VIS</strong><span data-image-name>待选择</span></div><div class="file-line"><label class="measure-file">选择图片<input id="metric-file-vis" type="file" data-metric-file="vis" aria-label="选择输入 VIS" accept="image/png,image/jpeg,image/webp,image/bmp"></label><small class="dimensions"></small></div></div>
         <div class="measure-source" data-source="fused"><button type="button" class="measure-frame" data-enlarge="fused" disabled aria-label="放大融合图 F" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>融合图 F</strong><span data-image-name>待选择</span></div><div class="file-line"><label class="measure-file">选择图片<input id="metric-file" type="file" data-metric-file="fused" aria-label="选择融合图 F" accept="image/png,image/jpeg,image/webp,image/bmp"></label><small class="dimensions"></small></div></div></div>
-      <p class="measure-hint" id="metric-hint">红外、可见光、融合图需配准且尺寸相同。每张最多 400 万像素。</p>
+      <div class="measure-footnote"><p class="measure-hint" id="metric-hint">红外、可见光、融合图需配准且尺寸相同。每张最多 400 万像素。</p><button id="inspect-open" aria-haspopup="dialog" aria-controls="inspector" disabled><svg class="ico i-search" aria-hidden="true" viewBox="0 0 20 20"><path d="M15.2 8.6a6.6 6.6 0 1 1-13.2 0 6.6 6.6 0 1 1 13.2 0M13.3 13.3l4.6 4.6"/></svg>局部观察</button></div>
       <section class="score-summary" aria-labelledby="summary-title">
  <div class="summary-title">
    <div>
@@ -1391,6 +1422,39 @@
     </div>
   </div>
 </dialog>
+<dialog id="inspector" aria-labelledby="inspect-title" aria-describedby="inspect-help">
+  <div class="dialog-head">
+    <h2 id="inspect-title"><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/badges.svg#focus"/></svg>局部观察</h2>
+    <button data-dismiss-inspector aria-label="关闭局部观察" autofocus><svg class="ico i-close" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5"/></svg></button>
+  </div>
+  <div class="inspect-body">
+    <div class="region-controls">
+      <label>选区边长<select id="region-size"></select></label>
+      <label>X<input id="region-x" type="number" aria-label="选区左上角 X 坐标" min="0" step="1" inputmode="numeric"></label>
+      <label>Y<input id="region-y" type="number" aria-label="选区左上角 Y 坐标" min="0" step="1" inputmode="numeric"></label>
+      <button id="center-view" title="将选区放回图像中心">居中</button>
+      <span id="region-size-label"></span>
+    </div>
+    <p id="inspect-help">在原图中拖动选区，点放大图读取像素。方向键可微调。X、Y 为选区左上角坐标，从 0 开始。</p>
+    <div id="regions"></div>
+    <div class="inspect-info">
+      <p id="pixel-caption"></p>
+      <button id="inspect-run"><svg class="ico i-calculator" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2h12v16H4z M7 5h6v3H7z M7 11h.3M10 11h.3M13 11h.3M7 14h.3M10 14h.3M13 14h.3"/></svg>计算选区</button>
+    </div>
+    <div id="inspect-message" role="status"></div>
+    <section id="local-report" hidden>
+      <div class="local-title">
+        <h3>整图与选区</h3>
+        <label class="mini-search"><svg class="ico i-search" aria-hidden="true" viewBox="0 0 20 20"><path d="M15.2 8.6a6.6 6.6 0 1 1-13.2 0 6.6 6.6 0 1 1 13.2 0M13.3 13.3l4.6 4.6"/></svg><input id="region-query" type="search" aria-label="搜索选区指标" placeholder="查找选区得分"></label>
+        <button id="region-export"><svg class="ico i-export" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出 CSV</button>
+      </div>
+      <p>两组结果采用相同算法，选区只取原始像素。裁剪会改变边界和有效窗口数量，局部分数不能替代整图得分。</p>
+      <div id="local-table" tabindex="0" aria-label="整图与选区指标得分">
+        <table><thead><tr><th>指标</th><th>整图</th><th>选区</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+  </div>
+</dialog>
 <footer class="end">
   <div class="wrap">
     <a href="https://mmifusion.github.io/" class="byline"><img src="assets/community.png" width="27" height="27" alt=""> 公众号「多模态信息融合」</a>
@@ -1404,7 +1468,9 @@
   <div class="dialog-body">
     <h3>单图和双源融合怎么选？</h3>
     <p>评估一张图的亮度、纹理或清晰度，选<a href="lab.html?mode=single&amp;sample=custom">单图指标</a>。要比较融合图保留了多少源图的信息，选<a href="lab.html?sample=custom">双源融合</a>。红外图 A、可见光图 B 与融合图 F 需配准且尺寸相同。</p>
-    <p>图像只在浏览器内处理。单图最多 1600 万像素，双源模式每张最多 400 万像素。输入统一转为 8 位灰度，透明像素先与白色背景合成。部分指标另有窗口或尺寸限制。</p>
+    <p>图像只在浏览器内处理。单图最多 1600 万像素，双源模式每张最多 400 万像素。计算采用浏览器解码后的像素，统一转为 8 位灰度，透明区域按白底合成。半透明像素经过浏览器处理后可能出现舍入差异。部分指标另有窗口或尺寸限制。</p>
+    <h3>如何查看原图中的局部细节？</h3>
+    <p>在计算台点击“局部观察”，拖动任一原图的方框，三张图的选区会同步移动。可指定左上角坐标与边长，再点击“计算选区”。导出的 CSV 同时记录原图尺寸、选区位置和两组得分。</p>
     <h3>如何对比不同融合方法？</h3>
     <p>在计算台选好同一场景的两张源图和一张融合图。得到分数后点击“方法对比”，再选择其他方法的融合图。源图保持不变，仅替换参与比较的融合图。内置 TNO 示例也会显示均值、最大值等基线结果。</p>
     <p>比较多幅图像时，工具会核对尺寸。场景是否匹配、图像是否完成配准，需要结合图像内容判断。可编辑表头中的方法名。CSV 始终保留原始数值，复制表格则按所选精度和差值模式输出。LaTeX 表格按每组最多 8 项排版，使用 <code>graphicx</code> 宏包，中文方法名需使用支持中文的编译环境。切换输入或刷新页面会清空对比记录。</p>

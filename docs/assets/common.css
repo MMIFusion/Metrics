@@ -119,7 +119,7 @@ kbd {font: 550 .9em/1 var(--mono); color:#526582; border:1px solid #d6e0ed; padd
 .follow:hover {background:#cbf6e3}
 .follow:active{transform:translateY(2px);box-shadow:none}
 .wechat-dialog {width:min(582px,calc(100% - 28px)); max-width:none; max-height:calc(100dvh - 32px); background:white; color:var(--ink); padding:0; border:2px solid var(--ink); border-radius:14px; box-shadow:0 5px var(--ink),0 22px 65px #102b5485; overscroll-behavior:contain}
-.wechat-banner {position:relative; display:flex; align-items:center; min-height:134px; padding:0 26px 14px; background:#cbe6ff url('observatory.webp') center 50%/cover no-repeat; border-bottom:1px solid #bbd3ed}
+.wechat-banner {position:relative; display:flex; align-items:center; min-height:134px; padding:0 26px 14px; background:#cbe6ff var(--landscape) center 50%/cover no-repeat; border-bottom:1px solid #bbd3ed}
 .wechat-banner .overline {font-size:11px; margin-bottom:10px}
 .wechat-banner h2 {font:400 32px/1.1 var(--pixel); text-shadow:0 2px #f6fdff}
 .wechat-banner button {position:absolute; right:12px; top:12px; display:grid; place-items:center; background:#fff; border:1px solid var(--ink); border-radius:6px; box-shadow:0 2px var(--ink); width:32px; height:32px}

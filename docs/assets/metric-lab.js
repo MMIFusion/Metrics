@@ -261,6 +261,7 @@
   function clearResults() {
     latest=null;
     board.reset(mode);
+    inspector.reset();
     $('#reset-inputs').hidden=example!=='custom';
     exporter.disabled=true;info.textContent='';
     pairs.hidden=true;pairExport.disabled=true;pairs.querySelector('tbody').replaceChildren();
@@ -505,6 +506,7 @@
       $('#metric-retry').hidden=!modelUnavailable;
       latest={mode,example,method:methodField.hidden?'':methodSelect.value,width:w,height:h,inputs:Object.fromEntries(slots.map(key=>[key,inputName(example,key)])),values,bySource,skipped};
       board.attach(latest);
+      inspector.attach(latest,inputs);
       if(mode==='fusion')showSourceRows(latest);
       exporter.disabled=false;
       const missing=fields.filter(([,k])=>values[k]===null && !skipped.has(k)).length;
@@ -542,7 +544,7 @@
       new Option(sampleName('custom'),'custom'));
     example=selected[mode]||'farm';select.value=example;syncMethod();
     const count=all('[data-result-group="'+mode+'"]').length;
-    $('#metric-hint').textContent=single?'每张最多 1600 万像素。选择图片后自动计算 '+count+' 项指标。':'三张图需完成配准，宽高一致。每张最多 400 万像素，选齐后计算 '+count+' 项融合对照指标，同时报告融合图的 '+fusedStats.querySelectorAll('.measure-value').length+' 项单图统计。';
+    $('#metric-hint').textContent=single?'每张最多 1600 万像素。选择图片后自动计算 '+count+' 项指标。':'每张最多 400 万像素，三图需配准且尺寸一致。计算 '+count+' 项融合指标，另附融合图的 4 项单图统计。';
     if(startCalculation) run();
   }
   all('[data-metric-mode]').forEach(button=>button.addEventListener('click',()=>{
@@ -663,6 +665,15 @@
   function filteredIds(){
     return resultCards(mode).filter(el=>!el.closest('[hidden]')).map(el=>el.dataset.metricId);
   }
+  async function evaluateArea(frames,size,signal,onPartial){
+    await loadEngine(true);
+    if(signal.aborted)throw Error('已停止');
+    const skipped=new Set();
+    markLimits(frames.length===1?'single':'fusion',size,size,skipped);
+    const values=await calculate(frames,size,size,signal,onPartial,{});
+    return {values,skipped};
+  }
+  const inspector=createInspector({evaluateArea,downloadCSV,safe,resultValue});
   const board=createBench({builtInResults,methodChoices,methods,decodeFile,evaluateNext,downloadCSV,safe,resultValue,filteredIds});
   document.addEventListener('metrics:saved',()=>{if(latest)board.updateSummary()});
   // Bookmarks to a formula can open without fetching the engine and sample images.
