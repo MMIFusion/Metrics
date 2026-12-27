@@ -38,6 +38,7 @@ function showAccount(id) {
 }
 for (const button of accounts) button.addEventListener('click',()=>showAccount(button.getAttribute('aria-controls')));
 $id('copy-contact').addEventListener('click',()=>copyText($id('wechat-id').textContent,'已复制交流微信号'));
+const boundDialogs = new Set();
 for (const button of document.querySelectorAll('[data-dialog]')) {
   const dialog = $id(button.dataset.dialog);
   button.setAttribute('aria-haspopup','dialog');
@@ -49,6 +50,9 @@ for (const button of document.querySelectorAll('[data-dialog]')) {
     dialog.showModal();
     dialog.querySelector('.dialog-body').scrollTop = 0;
   });
+  // 顶栏和页脚共用弹窗，关闭事件只绑定一次。
+  if (boundDialogs.has(dialog)) continue;
+  boundDialogs.add(dialog);
   dialog.addEventListener('close',()=>{
     const toast=dialog.querySelector('#toast');
     if (toast) {toast.hidden=true;document.body.append(toast)}

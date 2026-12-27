@@ -85,9 +85,11 @@
 .measure-result-head p{font-size:14px;overflow-wrap:anywhere}
 .measure-result-head button{flex:none}
 .measure-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.measure-value{container-type:inline-size;border:1px solid var(--line);padding:12px;border-radius:9px;min-width:0}
+.measure-value{border:1px solid var(--line);padding:12px;border-radius:9px;min-width:0}
 .measure-value a{display:block;font-size:14px}
+.measure-value .metric-glyph{width:20px;height:20px;margin-right:5px;vertical-align:-5px}
 .measure-value b{color:#2357ab}
+.measure-score{container-type:inline-size}
 .measure-value strong{display:block;font:600 18px/1.3 var(--display);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;margin:6px 0;color:var(--ink)}
 @supports(font-size:1cqi){.measure-value strong{font-size:min(1.375rem,calc(148cqi / var(--value-chars,8)))}}
 .measure-value small{font-size:12px;color:var(--muted)}
@@ -148,6 +150,12 @@ button.measure-frame:disabled{cursor:default}
 .measure-subcategory{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f5f8fd}
 .measure-subcategory h5{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;color:#274978;font-size:16px;line-height:1.55}
 .measure-value{background:#fff}
+/* 同行卡片共享标题、分数、解读三行，长名称换行后仍能横向比较。 */
+@supports (grid-template-rows:subgrid) {
+  .measure-value {display:grid;grid-row:span 3;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0}
+  .measure-score {align-self:center}
+  .measure-reading {align-self:start}
+}
 @media(max-width:760px){
   .measure-topic-grid{grid-template-columns:minmax(0,1fr);gap:10px}
   .measure-subcategory{padding:10px}

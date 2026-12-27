@@ -1,7 +1,7 @@
 'use strict';
 // 原图只存在于本地计算台。对比表按顺序读取额外图片，每次只计算一张，保留得分与列名。
 function createBench({builtInResults, methodChoices, methods, decodeFile, evaluateNext, downloadCSV, safe, resultValue, filteredIds}) {
-  const {items,escape,iconName,matcher}=Metrics;
+  const {items,escape,glyph,matcher}=Metrics;
   const modal=$id('bench');
   const btn=$id('bench-open'), fileInput=$id('bench-files'), table=$id('bench-table');
   const picker=$id('bench-set'), search=$id('bench-filter'), summaryPicker=$id('summary-set');
@@ -64,7 +64,7 @@ function createBench({builtInResults, methodChoices, methods, decodeFile, evalua
       const m=items.get(id), score=ready?read(base,id):null;
       const dest=mode==='fusion'&&extra.includes(id)?'fused-'+id:id;
       return `<a class="summary-chip" href="#result-${dest}" title="${escape(m.name)} · ${escape(m.direction)}${score?' · '+score.csv:''}">
-        <div><svg class="glyph" aria-hidden="true" viewBox="0 0 16 16"><use href="assets/badges.svg#${iconName(m)}"/></svg>
+        <div>${glyph(m.id)}
         <b>${escape(id)}</b></div>
         <strong>${score?score.text:'—'}</strong>
         <span>${escape(m.name.replace(/（.*?）/g,''))}</span>

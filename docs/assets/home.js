@@ -159,15 +159,9 @@ const Metrics = (() => {
     pre.scrollLeft=0;
   }
 
-  function iconName(m) {
-    const named = {MI:'dual',Qabf:'edge',VIF:'eye',SCD:'cross',EN:'histo',SD:'bell',SF:'wave',AG:'stairs',SSIM:'layers',
-      'MS-SSIM':'box',CC:'signal',NABF:'noise',PSNR:'signal',MSE:'error',RMSE:'error',VIFp:'camera',VIFF:'eye',
-      NMI:'dual',QMI:'gem',Qw:'layers',QY:'layers',QCV:'focus',QCB:'sun',QP:'gem',NIQE:'camera',BRISQUE:'eye',
-      EPI:'edge',MEAN:'sun',DR:'stairs','Q-M':'map','FMI-DCT':'grid','FMI-EDGE':'edge','FMI-GRAD':'wave'};
-    const families={'纹理与空间变化':'grid','灰度与分布':'histo','清晰度与噪声':'focus','结构与感知':'eye','信息传递':'dual',
-      '灰度分布':'bell','像素误差':'error','对比度与曝光':'sun','边缘与细节':'edge'};
-    const texture = {GLSZM:'map',GLRLM:'stairs',GLDZM:'box',NGTDM:'wave',NGLDM:'gem'};
-    return named[m.id] || texture[m.id.split('-')[0]] || families[m.category];
+  // 图标按指标 ID 固定，切换排序、收藏和计算视图时保持一致。
+  function glyph(id) {
+    return `<svg class="glyph metric-glyph" aria-hidden="true" viewBox="0 0 20 20"><use href="assets/metric-icons.svg#metric-${id}"/></svg>`;
   }
   const cards = new Map();
   function makeCard(m,i) {
@@ -176,7 +170,7 @@ const Metrics = (() => {
     row.innerHTML=`<details class="metric-card" id="definition-${m.id}" data-id="${m.id}">
       <summary>
         <span class="rank">${String(i+1).padStart(3,'0')}</span>
-        <svg class="glyph" aria-hidden="true" viewBox="0 0 16 16"><use href="assets/badges.svg#${iconName(m)}"/></svg>
+        ${glyph(m.id)}
         <span class="metric-name"><b>${escape(m.id)}</b><span>${escape(m.name)}</span></span>
         <span class="metric-mode ${m.group}">${m.group==='single'?'单图':'双源融合'}</span>
         <span class="dimension">${escape(m.category)}</span>
@@ -647,6 +641,6 @@ const Metrics = (() => {
     }));
   }
   return {refreshReturns, citeKey, sourceURL, matcher, guideURL, setFilters, readFilters, reveal, items, escape, format, searchResults,
-    iconName, citation, asBib, exportPapers, savedIds:()=>[...saved], visibleIds:()=>matches.map(m=>m.id)};
+    glyph, citation, asBib, exportPapers, savedIds:()=>[...saved], visibleIds:()=>matches.map(m=>m.id)};
 
 })();

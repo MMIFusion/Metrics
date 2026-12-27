@@ -76,6 +76,15 @@
       requestAnimationFrame(()=>pairs.scrollIntoView({block:'start'}));
     }
   }
+  for (const card of all('.measure-value')) {
+    card.querySelector('a').insertAdjacentHTML('afterbegin', Metrics.glyph(card.dataset.metricId));
+    // 只以分数栏的宽度缩放数字，整张卡片仍可与邻列共享行高。
+    const value=card.querySelector('strong');
+    const score=document.createElement('div');
+    score.className='measure-score';
+    value.before(score);
+    score.append(value);
+  }
   const extraCards=[...fusedStats.querySelectorAll('.measure-value')];
   const resultCards=activeMode=>all('[data-result-group="'+activeMode+'"],[data-result-extra="'+activeMode+'"]');
   const catalog=all('.measure-result-section').map(node=>({

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {items,escape,format,searchResults,iconName,citation} = Metrics;
+  const {items,escape,format,searchResults,glyph,citation} = Metrics;
   const modal=$id('comparison'), preset=$id('preset'), input=$id('candidate');
   const table=$id('duo-table'), results=$id('suggestions'), scroll=table.parentElement;
   const max=4;
@@ -21,7 +21,6 @@
   let active=[],suggestions=[],cursor=-1;
   const unique = a=>[...new Set(a)].filter(id=>items.has(id)).slice(0,max);
   const label = id=>items.get(id).name;
-  const figure = m=>`<svg aria-hidden="true" class="glyph" viewBox="0 0 16 16"><use href="assets/badges.svg#${iconName(m)}"/></svg>`;
   const matches = c=>c.ids.length===active.length && active.every(x=>c.ids.includes(x));
   const groupsOf = m=>metricIndex.filter(x=>x.id!==m.id && x.subcategory===m.subcategory);
   function preferred(id) {
@@ -94,7 +93,7 @@
     const mlist=active.map(id=>items.get(id));
     table.style.setProperty('--cols',active.length);
     table.innerHTML=`<thead><tr><th scope="col">指标</th>${mlist.map(m=>`<th scope="col">
-      <div>${figure(m)}<button data-detail="${m.id}">${m.id}</button>
+      <div>${glyph(m.id)}<button data-detail="${m.id}">${m.id}</button>
       <button class="drop" data-drop="${m.id}" ${mlist.length===1?'disabled':''} aria-label="移除 ${m.id}">${symbols.close}</button></div>
       <small>${escape(m.name)}</small></th>`).join('')}</tr></thead>
       <tbody>${rows.map(([name,fn])=>`<tr><th scope="row">${name}</th>${mlist.map(m=>`<td>${fn(m)}</td>`).join('')}</tr>`).join('')}</tbody>`;
@@ -138,7 +137,7 @@
     results.hidden=false;
     input.setAttribute('aria-expanded','true');
     results.innerHTML=suggestions.map(m=>`<button role="option" aria-selected="false" id="opt-${m.id}" data-add="${m.id}" tabindex="-1">
-      ${figure(m)} <b>${m.id}</b> ${escape(m.name)}${starred.has(m.id)?symbols.star:''}</button>`).join('') || '<p>没有可添加的匹配项</p>';
+      ${glyph(m.id)} <b>${m.id}</b> ${escape(m.name)}${starred.has(m.id)?symbols.star:''}</button>`).join('') || '<p>没有可添加的匹配项</p>';
     results.scrollTop=0;
     cursor=-1;input.removeAttribute('aria-activedescendant');
   }

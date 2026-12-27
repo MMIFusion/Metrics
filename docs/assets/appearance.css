@@ -6,10 +6,6 @@
 .appearance .sun, .hero .appearance,.measure-head .appearance {display:none}
 :root[data-theme=night] .appearance .moon {display:none}
 :root[data-theme=night] .appearance .sun {display:block}
-.external .portal {margin-right:0}
-@media(max-width:1180px) {
-  .mast .portal {display:none}
-}
 @media(max-width:860px) {
   .external .appearance {width:30px}
   .mast .external {gap:9px}
@@ -43,7 +39,10 @@
 [data-theme=night] .mast {background:#101e36;border-color:#2e4564}
 [data-theme=night] .wordmark,[data-theme=night] .mast nav>* {color:var(--strong)}
 [data-theme=night] .mast nav [aria-current],[data-theme=night] .mast nav>*:hover {color:var(--accent)}
-[data-theme=night] .portal {color:var(--subtle)}
+[data-theme=night] .portal {background:#1d355c;color:#d3e7ff;border-color:#577ab3;box-shadow:0 2px var(--shade)}
+[data-theme=night] .portal:hover {background:#294878}
+[data-theme=night] :is(.portal,.end-portal) img {filter:drop-shadow(0 0 1px #bad4ff)}
+[data-theme=night] .byline img {outline-color:#c3aedc}
 [data-theme=night] :is(.github,.appearance:hover,.measure-head .appearance,.hero .appearance,#top,.skip) {
   color:var(--strong);background:#1d3051;border-color:#55719b;box-shadow:0 2px var(--shade)
 }
@@ -188,6 +187,8 @@
   .mast .external {gap:7px}
   .mast .wrap {gap:6px}
 }
-@media(max-width:360px){
+@media(max-width:385px){
   .mast .external {gap:5px}
 }
+
+[data-theme=night] .metric-glyph {filter:drop-shadow(0 0 1px #9fc5ff8c)}

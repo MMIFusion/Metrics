@@ -15,23 +15,23 @@
   <link rel="preload" href="assets/fonts/skylens.woff2?v=958f0575b4b7" as="font" type="font/woff2" crossorigin>
   <title>在线计算 · MMIF Metrics</title>
   <script src="assets/appearance.js?v=9ad1e2f68c9b"></script>
-  <link rel="stylesheet" href="assets/common.css?v=ba1070cf152e">
+  <link rel="stylesheet" href="assets/common.css?v=e16a90de6f47">
   <link rel="stylesheet" href="assets/home.css?v=f35536458b35">
   <script defer src="assets/catalog.js?v=2a90549c578b"></script>
   <script defer src="assets/papers.js?v=1c231395f37b"></script>
-  <script defer src="assets/nav.js?v=b38d0bc4ca56"></script>
-  <script defer src="assets/home.js?v=5e3ac5c54294"></script>
-  <script defer src="assets/compare.js?v=798c3878c245"></script>
+  <script defer src="assets/nav.js?v=4a6a1257e2a8"></script>
+  <script defer src="assets/home.js?v=79085ae9ab3c"></script>
+  <script defer src="assets/compare.js?v=5616673a9402"></script>
   <script defer src="assets/notes.js?v=03acbf61efa1"></script>
   <link rel="stylesheet" href="assets/compare.css?v=8cc109dbda2d">
-  <link rel="stylesheet" href="assets/metric-lab.css?v=fdcaf53f2cc5">
+  <link rel="stylesheet" href="assets/metric-lab.css?v=8c5a20648ff6">
   <link rel="stylesheet" href="assets/bench.css?v=2139ce136c46">
   <script defer src="assets/inspect.js?v=5c3da5797b73"></script>
   <link rel="stylesheet" href="assets/inspect.css?v=b6c17d83d171">
-  <script defer src="assets/bench.js?v=f0b3f99bfc1c"></script>
-  <script defer src="assets/metric-lab.js?v=9f638524dd45"></script>
+  <script defer src="assets/bench.js?v=1e292ebe0647"></script>
+  <script defer src="assets/metric-lab.js?v=65635b9cdc08"></script>
   <noscript><style>.metric-lab {display:none}</style></noscript>
-  <link rel="stylesheet" href="assets/appearance.css?v=296c41dcf687">
+  <link rel="stylesheet" href="assets/appearance.css?v=be8ac57d988f">
 <noscript><style>.shelf-actions,.selectors,.list-end,.appearance,.hero-actions button,.mast nav button,.end button {display:none!important}</style></noscript>
 </head>
 <body class="calculator-page">
@@ -40,12 +40,11 @@
   <div class="wrap">
     <a class="wordmark" href="index.html" aria-label="MMIF Metrics 首页"><img src="assets/logo.svg" width="41" height="32" alt=""><span>MMIF Metrics</span></a>
     <nav aria-label="项目导航">
-      <a href="index.html#catalog" data-nav="library">指标库</a>
+      <a href="index.html#catalog" data-nav="library" aria-label="指标库">指标<span>库</span></a>
       <a href="#metric-lab" aria-current="page">在线计算</a>
       <button type="button" data-dialog="manual">使用说明</button>
     </nav>
     <div class="external">
-      <a class="portal" href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站 <svg class="ico i-external" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
       <button class="appearance" type="button" aria-label="切换夜间模式" title="切换夜间模式">
   <svg class="moon" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
     <path fill="#1b3658" d="M6 2h5v2H9v5h2v2h2v1h4v-1h2v3h-2v2h-2v2H6v-1H4v-2H2v-3H1V8h1V6h1V4h3z"/>
@@ -60,6 +59,7 @@
     <path fill="#fff" d="M8 7h2v2H8zm-1 2h1v2H7z"/>
   </svg>
 </button>
+      <a class="portal" aria-label="MMIFusion 主站" title="访问 MMIFusion 主站" href="https://mmifusion.github.io/" target="_blank" rel="noopener"><img src="assets/station.svg" width="26" height="24" alt=""><span><b>MMIFusion </b>主站</span></a>
       <a class="follow" href="https://mmifusion.github.io/about.html#connect" data-dialog="wechat-dialog" aria-controls="wechat-dialog" aria-haspopup="dialog" aria-label="关注公众号"><svg class="pixel-chat" aria-hidden="true" viewBox="0 0 24 22" shape-rendering="crispEdges"><path fill="#163c47" d="M5 1h9v1h2v2h2v3h3v1h2v2h1v7h-2v1h-1v3h-3v-1h-6v-1h-2v-2H8v-2H7v1H5v2H2v-5H1v-2H0V6h1V4h2V2h2z"/><path fill="#26c07b" d="M5 3h9v1h2v3h-4v1h-2v2H8v3H6v1H4v-2H3v-2H2V6h1V5h2z"/><path fill="white" d="M5 6h2v2H5zm6 0h2v2h-2zm2 3h7v1h1v1h1v5h-2v2h-2v-1h-6v-1h-2v-5h2v-1h1z"/><path fill="#163c47" d="M13 12h2v2h-2zm5 0h2v2h-2z"/></svg><span>关注公众号</span></a>
       <a class="github" aria-label="访问 GitHub 仓库" href="https://github.com/MMIFusion/Metrics" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.22c-3.34.73-4.04-1.42-4.04-1.42-.54-1.4-1.33-1.76-1.33-1.76-1.09-.74.09-.74.09-.74 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.98.1-.78.41-1.31.76-1.61-2.66-.31-5.46-1.34-5.46-5.94 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.24 1.94-.54 4.04-.54 5.99 0 2.29-1.56 3.29-1.24 3.29-1.24.66 1.66.25 2.88.12 3.19a4.68 4.68 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.48 5.93.43.37.82 1.1.82 2.22v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> GitHub</a>
     </div>
@@ -1462,8 +1462,8 @@
 </dialog>
 <footer class="end">
   <div class="wrap">
-    <a href="https://mmifusion.github.io/" class="byline"><img src="assets/community.png" width="27" height="27" alt=""> 公众号「多模态信息融合」</a>
-    <div><a href="handbook.html" target="_blank" rel="noopener">指标手册</a><a href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站</a><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a><button data-dialog="manual">使用说明</button></div>
+    <a href="https://mmifusion.github.io/about.html#connect" class="byline" data-dialog="wechat-dialog" aria-label="关注公众号「多模态信息融合」"><img src="assets/community.png" width="27" height="27" alt=""> 公众号「多模态信息融合」</a>
+    <div><a href="handbook.html" target="_blank" rel="noopener">指标手册</a><a href="https://mmifusion.github.io/" target="_blank" rel="noopener" class="end-portal"><img src="assets/station.svg" width="20" height="19" alt="">MMIFusion 主站</a><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a><button data-dialog="manual">使用说明</button></div>
   </div>
 </footer>
 <button id="top" aria-label="回到顶部" title="回到顶部" hidden><svg class="ico i-up" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></button>
@@ -1505,7 +1505,7 @@
     </div>
     <section class="wechat-card" id="official-card" aria-label="关注公众号">
       <a class="qr-target" href="assets/qr/wechat-official.png" target="_blank" rel="noopener noreferrer" aria-label="打开公众号二维码原图">
-        <span class="qr-crop"><img loading="lazy" src="assets/qr/wechat-official.png" width="1816" height="624" alt="多模态信息融合公众号二维码" decoding="async"></span>
+        <span class="qr-crop"><img loading="lazy" src="assets/qr/wechat-official.png" width="1816" height="624" alt="多模态信息融合公众号二维码" decoding="async"><span class="qr-center-avatar" aria-hidden="true"><img src="assets/avatar.png" width="46" height="46" loading="lazy" alt=""></span></span>
       </a>
       <div class="wechat-text">
         <h3>微信扫码关注</h3>
