@@ -1,0 +1,49 @@
+const symbols = {"external":"<svg class=\"ico i-external\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M5 15 15 5M6 5h9v9\"/></svg>","calculator":"<svg class=\"ico i-calculator\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M4 2h12v16H4z M7 5h6v3H7z M7 11h.3M10 11h.3M13 11h.3M7 14h.3M10 14h.3M13 14h.3\"/></svg>","compare":"<svg class=\"ico i-compare\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M7 3H2v14h5M13 3h5v14h-5M10 1v18M5 13l2-2M13 8l2 2\"/></svg>","star":"<svg class=\"ico i-star\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M10 1.5l2.7 5.4 5.9.85-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 5.9-.85z\"/></svg>","up":"<svg class=\"ico i-up\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M10 17V3m-6 6 6-6 6 6\"/></svg>","right":"<svg class=\"ico i-right\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M3 10h14m-6-6 6 6-6 6\"/></svg>","close":"<svg class=\"ico i-close\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M5 5l10 10M5 15 15 5\"/></svg>","search":"<svg class=\"ico i-search\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M15.2 8.6a6.6 6.6 0 1 1-13.2 0 6.6 6.6 0 1 1 13.2 0M13.3 13.3l4.6 4.6\"/></svg>","filter":"<svg class=\"ico i-filter\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M2 5h3m4 0h9M2 15h9m4 0h3M5 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M11 15a2 2 0 1 0 4 0 2 2 0 1 0-4 0\"/></svg>","sort":"<svg class=\"ico i-sort\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M3 4h8M3 9h6M3 14h4M14 4v13m-4-4 4 4 4-4\"/></svg>","down":"<svg class=\"ico i-down\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M5 7.5l5 5 5-5\"/></svg>","export":"<svg class=\"ico i-export\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4\"/></svg>","split":"<svg class=\"ico i-split\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M7 6l-4 4 4 4m6-8 4 4-4 4\"/></svg>","copy":"<svg class=\"ico i-copy\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M7 7h10v11H7zM4 14H2V2h10v2\"/></svg>","hash":"<svg class=\"ico i-hash\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M8 3 5 17m10-14-3 14M3 7h15M2 13h15\"/></svg>","check":"<svg class=\"ico i-check\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M3 10l5 5 9-10\"/></svg>","link":"<svg class=\"ico i-link\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M8 12l4-4M7 7l3-3a4.2 4.2 0 0 1 6 6l-3 3M13 13l-3 3a4.2 4.2 0 0 1-6-6l3-3\"/></svg>","code":"<svg class=\"ico i-code\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M6 5l-5 5 5 5M14 5l5 5-5 5M12 2 8 18\"/></svg>","paper":"<svg class=\"ico i-paper\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M4 2h8l4 4v12H4zM11 2v5h5M7 10h6M7 14h5\"/></svg>","formula":"<svg class=\"ico i-formula\" aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M16 4c-4-3-6-2-7 4l-1 6c-.5 3-2 4-5 2M5 8h9\"/></svg>"};
+'use strict';
+const $id = id => document.getElementById(id);
+let toastHandle;
+function announce(message) {
+  const toast = $id('toast');
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastHandle);
+  toastHandle = setTimeout(() => { toast.hidden = true }, 2300);
+}
+async function copyText(text, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const input = document.createElement('textarea');
+    input.value = text;
+    input.className = 'clip-input';
+    const active = document.activeElement;
+    document.body.append(input);
+    input.select();
+    const ok = document.execCommand('copy');
+    input.remove();
+    if (active) active.focus({preventScroll:true});
+    if (!ok) { announce('剪贴板不可用，请选中文字复制'); return; }
+  }
+  announce(done);
+}
+for (const button of document.querySelectorAll('[data-dialog]')) {
+  const dialog = $id(button.dataset.dialog);
+  button.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.querySelector('.dialog-body').scrollTop = 0;
+  });
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click',event => {
+    if (event.target !== dialog) return;
+    const {top,left,bottom,right} = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+  });
+}
+const returnButton = $id('top');
+function watchScroll() { returnButton.hidden = scrollY < 750; }
+window.addEventListener('scroll', watchScroll, {passive:true});
+watchScroll();
+returnButton.addEventListener('click', () => {
+  window.scrollTo(0,0);
+  document.querySelector('.wordmark').focus({preventScroll:true});
+});

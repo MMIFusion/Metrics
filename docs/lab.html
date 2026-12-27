@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafdff">
+  <meta name="description" content="浏览器本地计算图像质量指标和双源融合得分，试用 TNO 示例，支持分源对照和 CSV 导出。">
+  <meta property="og:title" content="在线计算 · MMIF Metrics">
+  <meta property="og:description" content="浏览器本地计算图像质量指标和双源融合得分，试用 TNO 示例，支持分源对照和 CSV 导出。">
+  <meta property="og:image" content="https://mmifusion.github.io/Metrics/assets/observatory.webp">
+  <link rel="canonical" href="https://mmifusion.github.io/Metrics/lab.html">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preload" href="assets/fonts/skylens.woff2" as="font" type="font/woff2" crossorigin>
+  <title>在线计算 · MMIF Metrics</title>
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/papers.js"></script>
+  <script defer src="assets/nav.js"></script>
+  <script defer src="assets/home.js"></script>
+  <link rel="stylesheet" href="assets/metric-lab.css">
+  <script defer src="assets/metric-lab.js"></script>
+  <noscript><style>.metric-lab {display:none}</style></noscript>
+</head>
+<body class="calculator-page">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="mast navigation-surface">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="MMIF Metrics 首页"><img src="assets/logo.svg" width="41" height="32" alt=""><span>MMIF Metrics</span></a>
+    <nav aria-label="项目导航">
+      <a href="index.html#catalog" data-nav="library">指标库</a>
+      <a href="#metric-lab" aria-current="page">在线计算</a>
+      <button type="button" data-dialog="manual">使用说明</button>
+    </nav>
+    <div class="external">
+      <a class="portal" href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站 <svg class="ico i-external" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+      <a class="github" aria-label="访问 GitHub 仓库" href="https://github.com/MMIFusion/Metrics" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.22c-3.34.73-4.04-1.42-4.04-1.42-.54-1.4-1.33-1.76-1.33-1.76-1.09-.74.09-.74.09-.74 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.98.1-.78.41-1.31.76-1.61-2.66-.31-5.46-1.34-5.46-5.94 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.24 1.94-.54 4.04-.54 5.99 0 2.29-1.56 3.29-1.24 3.29-1.24.66 1.66.25 2.88.12 3.19a4.68 4.68 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.48 5.93.43.37.82 1.1.82 2.22v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> GitHub</a>
+    </div>
+  </div>
+</header>
+<main id="main"><div class="wrap lab-page">
+    <div class="metric-lab measure-lab" id="metric-lab" data-worker-src="assets/metrics-core.js?v=981b7510e472">
+      <script type="application/json" id="metric-sample-scores">
+{
+  "version": "a0179f48b448",
+  "samples": {
+    "entrance-max/fusion": {
+      "ag": 3.283494856711726,
+      "bias": 29.072987455197133,
+      "cc": 0.5497195521178302,
+      "ccc": 0.463938362201868,
+      "ce": 0.48328430548283224,
+      "cmi-ir": 2.501295214381473,
+      "cmi-vis": 1.8446048650263402,
+      "cq-m": 0.7214858310554598,
+      "diff-en": 4.46125074724728,
+      "en": 7.06942346570414,
+      "epi": 0.5316959237127072,
+      "fmi-dct": 0.2583318389624404,
+      "fmi-edge": 0.9473116775220896,
+      "fmi-grad": 0.548936182309491,
+      "fmi-pixel": 0.5583861723210597,
+      "fmi-wavelet": 0.524797876097801,
+      "fs": 1.903617735069039,
+      "fsim": 0.8582297649810784,
+      "gmsd": 0.1437243836423137,
+      "haarpsi": 0.43007031789802636,
+      "hell": 0.4086329800920692,
+      "hist-chi2": 0.8575563359871211,
+      "hist-cor": 0.5305723034609076,
+      "hist-i": 0.6676666666666666,
+      "hist-ks": 0.323752688172043,
+      "joint-mi": 4.181249738797141,
+      "js-d": 0.4351837371965541,
+      "kendall": 0.3878856801064039,
+      "labf": 0.26183086521629517,
+      "mae": 29.072987455197133,
+      "maxae": 241,
+      "medae": 0,
+      "mef-ssim": 0.8583742509017048,
+      "mi": 6.961090530099283,
+      "ms-gmsd": 0.159762269381376,
+      "ms-ssim": 0.6932626831301156,
+      "mse": 2999.382729390681,
+      "nabf": 0.00015148610821869395,
+      "nlpd": 0.3158394584801083,
+      "nmi": 1.3346396697962009,
+      "nrmse": 0.5700877960946701,
+      "oce": "Infinity",
+      "p95ae": 142,
+      "psnr": 13.360484744157867,
+      "psnr-b": 13.358790303748334,
+      "psnr-hvs": 9.17890210389478,
+      "psnr-hvs-m": 9.200511797450007,
+      "q-arimoto": 14.237578102281551,
+      "q-delta": 0.483066154880188,
+      "q-m": 1.8724753802168215,
+      "q-nava-2010": 0.0024282677340026174,
+      "qabf": 0.5890319698606175,
+      "qc": 0.9052755280516641,
+      "qcb": 0.4550789275053299,
+      "qcv": 100.84827648705283,
+      "qe": 0.49652619122636904,
+      "qilv": 0.5892585686566569,
+      "qmi": 0.9904954936002841,
+      "qncie": 0.8266736781819807,
+      "qp": 0.4058106383892492,
+      "qs": 0.5966211576633941,
+      "qsf": -0.164814298912758,
+      "qte": 86.11940858219111,
+      "qw": 0.7003962437234614,
+      "qy": 0.9793135327494955,
+      "rmse": 54.76662057668595,
+      "scd": 1.6729542718613517,
+      "sd": 51.15968928027979,
+      "sf": 8.27910407753711,
+      "spearman": 0.435851303287637,
+      "ssim": 0.7223879365265187,
+      "uiqi": 0.49450990868346595,
+      "vi": 7.102073998128226,
+      "vif": 0.9598696081981988,
+      "viff": 0.2275270006279568,
+      "vifp": 0.4799348040990994,
+      "w1": 29.07298745519713
+    },
+    "entrance-mean/fusion": {
+      "ag": 2.188702829590915,
+      "bias": 0.2501415770609319,
+      "cc": 0.6081211526546803,
+      "ccc": 0.5369249961440131,
+      "ce": 0.586380542675732,
+      "cmi-ir": 2.1129219788415443,
+      "cmi-vis": 2.355516415311044,
+      "cq-m": 0.7064959343926115,
+      "diff-en": 7.00131820018258,
+      "en": 6.528254871355622,
+      "epi": 0.6982404731439754,
+      "fmi-dct": 0.38841739300967176,
+      "fmi-edge": 0.933317914222176,
+      "fmi-grad": 0.4168500188570738,
+      "fmi-pixel": 0.41465291891083067,
+      "fmi-wavelet": 0.4037366011280675,
+      "fs": 1.972622171081344,
+      "fsim": 0.8571912534972234,
+      "gmsd": 0.11033603128467169,
+      "haarpsi": 0.5063030723911823,
+      "hell": 0.4099260926411541,
+      "hist-chi2": 0.9343281764524263,
+      "hist-cor": 0.5218785598269587,
+      "hist-i": 0.6082688172043011,
+      "hist-ks": 0.2312616487455197,
+      "joint-mi": 3.107409132370479,
+      "js-d": 0.4450182985309792,
+      "kendall": 0.39160446831749396,
+      "labf": 0.37909467092370125,
+      "mae": 29.072987455197133,
+      "maxae": 121,
+      "medae": 22,
+      "mef-ssim": 0.8947160767016049,
+      "mi": 2.2265288578097384,
+      "ms-gmsd": 0.12637192050772802,
+      "ms-ssim": 0.7363966196750713,
+      "mse": 1499.816435483871,
+      "nabf": 4.362118230062846e-07,
+      "nlpd": 0.24361550340188776,
+      "nmi": 1.0897256829069415,
+      "nrmse": 0.4035596694863841,
+      "oce": "Infinity",
+      "p95ae": 93,
+      "psnr": 16.370422524354368,
+      "psnr-b": 16.369062873482626,
+      "psnr-hvs": 12.179196186702082,
+      "psnr-hvs-m": 12.210783442095849,
+      "q-arimoto": 2.555546217016369,
+      "q-delta": 0.3423587490957775,
+      "q-m": 0.49983739381033787,
+      "q-nava-2010": 0.0015734494181827647,
+      "qabf": 0.3121764554665775,
+      "qc": 0.6360854964932711,
+      "qcb": 0.5048639810989028,
+      "qcv": 681.0987227251129,
+      "qe": 0.3592495714656276,
+      "qilv": 0.3387825621812942,
+      "qmi": 0.3292716864126332,
+      "qncie": 0.8045551900330344,
+      "qp": 0.26644585068788135,
+      "qs": 0.6251837855465533,
+      "qsf": -0.47224450661384176,
+      "qte": 5.055411465838465,
+      "qw": 0.6523445913058157,
+      "qy": 0.6776483607254895,
+      "rmse": 38.72746358185456,
+      "scd": 1.5412838372261102,
+      "sd": 31.53352501552297,
+      "sf": 5.2522330610187336,
+      "spearman": 0.5159917684036076,
+      "ssim": 0.7901247281848419,
+      "uiqi": 0.5278514718133009,
+      "vi": 11.295467076069233,
+      "vif": 0.5373575594516692,
+      "viff": 0.29694840233710246,
+      "vifp": 0.2686787797258346,
+      "w1": 14.00371146953405
+    },
+    "entrance/fusion": {
+      "bias": 6.773055555555556,
+      "cc": 0.5608605861530043,
+      "ccc": 0.5460021965033208,
+      "ce": 0.7228403820220299,
+      "cmi-ir": 1.9515197718001576,
+      "cmi-vis": 2.0783488999096402,
+      "cq-m": 0.8567637142044617,
+      "diff-en": 6.804198168268368,
+      "epi": 0.6515204618191646,
+      "fmi-dct": 0.33986566887583736,
+      "fmi-edge": 0.9371623056492957,
+      "fmi-grad": 0.4009389164768665,
+      "fmi-pixel": 0.3985645275451306,
+      "fmi-wavelet": 0.38583364110573726,
+      "fs": 1.9786290842201408,
+      "fsim": 0.8619300477141096,
+      "gmsd": 0.1282981701710528,
+      "haarpsi": 0.4515215948166137,
+      "hell": 0.35632248603881056,
+      "hist-chi2": 0.7541516889104138,
+      "hist-cor": 0.5460559290328129,
+      "hist-i": 0.6571326164874551,
+      "hist-ks": 0.20767562724014338,
+      "joint-mi": 3.0202269122687966,
+      "js-d": 0.3938340409411347,
+      "kendall": 0.386172959408786,
+      "labf": 0.20315346417092237,
+      "mae": 29.666001792114695,
+      "maxae": 212,
+      "medae": 21,
+      "mef-ssim": 0.9378772452840284,
+      "mi": 2.4113613252170696,
+      "ms-gmsd": 0.14291328861715893,
+      "ms-ssim": 0.7452172775012338,
+      "mse": 2059.953353046595,
+      "nabf": 0.011265033307410561,
+      "nlpd": 0.2786399282233183,
+      "nmi": 1.0950898349341258,
+      "nrmse": 0.4630029173518556,
+      "oce": "Infinity",
+      "p95ae": 114,
+      "psnr": 14.992229748404235,
+      "psnr-b": 14.98914142678746,
+      "psnr-hvs": 10.794478048687647,
+      "psnr-hvs-m": 10.823934191652153,
+      "q-arimoto": 2.7467669251574343,
+      "q-delta": 0.523457811474529,
+      "q-m": 0.558153007376202,
+      "q-nava-2010": 0.0016866197251374526,
+      "qabf": 0.3965344353464904,
+      "qc": 0.677171286504984,
+      "qcb": 0.503514695787368,
+      "qcv": 89.29165181209079,
+      "qe": 0.6457635711487529,
+      "qilv": 0.6674916407070204,
+      "qmi": 0.34727874635659967,
+      "qncie": 0.8049448947472095,
+      "qp": 0.27713863059833227,
+      "qs": 0.6536132167811499,
+      "qsf": -0.18283939393389437,
+      "qte": 5.367519026519256,
+      "qw": 0.803283559450761,
+      "qy": 0.7323206140547314,
+      "rmse": 45.38670899114184,
+      "scd": 1.7777585869470198,
+      "spearman": 0.4859147012495202,
+      "ssim": 0.7863844686414423,
+      "uiqi": 0.5595986355694429,
+      "vi": 11.4743051736663,
+      "vif": 0.5762196862674513,
+      "viff": 0.4085747974893428,
+      "vifp": 0.2881098431337257,
+      "w1": 11.664517921146953
+    },
+    "entrance/single": {
+      "ag": 2.9732766497985543,
+      "ame": 41.10606881007776,
+      "bef-8": 1.465379194967702,
+      "blur-9": 0.27829662955195705,
+      "bren": 105.3117619561309,
+      "brisque": 16.931519986168837,
+      "clip": 0.01827956989247312,
+      "coher": 0.17369208815257484,
+      "dct-en": 3.1147558601577243,
+      "dct-hf": 0.013882643480187078,
+      "dr": 225,
+      "edge-width": 5.127197802197802,
+      "ei": 29.604842621177298,
+      "eme": 6.100718054118118,
+      "emee": 0.5047670363299125,
+      "en": 6.891925436360069,
+      "en-8": 3.8305924585004973,
+      "gcf": 3.8457021803699902,
+      "glcm-asm": 0.10317734902484038,
+      "glcm-auto": 47.198497113566596,
+      "glcm-con": 0.316462555446121,
+      "glcm-cor": 0.9846190641739407,
+      "glcm-den": 0.8825199719159225,
+      "glcm-diss": 0.25527052674713696,
+      "glcm-dvar": 0.25129951362036035,
+      "glcm-en": 4.096824141838106,
+      "glcm-hom": 0.8779522200121755,
+      "glcm-id": 0.8799320035079503,
+      "glcm-idmn": 0.9987836129273473,
+      "glcm-idn": 0.9851701410943393,
+      "glcm-imc1": -0.6626418012639516,
+      "glcm-imc2": 0.9913365410350197,
+      "glcm-iv": 0.22289358828372594,
+      "glcm-javg": 6.088450941415826,
+      "glcm-jvar": 10.287493525262398,
+      "glcm-max": 0.23981121359607185,
+      "glcm-prom": 6157.025459822098,
+      "glcm-sen": 3.7714007018385596,
+      "glcm-shade": 345.5210352153316,
+      "glcm-svar": 40.83351154560347,
+      "gldzm-en": 10.738029741022013,
+      "gldzm-large": 14676.81362970201,
+      "gldzm-large-high": 1132236.1662188566,
+      "gldzm-large-low": 412.27542639129257,
+      "gldzm-nu": 45.33121641426479,
+      "gldzm-nun": 0.005536299024702588,
+      "gldzm-small": 0.03295459429432694,
+      "gldzm-small-high": 2.545457788257722,
+      "gldzm-small-low": 0.0007209421378764932,
+      "gldzm-var": 4306.222038148932,
+      "glrlm-glnu": 32467.726328784138,
+      "glrlm-glnun": 0.12294841761002188,
+      "glrlm-glv": 9.62467516732326,
+      "glrlm-hgre": 51.24245671700574,
+      "glrlm-lgre": 0.04257435542280221,
+      "glrlm-lre": 66.16102940062723,
+      "glrlm-lrhge": 3571.222186037351,
+      "glrlm-lrlge": 3.338291968996177,
+      "glrlm-re": 6.346006363962772,
+      "glrlm-rlnu": 56015.98757933321,
+      "glrlm-rlnun": 0.21212070608208702,
+      "glrlm-rlv": 48.30147894145568,
+      "glrlm-rp": 0.23662724014336917,
+      "glrlm-sre": 0.4584927347538692,
+      "glrlm-srhge": 26.278053158002127,
+      "glrlm-srlge": 0.017854266600714947,
+      "glszm-en": 6.662280153903718,
+      "glszm-glnu": 798.6910112359551,
+      "glszm-glnun": 0.09754409028284747,
+      "glszm-glv": 11.204141532677726,
+      "glszm-high": 62.20236932095724,
+      "glszm-large": 857469.1126038082,
+      "glszm-large-high": 18206579.81607226,
+      "glszm-large-low": 52822.997922858674,
+      "glszm-low": 0.03783941727134375,
+      "glszm-nu": 1723.0012212994598,
+      "glszm-nun": 0.21043004656808253,
+      "glszm-small": 0.45863766020209196,
+      "glszm-small-high": 29.38168034659396,
+      "glszm-small-low": 0.01706155677628327,
+      "glszm-var": 856308.057749506,
+      "glszm-zp": 0.029347670250896057,
+      "haar-fine": 0.32805895850303235,
+      "hh-mad": 1.482602218505602,
+      "hist-u": 0.011573401086830854,
+      "immer": 1.2398226978340967,
+      "iqr": 55,
+      "kurt": 0.6707108571668434,
+      "lap-var": 112.37540482285036,
+      "lbp-en": 6.747374814800804,
+      "mad": 21,
+      "mean": 88.87501075268817,
+      "med": 68,
+      "mic": 0.7894736842105263,
+      "ngldm-en": 5.603108687478332,
+      "ngldm-energy": 0.03946060983286442,
+      "ngldm-glnu": 43500.74853046594,
+      "ngldm-glnun": 0.1559166613995195,
+      "ngldm-glv": 10.289473982297249,
+      "ngldm-high": 47.39844444444444,
+      "ngldm-large": 54.96237992831538,
+      "ngldm-large-high": 2534.6377849462365,
+      "ngldm-large-low": 2.7222618399653205,
+      "ngldm-low": 0.047506209842084354,
+      "ngldm-nu": 60307.91952688172,
+      "ngldm-nun": 0.21615741765907426,
+      "ngldm-small": 0.04271151436626691,
+      "ngldm-small-high": 2.392077918848111,
+      "ngldm-small-low": 0.0017563714601398345,
+      "ngldm-var": 4.4531856591770405,
+      "ngtdm-busy": 105.71720865775671,
+      "ngtdm-cmplx": 24.78334173639416,
+      "ngtdm-coarse": 0.00011573795988077805,
+      "ngtdm-con": 0.021550954068276916,
+      "ngtdm-str": 0.018293286171368304,
+      "niqe": 4.475951963889138,
+      "ori-en": 4.141947762065395,
+      "otsu-eta": 0.7730886917654399,
+      "piqe": 7.227121300319037,
+      "rms-8": 6.323166275109073,
+      "sd": 50.7110235015009,
+      "sf": 8.084061936849336,
+      "skew": 1.3293794801627663,
+      "sml": 8.64445720642626,
+      "ten": 2494.7022220295885,
+      "tmqi-n": 0.21309740248165399,
+      "tv": 6.815835125448029,
+      "voll-f4": 14929396
+    },
+    "tno-max/fusion": {
+      "ag": 3.0857411188182398,
+      "bias": 48.68205776874229,
+      "cc": 0.35589124291988405,
+      "ccc": 0.37355989852160476,
+      "ce": 0.2784121049793267,
+      "cmi-ir": 1.3004447825408383,
+      "cmi-vis": 2.975022872965607,
+      "cq-m": 0.4308123303563887,
+      "diff-en": 4.563876023980571,
+      "en": 7.388801870020765,
+      "epi": 0.4915725652809464,
+      "fmi-dct": 0.26754417611709136,
+      "fmi-edge": 0.8860865678682408,
+      "fmi-grad": 0.5441006981926216,
+      "fmi-pixel": 0.5649995569489895,
+      "fmi-wavelet": 0.505571951314602,
+      "fs": 1.8026589590278421,
+      "fsim": 0.8431862187806458,
+      "gmsd": 0.16794575712082782,
+      "haarpsi": 0.45083212592268573,
+      "hell": 0.421709355467296,
+      "hist-chi2": 1.1327237540120878,
+      "hist-cor": 0.29815343180708787,
+      "hist-i": 0.6008554525103933,
+      "hist-ks": 0.39878477774224497,
+      "joint-mi": 4.420460417050192,
+      "js-d": 0.454193950991444,
+      "kendall": 0.2881169604476191,
+      "labf": 0.41327251048240504,
+      "mae": 48.68205776874229,
+      "maxae": 255,
+      "medae": 0,
+      "mef-ssim": 0.6868193711690299,
+      "mi": 7.672608305793331,
+      "ms-gmsd": 0.18304196015628804,
+      "ms-ssim": 0.49807845937355655,
+      "mse": 7434.486337315547,
+      "nabf": 1.8238824953380852e-05,
+      "nlpd": 0.38742540014342647,
+      "nmi": 1.3821645168019663,
+      "nrmse": 0.7498878041321912,
+      "oce": "Infinity",
+      "p95ae": 235,
+      "psnr": 9.418293931983406,
+      "psnr-b": 9.418293931983406,
+      "psnr-hvs": 5.198887753393638,
+      "psnr-hvs-m": 5.21301827737884,
+      "q-arimoto": 14.712398269215743,
+      "q-delta": 0.33530545944265727,
+      "q-m": 1.124828823387523,
+      "q-nava-2010": 0.0029134824485293146,
+      "qabf": 0.5077995614168941,
+      "qc": 0.8286713798314324,
+      "qcb": 0.4627890954732351,
+      "qcv": 674.5947926343914,
+      "qe": 0.16255803944826713,
+      "qilv": 0.44443380300550095,
+      "qmi": 1.052183045294977,
+      "qncie": 0.8366351332479963,
+      "qp": 0.4696650187464913,
+      "qs": 0.5479920995605427,
+      "qsf": -0.32259628563613696,
+      "qte": 84.21533460517709,
+      "qw": 0.3883194660181554,
+      "qy": 0.967589739112764,
+      "rmse": 86.22346743964515,
+      "scd": 1.7214966439952732,
+      "sd": 52.162709752773445,
+      "sf": 8.12557534321076,
+      "spearman": 0.25994015340288945,
+      "ssim": 0.6312482368448014,
+      "uiqi": 0.4643814320268178,
+      "vi": 6.807331027879765,
+      "vif": 0.863018247728818,
+      "viff": 0.09242433899894395,
+      "vifp": 0.431509123864409,
+      "w1": 48.6820577687423
+    },
+    "tno/fusion": {
+      "bias": 0.24986008954269268,
+      "cc": 0.47155130267642287,
+      "ccc": 0.2850276919434569,
+      "ce": 0.8165796398267625,
+      "cmi-ir": 2.3195632751793,
+      "cmi-vis": 2.4443690734752255,
+      "cq-m": 0.599176318525971,
+      "diff-en": 7.340118978748389,
+      "epi": 0.6876125287671582,
+      "fmi-dct": 0.3788837863913943,
+      "fmi-edge": 0.8889408656138228,
+      "fmi-grad": 0.4314762962430221,
+      "fmi-pixel": 0.41147171212860656,
+      "fmi-wavelet": 0.3942445582147379,
+      "fs": 1.909337334283768,
+      "fsim": 0.8359182127609888,
+      "gmsd": 0.14532849549337445,
+      "haarpsi": 0.46237570975578357,
+      "hell": 0.5173029618954579,
+      "hist-chi2": 1.4901662686331965,
+      "hist-cor": 0.2864366803993568,
+      "hist-i": 0.4997772853944904,
+      "hist-ks": 0.4098377038695235,
+      "joint-mi": 3.2220937185563434,
+      "js-d": 0.5619799217710646,
+      "kendall": 0.2920537115159036,
+      "labf": 0.4513318778594858,
+      "mae": 48.68205776874229,
+      "maxae": 128,
+      "medae": 38,
+      "mef-ssim": 0.8130725085331417,
+      "mi": 2.5194278673436727,
+      "ms-gmsd": 0.16631717382404085,
+      "ms-ssim": 0.5479837740597352,
+      "mse": 3717.3680987025446,
+      "nabf": 2.5476858182133004e-07,
+      "nlpd": 0.3125308340332053,
+      "nmi": 1.100724191712138,
+      "nrmse": 0.5347583212888655,
+      "oce": "Infinity",
+      "p95ae": 125,
+      "psnr": 12.428447932292425,
+      "psnr-b": 12.428447932292425,
+      "psnr-hvs": 8.195024962788949,
+      "psnr-hvs-m": 8.216233121454158,
+      "q-arimoto": 2.9395877506899613,
+      "q-delta": 0.32473536943279513,
+      "q-m": 0.42431709709877363,
+      "q-nava-2010": 0.0017274396181668483,
+      "qabf": 0.28671402522388806,
+      "qc": 0.5871081891585448,
+      "qcb": 0.387891077997736,
+      "qcv": 1634.7958398609262,
+      "qe": 0.2602521627391082,
+      "qilv": 0.3259081046191782,
+      "qmi": 0.36506779729280225,
+      "qncie": 0.8054993156456979,
+      "qp": 0.24844827323441687,
+      "qs": 0.5683445176110942,
+      "qsf": -0.5095198855607741,
+      "qte": 6.049052210732333,
+      "qw": 0.5380041953630793,
+      "qy": 0.6335899862114043,
+      "rmse": 60.97022304947346,
+      "scd": 1.763528404341772,
+      "spearman": 0.38858418010646445,
+      "ssim": 0.6590168785816013,
+      "uiqi": 0.425965730033906,
+      "vi": 11.238510160914538,
+      "vif": 0.43999197833501913,
+      "viff": 0.173538833539984,
+      "vifp": 0.21999598916750956,
+      "w1": 39.67899687057426
+    },
+    "tno/single": {
+      "ag": 2.3649569716616154,
+      "ame": 50.14919963597987,
+      "bef-8": 0,
+      "blur-9": 0.27923979442580743,
+      "bren": 32.54336181682629,
+      "brisque": 21.69101992292633,
+      "clip": 0,
+      "coher": 0.31716646073675037,
+      "dct-en": 3.100529444271208,
+      "dct-hf": 0.010528140560380978,
+      "dr": 182,
+      "edge-width": 4.011117287381879,
+      "ei": 24.335244032189514,
+      "eme": 4.294908745187522,
+      "emee": 0.3047026377769565,
+      "en": 6.666800564605901,
+      "en-8": 3.5631462168270613,
+      "gcf": 2.6739844124950225,
+      "glcm-asm": 0.12425514836968998,
+      "glcm-auto": 53.15621108979383,
+      "glcm-con": 0.20834736309696944,
+      "glcm-cor": 0.9644489297806663,
+      "glcm-den": 0.7360271684995795,
+      "glcm-diss": 0.19293874235049527,
+      "glcm-dvar": 0.1711220047971786,
+      "glcm-en": 3.6464459553857322,
+      "glcm-hom": 0.9050618747505554,
+      "glcm-id": 0.9059223035271899,
+      "glcm-idmn": 0.9989454400333954,
+      "glcm-idn": 0.9872005224207231,
+      "glcm-imc1": -0.6755559797610294,
+      "glcm-imc2": 0.9878070811691694,
+      "glcm-iv": 0.181054960613976,
+      "glcm-javg": 7.094373145384649,
+      "glcm-jvar": 2.9302544453874293,
+      "glcm-max": 0.24408636507570342,
+      "glcm-prom": 363.99215986995057,
+      "glcm-sen": 3.4071339670658713,
+      "glcm-shade": 3.3548336770273965,
+      "glcm-svar": 11.51267041845275,
+      "gldzm-en": 9.753118598332938,
+      "gldzm-large": 7313.195736434112,
+      "gldzm-large-high": 433172.79166666686,
+      "gldzm-large-low": 160.276879884472,
+      "gldzm-nu": 23.882428940568477,
+      "gldzm-nun": 0.007713962836100929,
+      "gldzm-small": 0.043310831116459635,
+      "gldzm-small-high": 2.121613240608023,
+      "gldzm-small-low": 0.0014825120261906283,
+      "gldzm-var": 2205.563556209897,
+      "glrlm-glnu": 20152.72824649064,
+      "glrlm-glnun": 0.15233865435894622,
+      "glrlm-glv": 3.33172222602566,
+      "glrlm-hgre": 56.3858370688418,
+      "glrlm-lgre": 0.023556552416244683,
+      "glrlm-lre": 104.247050019276,
+      "glrlm-lrhge": 5565.186825813177,
+      "glrlm-lrlge": 2.440067283655201,
+      "glrlm-re": 6.329729031770899,
+      "glrlm-rlnu": 22247.032897671026,
+      "glrlm-rlnun": 0.16816993777011713,
+      "glrlm-rlv": 76.21180654839812,
+      "glrlm-rp": 0.18886341312988258,
+      "glrlm-sre": 0.398225372605562,
+      "glrlm-srhge": 23.43827432793737,
+      "glrlm-srlge": 0.009011743929473202,
+      "glszm-en": 6.789688501763969,
+      "glszm-glnu": 457.96834625323,
+      "glszm-glnun": 0.14792259245905362,
+      "glszm-glv": 3.868161865105596,
+      "glszm-high": 57.13081395348831,
+      "glszm-large": 696787.2073643415,
+      "glszm-large-high": 34189881.61983204,
+      "glszm-large-low": 16912.128390212114,
+      "glszm-low": 0.024341605684458877,
+      "glszm-nu": 410.0529715762301,
+      "glszm-nun": 0.13244605025072032,
+      "glszm-small": 0.3448772484523137,
+      "glszm-small-high": 19.49665910882453,
+      "glszm-small-low": 0.008381399275198374,
+      "glszm-var": 693588.0919198898,
+      "glszm-zp": 0.017680113298917263,
+      "haar-fine": 0.33420127042694675,
+      "hh-mad": 0.741301109252801,
+      "hist-u": 0.012409866108707857,
+      "immer": 0.6906247730464816,
+      "iqr": 42,
+      "kurt": -0.3148737632066405,
+      "lap-var": 57.023281157030674,
+      "lbp-en": 6.242146365809078,
+      "mad": 19,
+      "mean": 105.14520992279228,
+      "med": 108,
+      "mic": 0.7583333333333333,
+      "ngldm-en": 5.037245387503596,
+      "ngldm-energy": 0.0583169273769563,
+      "ngldm-glnu": 30642.751484764038,
+      "ngldm-glnun": 0.174989443811755,
+      "ngldm-glv": 2.9332552024917247,
+      "ngldm-high": 53.23528370414362,
+      "ngldm-large": 59.85410480149845,
+      "ngldm-large-high": 3125.713697519301,
+      "ngldm-large-low": 1.4794593085515146,
+      "ngldm-low": 0.02443547141643572,
+      "ngldm-nu": 51115.80829412033,
+      "ngldm-nun": 0.2919035148597488,
+      "ngldm-small": 0.031460282354109616,
+      "ngldm-small-high": 1.7566963392160257,
+      "ngldm-small-low": 0.0007482593273161912,
+      "ngldm-var": 3.7675954077811653,
+      "ngtdm-busy": 42.57269656891066,
+      "ngtdm-cmplx": 12.865700477772794,
+      "ngtdm-coarse": 0.00021180706546333018,
+      "ngtdm-con": 0.0064593744229939345,
+      "ngtdm-str": 0.015349420777119168,
+      "niqe": 4.091470024902752,
+      "ori-en": 4.050443825587464,
+      "otsu-eta": 0.7046441735137549,
+      "piqe": 17.158209627823794,
+      "rms-8": 5.327028870927665,
+      "sd": 27.230068067917767,
+      "sf": 5.881735017374477,
+      "skew": 0.06353134071066438,
+      "sml": 5.964077725883642,
+      "ten": 1319.5249956754888,
+      "tmqi-n": 0.19546240975257584,
+      "tv": 5.091484307186258,
+      "voll-f4": 6034703
+    }
+  },
+  "sources": {
+    "entrance-max/fusion": {
+      "cc": [
+        0.3417786841223821,
+        0.7576604201132782
+      ],
+      "mae": [
+        26.817917562724013,
+        31.32805734767025
+      ],
+      "mi": [
+        4.151470936730075,
+        2.8096195933692085
+      ],
+      "ms-ssim": [
+        0.7148503524557313,
+        0.6716750138045
+      ],
+      "mse": [
+        3512.886376344086,
+        2485.879082437276
+      ],
+      "nmi": [
+        1.4204505179618443,
+        1.2488288216305576
+      ],
+      "psnr": [
+        12.674162580228856,
+        14.176003609015517
+      ],
+      "qabf": [
+        0.6445902799111933,
+        0.510780283874281
+      ],
+      "rmse": [
+        59.269607526489374,
+        49.858590858920955
+      ],
+      "ssim": [
+        0.7730498391702134,
+        0.671726033882824
+      ],
+      "vif": [
+        0.5563095185776546,
+        0.40356008962054407
+      ]
+    },
+    "entrance-mean/fusion": {
+      "cc": [
+        0.424264078879547,
+        0.7919782264298135
+      ],
+      "mae": [
+        29.019702508960574,
+        29.126272401433692
+      ],
+      "mi": [
+        1.0523069027533036,
+        1.1742219550564348
+      ],
+      "ms-ssim": [
+        0.7046547099106824,
+        0.7681385294394603
+      ],
+      "mse": [
+        1498.7135304659498,
+        1500.919340501792
+      ],
+      "nmi": [
+        1.0846459829703103,
+        1.0948053828435726
+      ],
+      "psnr": [
+        16.373617327076943,
+        16.36723007009866
+      ],
+      "qabf": [
+        0.3453792296081969,
+        0.26541165909962017
+      ],
+      "rmse": [
+        38.71322164927572,
+        38.74170027892158
+      ],
+      "ssim": [
+        0.7978791247088263,
+        0.7823703316608576
+      ],
+      "vif": [
+        0.2854988995782774,
+        0.2518586598733918
+      ]
+    },
+    "entrance/fusion": {
+      "cc": [
+        0.2857034281899209,
+        0.8360177441160875
+      ],
+      "mae": [
+        35.45732616487455,
+        23.87467741935484
+      ],
+      "mi": [
+        1.154147662812511,
+        1.257213662404559
+      ],
+      "ms-ssim": [
+        0.6956164832526764,
+        0.7948180717497911
+      ],
+      "mse": [
+        3004.8069749103943,
+        1115.0997311827957
+      ],
+      "nmi": [
+        1.0909229542855723,
+        1.0992567155826796
+      ],
+      "psnr": [
+        13.352637821743388,
+        17.657666497479237
+      ],
+      "qabf": [
+        0.40495179666959225,
+        0.38467891428253626
+      ],
+      "rmse": [
+        54.81611966301878,
+        33.39310903738668
+      ],
+      "ssim": [
+        0.7714146466413482,
+        0.8013542906415363
+      ],
+      "vif": [
+        0.26974177888798684,
+        0.30647790737946445
+      ]
+    },
+    "tno-max/fusion": {
+      "cc": [
+        -0.13212497648254656,
+        0.8439074623223147
+      ],
+      "mae": [
+        82.24483758965691,
+        15.119277947827676
+      ],
+      "mi": [
+        2.322183642859785,
+        5.350424662933547
+      ],
+      "ms-ssim": [
+        0.2395390886117525,
+        0.7566178301353605
+      ],
+      "mse": [
+        13684.302035268856,
+        1184.6706393622367
+      ],
+      "nmi": [
+        1.195430837128368,
+        1.5688981964755646
+      ],
+      "psnr": [
+        6.768577096487323,
+        17.394827357450165
+      ],
+      "qabf": [
+        0.33430574414223097,
+        0.782875944533627
+      ],
+      "rmse": [
+        116.97992150479867,
+        34.419044718908694
+      ],
+      "ssim": [
+        0.4183577393889507,
+        0.844138734300652
+      ],
+      "vif": [
+        0.19954658332596095,
+        0.663471664402857
+      ]
+    },
+    "tno/fusion": {
+      "cc": [
+        0.48734006659888324,
+        0.4557625387539625
+      ],
+      "mae": [
+        48.80223514093837,
+        48.56188039654621
+      ],
+      "mi": [
+        1.0312958871386977,
+        1.488131980204975
+      ],
+      "ms-ssim": [
+        0.6433486696495122,
+        0.45261887846995824
+      ],
+      "mse": [
+        3734.025737813514,
+        3700.7104595915757
+      ],
+      "nmi": [
+        1.082826579785789,
+        1.1186218036384867
+      ],
+      "psnr": [
+        12.40903053748728,
+        12.447952532709506
+      ],
+      "qabf": [
+        0.3098529097587226,
+        0.2500270656124068
+      ],
+      "rmse": [
+        61.10667506756945,
+        60.83346496453721
+      ],
+      "ssim": [
+        0.6049788506872491,
+        0.7130549064759534
+      ],
+      "vif": [
+        0.27955766868650667,
+        0.1604343096485125
+      ]
+    }
+  }
+}
+      </script>
+      <header class="measure-head">
+        <div><h1><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/badges.svg#camera"/></svg>在线计算</h1><p>选择示例或本地图像，计算在浏览器内完成，图像不会上传。</p></div>
+        <a href="#metric-guide">查看指标目录 ↓</a>
+      </header>
+      <div class="measure-content"><div class="measure-modes" role="group" aria-label="评估模式"><button type="button" data-metric-mode="single" aria-pressed="false"><strong>单图统计</strong><span>单张图像 · 128 项</span></button><button type="button" data-metric-mode="fusion" aria-pressed="true"><strong>融合对照</strong><span>IR、VIS、F · 73 项</span></button></div>
+      <div class="measure-toolbar"><label>样例图像<select id="metric-example"><option value="farm">TNO · 农场</option><option value="entrance">TNO · 行人</option></select></label><label>融合方式<select id="metric-fusion-method"><option value="mean">逐像素均值</option><option value="max">逐像素最大值</option></select></label><small>支持 PNG、JPEG、WebP、BMP，每张最多 20 MB。</small></div>
+      <div class="measure-sources">
+        <div class="measure-source" data-source="ir"><button type="button" class="measure-frame" data-enlarge="ir" disabled aria-label="放大输入 IR" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 IR</strong><span data-image-name>待选择</span></div><label class="measure-file">选择图片<input id="metric-file-ir" type="file" data-metric-file="ir" aria-label="选择输入 IR" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div>
+        <div class="measure-source" data-source="vis"><button type="button" class="measure-frame" data-enlarge="vis" disabled aria-label="放大输入 VIS" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 VIS</strong><span data-image-name>待选择</span></div><label class="measure-file">选择图片<input id="metric-file-vis" type="file" data-metric-file="vis" aria-label="选择输入 VIS" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div>
+        <div class="measure-source" data-source="fused"><button type="button" class="measure-frame" data-enlarge="fused" disabled aria-label="放大融合图 F" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>融合图 F</strong><span data-image-name>待选择</span></div><label class="measure-file">选择图片<input id="metric-file" type="file" data-metric-file="fused" aria-label="选择融合图 F" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div></div>
+      <p class="measure-hint" id="metric-hint">三张图需完成配准，宽高一致。每张最多 400 万像素。</p>
+      <details class="measure-protocol"><summary>样例来源与计算约定</summary>
+        <p>农场与行人的两路输入均来自 Alexander Toet / TNO（Soesterberg, The Netherlands）。<a class="text-link" href="https://doi.org/10.6084/m9.figshare.1008029.v2" target="_blank" rel="noopener noreferrer">原始数据 ↗</a> · <a class="text-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>。行人对应 Kaptein_1123 场景，融合原图由本站提供，三张图均为 620 × 450 像素。</p><p>融合对照中，均值取两路同位置灰度的算术平均并四舍五入，最大值逐像素保留较亮的灰度。行人默认展示本站提供的融合图。渐变的红外输入沿水平方向变化，可见光输入沿垂直方向变化。棋盘的两路方格边长分别为 16 和 32 像素。黑白使用一张纯黑图与一张纯白图。单图统计直接读取对应示例；选择本地图像时按原图计算。</p><p>按解码后的原始分辨率计算，透明像素与白底合成，彩色图按 0.299R + 0.587G + 0.114B 四舍五入到 8 位灰度。单图指标描述评估图的灰度、纹理或清晰度。融合对照指标把 IR 和 VIS 当作源输入。接近某一路输入的程度，应结合任务及另一模态的信息保留情况解读。</p><p>MMIFusion 主站于 2026 年 11 月 28 日更新了 AG、PIQE、SSIM、GMSD、QY 的计算约定和转灰度时的舍入。同日校正了 LABF 和 NABF 的梯度尺度与边界处理，提高了近常量图像的标准差和相关系数精度，以及互信息对微弱关联的分辨能力。比较旧实验时，请用同一版本重算各组图像。</p></details>
+      <details class="measure-protocol" id="metric-coverage"><summary>常用基准覆盖与指标选择</summary>
+        <p>做红外与可见光融合，可先查看<a class="text-link" href="#definition-Qabf">边缘保留（Qabf）</a>、<a class="text-link" href="#definition-MI">互信息（MI）</a>与<a class="text-link" href="#definition-QP">相位一致性（QP）</a>。多曝光可查看 <a class="text-link" href="#definition-MEF-SSIM">MEF-SSIM</a>。相同指标在不同工具中可能使用不同的窗口和边界处理，展开条目可核对本站公式。</p><p>复现 CDDFuse 时，作者代码的 VIFF 函数对应本站 <a class="text-link" href="#definition-VIF">VIF</a>。其 MI 以 nat 计，本站 bit 值乘 ln 2 即可换算。其 SSIM 对两路求和，本站取均值，复现时还需核对窗口。<a class="text-link" href="https://github.com/Zhaozixiang1228/MMIF-CDDFuse/blob/main/utils/Evaluator.py" target="_blank" rel="noopener noreferrer">查看 CDDFuse 作者实现 ↗</a></p>
+      <p>DenseFuse 与 NestFuse 的 SSIMa 对两路 SSIM 取均值，可查<a class="text-link" href="#definition-SSIM">SSIM</a>。DenseFuse 的 MS_SSIM 引用 Ma 等的<a class="text-link" href="#definition-MEF-SSIM">多曝光结构相似性</a>，NestFuse 的 VIF 引用 Han 等的<a class="text-link" href="#definition-VIFF">融合视觉保真度</a>。<a class="text-link" href="https://arxiv.org/pdf/1804.08361#page=6" target="_blank" rel="noopener noreferrer">DenseFuse 公式（8） ↗</a> · <a class="text-link" href="https://arxiv.org/pdf/2007.00328#page=6" target="_blank" rel="noopener noreferrer">NestFuse 公式（11） ↗</a></p>
+      <p>运行 Fast-FMI 时，作者的 fmi.m 省略特征参数会选择<a class="text-link" href="#definition-FMI-EDGE">二值边缘（FMI-EDGE）</a>。要比较原始灰度，在作者函数中指定 none，对应本站<a class="text-link" href="#definition-FMI-PIXEL">像素版</a>。<a class="text-link" href="https://github.com/mhaghighat/fmi/blob/master/fmi.m#L54-L85" target="_blank" rel="noopener noreferrer">查看特征选择代码 ↗</a></p>
+      <p>复现 VIFB 的交叉熵可选 <a class="text-link" href="#definition-CE">CE</a>。若源图的某个灰度在融合图中消失，CE 跳过该灰度，<a class="text-link" href="#definition-OCE">OCE</a> 则返回正无穷。</p><p>单图统计中的共生、游程、连通区和邻域指标描述纹理。<a class="text-link" href="#definition-NIQE">NIQE</a> 衡量图像与自然照片统计的距离，<a class="text-link" href="#definition-BRISQUE">BRISQUE</a> 根据自然图像训练模型预测失真程度。评价红外图时，可将这些结果与目标边缘、可见光纹理及融合对照分数一起解读。</p><p><a class="text-link" href="https://github.com/MMIFusion/MMIFusion.github.io/blob/main/docs/METRIC-COVERAGE.md" target="_blank" rel="noopener noreferrer">查看基准清单、同义指标与适用范围 ↗</a></p></details>
+<nav class="measure-quick" aria-labelledby="metric-quick-title"><h3 id="metric-quick-title">图像融合常用 32 项</h3><p>选择指标跳到本次结果。EN、SD、SF、AG 直接取自当前融合图。</p><div class="measure-quick-legend" aria-label="指标方向"><span class="direction-higher">↑ 越大越好</span><span class="direction-lower">↓ 越小越好</span><span class="direction-proxy">↗ 通常看高值，也受噪声或反差影响</span></div><div class="measure-quick-grid">
+        <a href="#result-MI" aria-label="MI 互信息，越大越好" title="↑ 越大越好"><b>MI <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>互信息</span></a>
+        <a href="#result-Qabf" aria-label="Qabf 边缘保留，越大越好" title="↑ 越大越好"><b>Qabf <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>边缘保留</span></a>
+        <a href="#result-VIF" aria-label="VIF 视觉保真，越大越好" title="↑ 越大越好"><b>VIF <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>视觉保真</span></a>
+        <a href="#result-SCD" aria-label="SCD 差分相关，越大越好" title="↑ 越大越好"><b>SCD <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>差分相关</span></a>
+        <a href="#result-fused-EN" aria-label="EN 信息熵，通常看高值" title="↑ 通常看高值"><b>EN <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>信息熵</span></a>
+        <a href="#result-fused-SD" aria-label="SD 灰度反差，通常看高值" title="↑ 通常看高值"><b>SD <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>灰度反差</span></a>
+        <a href="#result-fused-SF" aria-label="SF 空间频率，通常看高值" title="↑ 通常看高值"><b>SF <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>空间频率</span></a>
+        <a href="#result-fused-AG" aria-label="AG 平均梯度，通常看高值" title="↑ 通常看高值"><b>AG <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>平均梯度</span></a>
+        <a href="#result-SSIM" aria-label="SSIM 结构相似，越大越好" title="↑ 越大越好"><b>SSIM <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>结构相似</span></a>
+        <a href="#result-MS-SSIM" aria-label="MS-SSIM 多尺度结构，越大越好" title="↑ 越大越好"><b>MS-SSIM <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>多尺度结构</span></a>
+        <a href="#result-CC" aria-label="CC 灰度相关，越大越好" title="↑ 越大越好"><b>CC <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>灰度相关</span></a>
+        <a href="#result-NABF" aria-label="NABF 融合伪影，越小越好" title="↓ 越小越好"><b>NABF <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>融合伪影</span></a>
+        <a href="#result-FMI-PIXEL" aria-label="FMI-PIXEL 像素特征互信息，越大越好" title="↑ 越大越好"><b>FMI-PIXEL <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>像素特征互信息</span></a>
+        <a href="#result-FMI-DCT" aria-label="FMI-DCT 余弦特征互信息，越大越好" title="↑ 越大越好"><b>FMI-DCT <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>余弦特征互信息</span></a>
+        <a href="#result-FMI-WAVELET" aria-label="FMI-WAVELET 小波特征互信息，越大越好" title="↑ 越大越好"><b>FMI-WAVELET <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>小波特征互信息</span></a>
+        <a href="#result-VIFF" aria-label="VIFF 融合视觉保真，越大越好" title="↑ 越大越好"><b>VIFF <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>融合视觉保真</span></a>
+        <a href="#result-Qw" aria-label="Qw 显著性加权，越大越好" title="↑ 越大越好"><b>Qw <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>显著性加权</span></a>
+        <a href="#result-QY" aria-label="QY 局部结构保留，越大越好" title="↑ 越大越好"><b>QY <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>局部结构保留</span></a>
+        <a href="#result-QCB" aria-label="QCB 显著对比度，越大越好" title="↑ 越大越好"><b>QCB <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>显著对比度</span></a>
+        <a href="#result-QCV" aria-label="QCV 区域视觉失真，越小越好" title="↓ 越小越好"><b>QCV <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>区域视觉失真</span></a>
+        <a href="#result-QP" aria-label="QP 相位一致性，越大越好" title="↑ 越大越好"><b>QP <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>相位一致性</span></a>
+        <a href="#result-QNCIE" aria-label="QNCIE 非线性信息熵，越大越好" title="↑ 越大越好"><b>QNCIE <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>非线性信息熵</span></a>
+        <a href="#result-CE" aria-label="CE 交叉熵（VIFB），基准取低值" title="↓ 基准取低值"><b>CE <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>交叉熵（VIFB）</span></a>
+        <a href="#result-LABF" aria-label="LABF 融合边缘损失，越小越好" title="↓ 越小越好"><b>LABF <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>融合边缘损失</span></a>
+        <a href="#result-PSNR" aria-label="PSNR 峰值信噪比，越大越好" title="↑ 越大越好"><b>PSNR <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>峰值信噪比</span></a>
+        <a href="#result-MSE" aria-label="MSE 均方误差，越小越好" title="↓ 越小越好"><b>MSE <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>均方误差</span></a>
+        <a href="#result-RMSE" aria-label="RMSE 均方根误差，越小越好" title="↓ 越小越好"><b>RMSE <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>均方根误差</span></a>
+        <a href="#result-FSIM" aria-label="FSIM 特征相似，越大越好" title="↑ 越大越好"><b>FSIM <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>特征相似</span></a>
+        <a href="#result-NMI" aria-label="NMI 归一化互信息，越大越好" title="↑ 越大越好"><b>NMI <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>归一化互信息</span></a>
+        <a href="#result-UIQI" aria-label="UIQI 通用质量指数，越大越好" title="↑ 越大越好"><b>UIQI <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>通用质量指数</span></a>
+        <a href="#result-QS" aria-label="QS 局部融合质量，越大越好" title="↑ 越大越好"><b>QS <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>局部融合质量</span></a>
+        <a href="#result-QE" aria-label="QE 边缘融合质量，越大越好" title="↑ 越大越好"><b>QE <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>边缘融合质量</span></a></div></nav>
+      <div class="measure-result-head"><div><h3 id="metric-results">计算结果</h3><p id="metric-image-info"></p><p id="metric-message" role="status"></p><button type="button" class="text-link" hidden id="metric-retry">重新计算</button></div>
+      <button class="button secondary" type="button" id="metric-export" disabled>导出结果 CSV ↓</button></div>
+      <details id="metric-source-pairs" class="measure-pairs" hidden>
+        <summary><b>双源对照</b><span>分别查看红外、可见光与融合图的 12 项得分</span></summary>
+        <p>IR 是红外图，VIS 是可见光图，F 是融合图。单路相似度高，可能只是更接近该输入。对照两路得分时，请同时查看目标与背景纹理。</p>
+        <table aria-label="分源得分与双源汇总"><thead><tr><th scope="col">指标</th><th scope="col">IR 与 F</th><th scope="col">VIS 与 F</th><th scope="col">双源汇总</th><th scope="col">汇总方式</th></tr></thead><tbody></tbody></table>
+        <div><p>VIF 与 VIFp 使用相同的两路分量。无边缘的输入不参与 Qabf 加权。无定义的分量记作 NA，零误差时 PSNR 为 +∞。</p>
+          <button type="button" class="text-link" id="metric-pair-export" disabled>导出双源对照 CSV ↓</button></div>
+      </details>
+      <div class="measure-result-tools" hidden><label>查找结果<input type="search" id="metric-find" placeholder="如 MI、VIF 或边缘" autocomplete="off" maxlength="180"></label><label>指标大类<select id="metric-category"><option value="">全部大类</option></select></label><label>细分用途<select id="metric-subcategory"><option value="">全部用途</option></select></label><a class="text-link" href="#metric-guide">查看对应公式 ↓</a></div>
+      <div class="measure-matches" hidden><p role="status" id="metric-found"></p><button class="text-link" id="metric-show-all" type="button">清除筛选</button></div>
+      <section class="measure-fused-stats"><h4>当前融合图的单图统计</h4>
+          <div class="measure-values">
+        <div class="measure-value" id="result-fused-EN" data-result-extra="fusion" data-metric-id="EN" data-export-index="205" tabindex="-1"><a href="#definition-EN"><b>EN</b> 信息熵</a><strong id="metric-fused-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-proxy" title="同一场景中常用较高的值表示信息更丰富。噪声也能抬高灰度熵。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-fused-SD" data-result-extra="fusion" data-metric-id="SD" data-export-index="206" tabindex="-1"><a href="#definition-SD"><b>SD</b> 灰度标准差</a><strong id="metric-fused-sd">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示亮度反差较强。极端亮点和过度增强也会抬高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-fused-SF" data-result-extra="fusion" data-metric-id="SF" data-export-index="207" tabindex="-1"><a href="#definition-SF"><b>SF</b> 空间频率</a><strong id="metric-fused-sf">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-fused-AG" data-result-extra="fusion" data-metric-id="AG" data-export-index="208" tabindex="-1"><a href="#definition-AG"><b>AG</b> 平均梯度</a><strong id="metric-fused-ag">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div></div></section>
+      <section class="measure-result-section" data-mode="single" data-category="灰度与分布" hidden><h4>灰度与分布 <small>9 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="全局与局部灰度熵"><h5>全局与局部灰度熵 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-EN" data-result-group="single" data-metric-id="EN" data-export-index="0" tabindex="-1"><a href="#definition-EN"><b>EN</b> 信息熵</a><strong id="metric-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-proxy" title="同一场景中常用较高的值表示信息更丰富。噪声也能抬高灰度熵。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-EN-8" data-result-group="single" data-metric-id="EN-8" data-export-index="8" tabindex="-1"><a href="#definition-EN-8"><b>EN-8</b> 局部灰度熵</a><strong id="metric-en-8">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-proxy" title="同一场景中常用较高的值表示信息更丰富。噪声也能抬高灰度熵。">↑ 通常看高值</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="亮度中心"><h5>亮度中心 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-MEAN" data-result-group="single" data-metric-id="MEAN" data-export-index="1" tabindex="-1"><a href="#definition-MEAN"><b>MEAN</b> 平均亮度</a><strong id="metric-mean">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-MED" data-result-group="single" data-metric-id="MED" data-export-index="2" tabindex="-1"><a href="#definition-MED"><b>MED</b> 灰度中位数</a><strong id="metric-med">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="稳健离散程度"><h5>稳健离散程度 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-IQR" data-result-group="single" data-metric-id="IQR" data-export-index="3" tabindex="-1"><a href="#definition-IQR"><b>IQR</b> 灰度四分位距</a><strong id="metric-iqr">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-MAD" data-result-group="single" data-metric-id="MAD" data-export-index="4" tabindex="-1"><a href="#definition-MAD"><b>MAD</b> 灰度绝对中位差</a><strong id="metric-mad">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="直方图形态"><h5>直方图形态 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-SKEW" data-result-group="single" data-metric-id="SKEW" data-export-index="5" tabindex="-1"><a href="#definition-SKEW"><b>SKEW</b> 灰度偏度</a><strong id="metric-skew">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-KURT" data-result-group="single" data-metric-id="KURT" data-export-index="6" tabindex="-1"><a href="#definition-KURT"><b>KURT</b> 灰度超额峰度</a><strong id="metric-kurt">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-HIST-U" data-result-group="single" data-metric-id="HIST-U" data-export-index="7" tabindex="-1"><a href="#definition-HIST-U"><b>HIST-U</b> 灰度直方图均匀度</a><strong id="metric-hist-u">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="single" data-category="对比度与曝光" hidden><h4>对比度与曝光 <small>11 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="全局对比度"><h5>全局对比度 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-SD" data-result-group="single" data-metric-id="SD" data-export-index="9" tabindex="-1"><a href="#definition-SD"><b>SD</b> 灰度标准差</a><strong id="metric-sd">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示亮度反差较强。极端亮点和过度增强也会抬高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-MIC" data-result-group="single" data-metric-id="MIC" data-export-index="12" tabindex="-1"><a href="#definition-MIC"><b>MIC</b> Michelson 对比度</a><strong id="metric-mic">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GCF" data-result-group="single" data-metric-id="GCF" data-export-index="16" tabindex="-1"><a href="#definition-GCF"><b>GCF</b> 多尺度全局对比因子</a><strong id="metric-gcf">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="灰度范围与可分性"><h5>灰度范围与可分性 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-DR" data-result-group="single" data-metric-id="DR" data-export-index="10" tabindex="-1"><a href="#definition-DR"><b>DR</b> 灰度动态范围</a><strong id="metric-dr">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-OTSU-ETA" data-result-group="single" data-metric-id="OTSU-ETA" data-export-index="13" tabindex="-1"><a href="#definition-OTSU-ETA"><b>OTSU-ETA</b> Otsu 灰度可分性</a><strong id="metric-otsu-eta">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="曝光与色调自然度"><h5>曝光与色调自然度 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-CLIP" data-result-group="single" data-metric-id="CLIP" data-export-index="11" tabindex="-1"><a href="#definition-CLIP"><b>CLIP</b> 端点像素比例</a><strong id="metric-clip">—</strong><div class="measure-reading"><small>%</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-TMQI-N" data-result-group="single" data-metric-id="TMQI-N" data-export-index="19" tabindex="-1"><a href="#definition-TMQI-N"><b>TMQI-N</b> 色调映射自然度分项</a><strong id="metric-tmqi-n">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，越接近模型所用自然照片的亮度和对比度统计。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="局部对比与增强"><h5>局部对比与增强 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-EME" data-result-group="single" data-metric-id="EME" data-export-index="14" tabindex="-1"><a href="#definition-EME"><b>EME</b> 分块对比度增强度</a><strong id="metric-eme">—</strong><div class="measure-reading"><small>自然对数尺度</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-RMS-8" data-result-group="single" data-metric-id="RMS-8" data-export-index="15" tabindex="-1"><a href="#definition-RMS-8"><b>RMS-8</b> 局部 RMS 对比度</a><strong id="metric-rms-8">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示亮度反差较强。极端亮点和过度增强也会抬高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-AME" data-result-group="single" data-metric-id="AME" data-export-index="17" tabindex="-1"><a href="#definition-AME"><b>AME</b> 对数 Michelson 对比度（有效块）</a><strong id="metric-ame">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-EMEE" data-result-group="single" data-metric-id="EMEE" data-export-index="18" tabindex="-1"><a href="#definition-EMEE"><b>EMEE</b> 熵加权增强度（加一平滑）</a><strong id="metric-emee">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="single" data-category="纹理与空间变化" hidden><h4>纹理与空间变化 <small>94 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="空间频率与变化强度"><h5>空间频率与变化强度 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-SF" data-result-group="single" data-metric-id="SF" data-export-index="20" tabindex="-1"><a href="#definition-SF"><b>SF</b> 空间频率</a><strong id="metric-sf">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-AG" data-result-group="single" data-metric-id="AG" data-export-index="21" tabindex="-1"><a href="#definition-AG"><b>AG</b> 平均梯度</a><strong id="metric-ag">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-TV" data-result-group="single" data-metric-id="TV" data-export-index="22" tabindex="-1"><a href="#definition-TV"><b>TV</b> 各向异性总变分密度</a><strong id="metric-tv">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="局部纹理与方向"><h5>局部纹理与方向 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-LBP-EN" data-result-group="single" data-metric-id="LBP-EN" data-export-index="23" tabindex="-1"><a href="#definition-LBP-EN"><b>LBP-EN</b> 局部二值模式熵</a><strong id="metric-lbp-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-COHER" data-result-group="single" data-metric-id="COHER" data-export-index="34" tabindex="-1"><a href="#definition-COHER"><b>COHER</b> 梯度方向一致性</a><strong id="metric-coher">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-ORI-EN" data-result-group="single" data-metric-id="ORI-EN" data-export-index="35" tabindex="-1"><a href="#definition-ORI-EN"><b>ORI-EN</b> 边缘方向熵</a><strong id="metric-ori-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="共生矩阵 · 邻域差异"><h5>共生矩阵 · 邻域差异 <small>6 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLCM-CON" data-result-group="single" data-metric-id="GLCM-CON" data-export-index="24" tabindex="-1"><a href="#definition-GLCM-CON"><b>GLCM-CON</b> 共生矩阵对比度</a><strong id="metric-glcm-con">—</strong><div class="measure-reading"><small>量化灰度²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-HOM" data-result-group="single" data-metric-id="GLCM-HOM" data-export-index="25" tabindex="-1"><a href="#definition-GLCM-HOM"><b>GLCM-HOM</b> 共生矩阵同质性</a><strong id="metric-glcm-hom">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-DEN" data-result-group="single" data-metric-id="GLCM-DEN" data-export-index="30" tabindex="-1"><a href="#definition-GLCM-DEN"><b>GLCM-DEN</b> 共生矩阵差分熵</a><strong id="metric-glcm-den">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-IV" data-result-group="single" data-metric-id="GLCM-IV" data-export-index="31" tabindex="-1"><a href="#definition-GLCM-IV"><b>GLCM-IV</b> 共生矩阵逆方差</a><strong id="metric-glcm-iv">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-DISS" data-result-group="single" data-metric-id="GLCM-DISS" data-export-index="56" tabindex="-1"><a href="#definition-GLCM-DISS"><b>GLCM-DISS</b> 共生矩阵相异性</a><strong id="metric-glcm-diss">—</strong><div class="measure-reading"><small>量化灰度</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-DVAR" data-result-group="single" data-metric-id="GLCM-DVAR" data-export-index="57" tabindex="-1"><a href="#definition-GLCM-DVAR"><b>GLCM-DVAR</b> 共生矩阵差分方差</a><strong id="metric-glcm-dvar">—</strong><div class="measure-reading"><small>量化灰度²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="共生矩阵 · 联合分布"><h5>共生矩阵 · 联合分布 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLCM-ASM" data-result-group="single" data-metric-id="GLCM-ASM" data-export-index="26" tabindex="-1"><a href="#definition-GLCM-ASM"><b>GLCM-ASM</b> 共生矩阵角二阶矩</a><strong id="metric-glcm-asm">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-EN" data-result-group="single" data-metric-id="GLCM-EN" data-export-index="28" tabindex="-1"><a href="#definition-GLCM-EN"><b>GLCM-EN</b> 共生矩阵联合熵</a><strong id="metric-glcm-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-MAX" data-result-group="single" data-metric-id="GLCM-MAX" data-export-index="29" tabindex="-1"><a href="#definition-GLCM-MAX"><b>GLCM-MAX</b> 共生矩阵联合最大概率</a><strong id="metric-glcm-max">—</strong><div class="measure-reading"><small>概率</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="共生矩阵 · 相关与聚类"><h5>共生矩阵 · 相关与聚类 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLCM-COR" data-result-group="single" data-metric-id="GLCM-COR" data-export-index="27" tabindex="-1"><a href="#definition-GLCM-COR"><b>GLCM-COR</b> 共生矩阵相关性</a><strong id="metric-glcm-cor">—</strong><div class="measure-reading"><small>无量纲</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-SHADE" data-result-group="single" data-metric-id="GLCM-SHADE" data-export-index="32" tabindex="-1"><a href="#definition-GLCM-SHADE"><b>GLCM-SHADE</b> 共生矩阵聚类阴影</a><strong id="metric-glcm-shade">—</strong><div class="measure-reading"><small>量化灰度³</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-PROM" data-result-group="single" data-metric-id="GLCM-PROM" data-export-index="33" tabindex="-1"><a href="#definition-GLCM-PROM"><b>GLCM-PROM</b> 共生矩阵聚类显著度</a><strong id="metric-glcm-prom">—</strong><div class="measure-reading"><small>量化灰度⁴</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-AUTO" data-result-group="single" data-metric-id="GLCM-AUTO" data-export-index="63" tabindex="-1"><a href="#definition-GLCM-AUTO"><b>GLCM-AUTO</b> 共生矩阵灰度自相关</a><strong id="metric-glcm-auto">—</strong><div class="measure-reading"><small>量化灰度²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="共生矩阵 · 灰度与和统计"><h5>共生矩阵 · 灰度与和统计 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLCM-JAVG" data-result-group="single" data-metric-id="GLCM-JAVG" data-export-index="54" tabindex="-1"><a href="#definition-GLCM-JAVG"><b>GLCM-JAVG</b> 共生矩阵联合均值</a><strong id="metric-glcm-javg">—</strong><div class="measure-reading"><small>量化灰度</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-JVAR" data-result-group="single" data-metric-id="GLCM-JVAR" data-export-index="55" tabindex="-1"><a href="#definition-GLCM-JVAR"><b>GLCM-JVAR</b> 共生矩阵联合方差</a><strong id="metric-glcm-jvar">—</strong><div class="measure-reading"><small>量化灰度²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-SVAR" data-result-group="single" data-metric-id="GLCM-SVAR" data-export-index="58" tabindex="-1"><a href="#definition-GLCM-SVAR"><b>GLCM-SVAR</b> 共生矩阵和方差</a><strong id="metric-glcm-svar">—</strong><div class="measure-reading"><small>量化灰度²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-SEN" data-result-group="single" data-metric-id="GLCM-SEN" data-export-index="59" tabindex="-1"><a href="#definition-GLCM-SEN"><b>GLCM-SEN</b> 共生矩阵和熵</a><strong id="metric-glcm-sen">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="共生矩阵 · 逆差分"><h5>共生矩阵 · 逆差分 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLCM-ID" data-result-group="single" data-metric-id="GLCM-ID" data-export-index="60" tabindex="-1"><a href="#definition-GLCM-ID"><b>GLCM-ID</b> 共生矩阵逆差分</a><strong id="metric-glcm-id">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-IDN" data-result-group="single" data-metric-id="GLCM-IDN" data-export-index="61" tabindex="-1"><a href="#definition-GLCM-IDN"><b>GLCM-IDN</b> 共生矩阵归一化逆差分</a><strong id="metric-glcm-idn">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-IDMN" data-result-group="single" data-metric-id="GLCM-IDMN" data-export-index="62" tabindex="-1"><a href="#definition-GLCM-IDMN"><b>GLCM-IDMN</b> 共生矩阵归一化逆差分矩</a><strong id="metric-glcm-idmn">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="共生矩阵 · 信息相关"><h5>共生矩阵 · 信息相关 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLCM-IMC1" data-result-group="single" data-metric-id="GLCM-IMC1" data-export-index="64" tabindex="-1"><a href="#definition-GLCM-IMC1"><b>GLCM-IMC1</b> 共生矩阵信息相关一</a><strong id="metric-glcm-imc1">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLCM-IMC2" data-result-group="single" data-metric-id="GLCM-IMC2" data-export-index="65" tabindex="-1"><a href="#definition-GLCM-IMC2"><b>GLCM-IMC2</b> 共生矩阵信息相关二</a><strong id="metric-glcm-imc2">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="灰度游程"><h5>灰度游程 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLRLM-SRE" data-result-group="single" data-metric-id="GLRLM-SRE" data-export-index="36" tabindex="-1"><a href="#definition-GLRLM-SRE"><b>GLRLM-SRE</b> 短游程强调</a><strong id="metric-glrlm-sre">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-LRE" data-result-group="single" data-metric-id="GLRLM-LRE" data-export-index="37" tabindex="-1"><a href="#definition-GLRLM-LRE"><b>GLRLM-LRE</b> 长游程强调</a><strong id="metric-glrlm-lre">—</strong><div class="measure-reading"><small>像素²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-RP" data-result-group="single" data-metric-id="GLRLM-RP" data-export-index="38" tabindex="-1"><a href="#definition-GLRLM-RP"><b>GLRLM-RP</b> 灰度游程百分比</a><strong id="metric-glrlm-rp">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="频谱与小波能量"><h5>频谱与小波能量 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-DCT-EN" data-result-group="single" data-metric-id="DCT-EN" data-export-index="39" tabindex="-1"><a href="#definition-DCT-EN"><b>DCT-EN</b> 余弦频谱熵</a><strong id="metric-dct-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-DCT-HF" data-result-group="single" data-metric-id="DCT-HF" data-export-index="40" tabindex="-1"><a href="#definition-DCT-HF"><b>DCT-HF</b> 余弦高频能量占比</a><strong id="metric-dct-hf">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-HAAR-FINE" data-result-group="single" data-metric-id="HAAR-FINE" data-export-index="41" tabindex="-1"><a href="#definition-HAAR-FINE"><b>HAAR-FINE</b> Haar 细尺度能量占比</a><strong id="metric-haar-fine">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-descriptive" title="描述这张图的亮度、分布或局部变化，应结合场景、传感器与任务解读。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="游程 · 灰度与长度强调"><h5>游程 · 灰度与长度强调 <small>6 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLRLM-LGRE" data-result-group="single" data-metric-id="GLRLM-LGRE" data-export-index="66" tabindex="-1"><a href="#definition-GLRLM-LGRE"><b>GLRLM-LGRE</b> 低灰度游程强调</a><strong id="metric-glrlm-lgre">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-HGRE" data-result-group="single" data-metric-id="GLRLM-HGRE" data-export-index="67" tabindex="-1"><a href="#definition-GLRLM-HGRE"><b>GLRLM-HGRE</b> 高灰度游程强调</a><strong id="metric-glrlm-hgre">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-SRLGE" data-result-group="single" data-metric-id="GLRLM-SRLGE" data-export-index="68" tabindex="-1"><a href="#definition-GLRLM-SRLGE"><b>GLRLM-SRLGE</b> 短游程低灰度强调</a><strong id="metric-glrlm-srlge">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-SRHGE" data-result-group="single" data-metric-id="GLRLM-SRHGE" data-export-index="69" tabindex="-1"><a href="#definition-GLRLM-SRHGE"><b>GLRLM-SRHGE</b> 短游程高灰度强调</a><strong id="metric-glrlm-srhge">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-LRLGE" data-result-group="single" data-metric-id="GLRLM-LRLGE" data-export-index="70" tabindex="-1"><a href="#definition-GLRLM-LRLGE"><b>GLRLM-LRLGE</b> 长游程低灰度强调</a><strong id="metric-glrlm-lrlge">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-LRHGE" data-result-group="single" data-metric-id="GLRLM-LRHGE" data-export-index="71" tabindex="-1"><a href="#definition-GLRLM-LRHGE"><b>GLRLM-LRHGE</b> 长游程高灰度强调</a><strong id="metric-glrlm-lrhge">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="游程 · 非均匀性"><h5>游程 · 非均匀性 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLRLM-GLNU" data-result-group="single" data-metric-id="GLRLM-GLNU" data-export-index="72" tabindex="-1"><a href="#definition-GLRLM-GLNU"><b>GLRLM-GLNU</b> 游程灰度非均匀性</a><strong id="metric-glrlm-glnu">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-GLNUN" data-result-group="single" data-metric-id="GLRLM-GLNUN" data-export-index="73" tabindex="-1"><a href="#definition-GLRLM-GLNUN"><b>GLRLM-GLNUN</b> 游程归一化灰度非均匀性</a><strong id="metric-glrlm-glnun">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-RLNU" data-result-group="single" data-metric-id="GLRLM-RLNU" data-export-index="74" tabindex="-1"><a href="#definition-GLRLM-RLNU"><b>GLRLM-RLNU</b> 游程长度非均匀性</a><strong id="metric-glrlm-rlnu">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-RLNUN" data-result-group="single" data-metric-id="GLRLM-RLNUN" data-export-index="75" tabindex="-1"><a href="#definition-GLRLM-RLNUN"><b>GLRLM-RLNUN</b> 游程归一化长度非均匀性</a><strong id="metric-glrlm-rlnun">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="游程 · 方差与熵"><h5>游程 · 方差与熵 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLRLM-GLV" data-result-group="single" data-metric-id="GLRLM-GLV" data-export-index="76" tabindex="-1"><a href="#definition-GLRLM-GLV"><b>GLRLM-GLV</b> 游程灰度方差</a><strong id="metric-glrlm-glv">—</strong><div class="measure-reading"><small>量化灰度²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-RLV" data-result-group="single" data-metric-id="GLRLM-RLV" data-export-index="77" tabindex="-1"><a href="#definition-GLRLM-RLV"><b>GLRLM-RLV</b> 游程长度方差</a><strong id="metric-glrlm-rlv">—</strong><div class="measure-reading"><small>像素²</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLRLM-RE" data-result-group="single" data-metric-id="GLRLM-RE" data-export-index="78" tabindex="-1"><a href="#definition-GLRLM-RE"><b>GLRLM-RE</b> 游程联合熵</a><strong id="metric-glrlm-re">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="连通区大小 · 尺度与灰度"><h5>连通区大小 · 尺度与灰度 <small>5 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLSZM-SMALL" data-result-group="single" data-metric-id="GLSZM-SMALL" data-export-index="79" tabindex="-1"><a href="#definition-GLSZM-SMALL"><b>GLSZM-SMALL</b> 小区域强调</a><strong id="metric-glszm-small">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-LARGE" data-result-group="single" data-metric-id="GLSZM-LARGE" data-export-index="80" tabindex="-1"><a href="#definition-GLSZM-LARGE"><b>GLSZM-LARGE</b> 大区域强调</a><strong id="metric-glszm-large">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-LOW" data-result-group="single" data-metric-id="GLSZM-LOW" data-export-index="89" tabindex="-1"><a href="#definition-GLSZM-LOW"><b>GLSZM-LOW</b> 连通区低灰度强调</a><strong id="metric-glszm-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-HIGH" data-result-group="single" data-metric-id="GLSZM-HIGH" data-export-index="90" tabindex="-1"><a href="#definition-GLSZM-HIGH"><b>GLSZM-HIGH</b> 连通区高灰度强调</a><strong id="metric-glszm-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-ZP" data-result-group="single" data-metric-id="GLSZM-ZP" data-export-index="94" tabindex="-1"><a href="#definition-GLSZM-ZP"><b>GLSZM-ZP</b> 连通区域比例</a><strong id="metric-glszm-zp">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="连通区大小 · 尺度与灰度组合"><h5>连通区大小 · 尺度与灰度组合 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLSZM-SMALL-LOW" data-result-group="single" data-metric-id="GLSZM-SMALL-LOW" data-export-index="81" tabindex="-1"><a href="#definition-GLSZM-SMALL-LOW"><b>GLSZM-SMALL-LOW</b> 小区域低灰度强调</a><strong id="metric-glszm-small-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-SMALL-HIGH" data-result-group="single" data-metric-id="GLSZM-SMALL-HIGH" data-export-index="82" tabindex="-1"><a href="#definition-GLSZM-SMALL-HIGH"><b>GLSZM-SMALL-HIGH</b> 小区域高灰度强调</a><strong id="metric-glszm-small-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-LARGE-LOW" data-result-group="single" data-metric-id="GLSZM-LARGE-LOW" data-export-index="83" tabindex="-1"><a href="#definition-GLSZM-LARGE-LOW"><b>GLSZM-LARGE-LOW</b> 大区域低灰度强调</a><strong id="metric-glszm-large-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-LARGE-HIGH" data-result-group="single" data-metric-id="GLSZM-LARGE-HIGH" data-export-index="84" tabindex="-1"><a href="#definition-GLSZM-LARGE-HIGH"><b>GLSZM-LARGE-HIGH</b> 大区域高灰度强调</a><strong id="metric-glszm-large-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="连通区大小 · 分布与离散度"><h5>连通区大小 · 分布与离散度 <small>7 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLSZM-NU" data-result-group="single" data-metric-id="GLSZM-NU" data-export-index="85" tabindex="-1"><a href="#definition-GLSZM-NU"><b>GLSZM-NU</b> 区域面积非均匀度</a><strong id="metric-glszm-nu">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-NUN" data-result-group="single" data-metric-id="GLSZM-NUN" data-export-index="86" tabindex="-1"><a href="#definition-GLSZM-NUN"><b>GLSZM-NUN</b> 区域面积归一化非均匀度</a><strong id="metric-glszm-nun">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-VAR" data-result-group="single" data-metric-id="GLSZM-VAR" data-export-index="87" tabindex="-1"><a href="#definition-GLSZM-VAR"><b>GLSZM-VAR</b> 区域面积方差</a><strong id="metric-glszm-var">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-EN" data-result-group="single" data-metric-id="GLSZM-EN" data-export-index="88" tabindex="-1"><a href="#definition-GLSZM-EN"><b>GLSZM-EN</b> 连通区联合熵</a><strong id="metric-glszm-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-GLNU" data-result-group="single" data-metric-id="GLSZM-GLNU" data-export-index="91" tabindex="-1"><a href="#definition-GLSZM-GLNU"><b>GLSZM-GLNU</b> 连通区灰度非均匀度</a><strong id="metric-glszm-glnu">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-GLNUN" data-result-group="single" data-metric-id="GLSZM-GLNUN" data-export-index="92" tabindex="-1"><a href="#definition-GLSZM-GLNUN"><b>GLSZM-GLNUN</b> 连通区灰度归一化非均匀度</a><strong id="metric-glszm-glnun">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLSZM-GLV" data-result-group="single" data-metric-id="GLSZM-GLV" data-export-index="93" tabindex="-1"><a href="#definition-GLSZM-GLV"><b>GLSZM-GLV</b> 连通区灰度方差</a><strong id="metric-glszm-glv">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="连通区边距 · 尺度与灰度"><h5>连通区边距 · 尺度与灰度 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLDZM-SMALL" data-result-group="single" data-metric-id="GLDZM-SMALL" data-export-index="95" tabindex="-1"><a href="#definition-GLDZM-SMALL"><b>GLDZM-SMALL</b> 近边界区域强调</a><strong id="metric-gldzm-small">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLDZM-LARGE" data-result-group="single" data-metric-id="GLDZM-LARGE" data-export-index="96" tabindex="-1"><a href="#definition-GLDZM-LARGE"><b>GLDZM-LARGE</b> 深部区域强调</a><strong id="metric-gldzm-large">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="连通区边距 · 尺度与灰度组合"><h5>连通区边距 · 尺度与灰度组合 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLDZM-SMALL-LOW" data-result-group="single" data-metric-id="GLDZM-SMALL-LOW" data-export-index="97" tabindex="-1"><a href="#definition-GLDZM-SMALL-LOW"><b>GLDZM-SMALL-LOW</b> 近边界区域低灰度强调</a><strong id="metric-gldzm-small-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLDZM-SMALL-HIGH" data-result-group="single" data-metric-id="GLDZM-SMALL-HIGH" data-export-index="98" tabindex="-1"><a href="#definition-GLDZM-SMALL-HIGH"><b>GLDZM-SMALL-HIGH</b> 近边界区域高灰度强调</a><strong id="metric-gldzm-small-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLDZM-LARGE-LOW" data-result-group="single" data-metric-id="GLDZM-LARGE-LOW" data-export-index="99" tabindex="-1"><a href="#definition-GLDZM-LARGE-LOW"><b>GLDZM-LARGE-LOW</b> 深部区域低灰度强调</a><strong id="metric-gldzm-large-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLDZM-LARGE-HIGH" data-result-group="single" data-metric-id="GLDZM-LARGE-HIGH" data-export-index="100" tabindex="-1"><a href="#definition-GLDZM-LARGE-HIGH"><b>GLDZM-LARGE-HIGH</b> 深部区域高灰度强调</a><strong id="metric-gldzm-large-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="连通区边距 · 分布与离散度"><h5>连通区边距 · 分布与离散度 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GLDZM-NU" data-result-group="single" data-metric-id="GLDZM-NU" data-export-index="101" tabindex="-1"><a href="#definition-GLDZM-NU"><b>GLDZM-NU</b> 边距非均匀度</a><strong id="metric-gldzm-nu">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLDZM-NUN" data-result-group="single" data-metric-id="GLDZM-NUN" data-export-index="102" tabindex="-1"><a href="#definition-GLDZM-NUN"><b>GLDZM-NUN</b> 边距归一化非均匀度</a><strong id="metric-gldzm-nun">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLDZM-VAR" data-result-group="single" data-metric-id="GLDZM-VAR" data-export-index="103" tabindex="-1"><a href="#definition-GLDZM-VAR"><b>GLDZM-VAR</b> 边距方差</a><strong id="metric-gldzm-var">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-GLDZM-EN" data-result-group="single" data-metric-id="GLDZM-EN" data-export-index="104" tabindex="-1"><a href="#definition-GLDZM-EN"><b>GLDZM-EN</b> 边距联合熵</a><strong id="metric-gldzm-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="同灰度邻域依赖 · 尺度与灰度"><h5>同灰度邻域依赖 · 尺度与灰度 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-NGLDM-SMALL" data-result-group="single" data-metric-id="NGLDM-SMALL" data-export-index="105" tabindex="-1"><a href="#definition-NGLDM-SMALL"><b>NGLDM-SMALL</b> 低依赖强调</a><strong id="metric-ngldm-small">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-LARGE" data-result-group="single" data-metric-id="NGLDM-LARGE" data-export-index="106" tabindex="-1"><a href="#definition-NGLDM-LARGE"><b>NGLDM-LARGE</b> 高依赖强调</a><strong id="metric-ngldm-large">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-LOW" data-result-group="single" data-metric-id="NGLDM-LOW" data-export-index="115" tabindex="-1"><a href="#definition-NGLDM-LOW"><b>NGLDM-LOW</b> 依赖低灰度强调</a><strong id="metric-ngldm-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-HIGH" data-result-group="single" data-metric-id="NGLDM-HIGH" data-export-index="116" tabindex="-1"><a href="#definition-NGLDM-HIGH"><b>NGLDM-HIGH</b> 依赖高灰度强调</a><strong id="metric-ngldm-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="同灰度邻域依赖 · 尺度与灰度组合"><h5>同灰度邻域依赖 · 尺度与灰度组合 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-NGLDM-SMALL-LOW" data-result-group="single" data-metric-id="NGLDM-SMALL-LOW" data-export-index="107" tabindex="-1"><a href="#definition-NGLDM-SMALL-LOW"><b>NGLDM-SMALL-LOW</b> 低依赖低灰度强调</a><strong id="metric-ngldm-small-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-SMALL-HIGH" data-result-group="single" data-metric-id="NGLDM-SMALL-HIGH" data-export-index="108" tabindex="-1"><a href="#definition-NGLDM-SMALL-HIGH"><b>NGLDM-SMALL-HIGH</b> 低依赖高灰度强调</a><strong id="metric-ngldm-small-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-LARGE-LOW" data-result-group="single" data-metric-id="NGLDM-LARGE-LOW" data-export-index="109" tabindex="-1"><a href="#definition-NGLDM-LARGE-LOW"><b>NGLDM-LARGE-LOW</b> 高依赖低灰度强调</a><strong id="metric-ngldm-large-low">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-LARGE-HIGH" data-result-group="single" data-metric-id="NGLDM-LARGE-HIGH" data-export-index="110" tabindex="-1"><a href="#definition-NGLDM-LARGE-HIGH"><b>NGLDM-LARGE-HIGH</b> 高依赖高灰度强调</a><strong id="metric-ngldm-large-high">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="同灰度邻域依赖 · 分布与离散度"><h5>同灰度邻域依赖 · 分布与离散度 <small>8 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-NGLDM-NU" data-result-group="single" data-metric-id="NGLDM-NU" data-export-index="111" tabindex="-1"><a href="#definition-NGLDM-NU"><b>NGLDM-NU</b> 依赖数非均匀度</a><strong id="metric-ngldm-nu">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-NUN" data-result-group="single" data-metric-id="NGLDM-NUN" data-export-index="112" tabindex="-1"><a href="#definition-NGLDM-NUN"><b>NGLDM-NUN</b> 依赖数归一化非均匀度</a><strong id="metric-ngldm-nun">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-VAR" data-result-group="single" data-metric-id="NGLDM-VAR" data-export-index="113" tabindex="-1"><a href="#definition-NGLDM-VAR"><b>NGLDM-VAR</b> 依赖数方差</a><strong id="metric-ngldm-var">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-EN" data-result-group="single" data-metric-id="NGLDM-EN" data-export-index="114" tabindex="-1"><a href="#definition-NGLDM-EN"><b>NGLDM-EN</b> 依赖联合熵</a><strong id="metric-ngldm-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-GLNU" data-result-group="single" data-metric-id="NGLDM-GLNU" data-export-index="117" tabindex="-1"><a href="#definition-NGLDM-GLNU"><b>NGLDM-GLNU</b> 依赖灰度非均匀度</a><strong id="metric-ngldm-glnu">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-GLNUN" data-result-group="single" data-metric-id="NGLDM-GLNUN" data-export-index="118" tabindex="-1"><a href="#definition-NGLDM-GLNUN"><b>NGLDM-GLNUN</b> 依赖灰度归一化非均匀度</a><strong id="metric-ngldm-glnun">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-GLV" data-result-group="single" data-metric-id="NGLDM-GLV" data-export-index="119" tabindex="-1"><a href="#definition-NGLDM-GLV"><b>NGLDM-GLV</b> 依赖灰度方差</a><strong id="metric-ngldm-glv">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGLDM-ENERGY" data-result-group="single" data-metric-id="NGLDM-ENERGY" data-export-index="120" tabindex="-1"><a href="#definition-NGLDM-ENERGY"><b>NGLDM-ENERGY</b> 依赖矩阵角二阶矩</a><strong id="metric-ngldm-energy">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="邻域灰调差"><h5>邻域灰调差 <small>5 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-NGTDM-COARSE" data-result-group="single" data-metric-id="NGTDM-COARSE" data-export-index="121" tabindex="-1"><a href="#definition-NGTDM-COARSE"><b>NGTDM-COARSE</b> 邻域纹理粗糙度</a><strong id="metric-ngtdm-coarse">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGTDM-CON" data-result-group="single" data-metric-id="NGTDM-CON" data-export-index="122" tabindex="-1"><a href="#definition-NGTDM-CON"><b>NGTDM-CON</b> 邻域灰调对比度</a><strong id="metric-ngtdm-con">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGTDM-BUSY" data-result-group="single" data-metric-id="NGTDM-BUSY" data-export-index="123" tabindex="-1"><a href="#definition-NGTDM-BUSY"><b>NGTDM-BUSY</b> 邻域灰调繁忙度</a><strong id="metric-ngtdm-busy">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGTDM-CMPLX" data-result-group="single" data-metric-id="NGTDM-CMPLX" data-export-index="124" tabindex="-1"><a href="#definition-NGTDM-CMPLX"><b>NGTDM-CMPLX</b> 邻域纹理复杂度</a><strong id="metric-ngtdm-cmplx">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div>
+        <div class="measure-value" id="result-NGTDM-STR" data-result-group="single" data-metric-id="NGTDM-STR" data-export-index="125" tabindex="-1"><a href="#definition-NGTDM-STR"><b>NGTDM-STR</b> 邻域纹理强度</a><strong id="metric-ngtdm-str">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-descriptive" title="衡量特定的纹理特征。在相同分辨率、量化和取样条件下比较其分布。">◇ 无固定优劣</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="single" data-category="清晰度与噪声" hidden><h4>清晰度与噪声 <small>14 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="梯度与差分清晰度"><h5>梯度与差分清晰度 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-EI" data-result-group="single" data-metric-id="EI" data-export-index="42" tabindex="-1"><a href="#definition-EI"><b>EI</b> 边缘强度</a><strong id="metric-ei">—</strong><div class="measure-reading"><small>Sobel 幅值</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-TEN" data-result-group="single" data-metric-id="TEN" data-export-index="43" tabindex="-1"><a href="#definition-TEN"><b>TEN</b> Tenengrad 梯度能量</a><strong id="metric-ten">—</strong><div class="measure-reading"><small>灰度²</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-BREN" data-result-group="single" data-metric-id="BREN" data-export-index="46" tabindex="-1"><a href="#definition-BREN"><b>BREN</b> Brenner 水平清晰度</a><strong id="metric-bren">—</strong><div class="measure-reading"><small>灰度²</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="拉普拉斯与自相关对焦"><h5>拉普拉斯与自相关对焦 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-LAP-VAR" data-result-group="single" data-metric-id="LAP-VAR" data-export-index="44" tabindex="-1"><a href="#definition-LAP-VAR"><b>LAP-VAR</b> 拉普拉斯响应方差</a><strong id="metric-lap-var">—</strong><div class="measure-reading"><small>灰度²</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-SML" data-result-group="single" data-metric-id="SML" data-export-index="45" tabindex="-1"><a href="#definition-SML"><b>SML</b> 修正拉普拉斯均值</a><strong id="metric-sml">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div>
+        <div class="measure-value" id="result-VOLL-F4" data-result-group="single" data-metric-id="VOLL-F4" data-export-index="53" tabindex="-1"><a href="#definition-VOLL-F4"><b>VOLL-F4</b> Vollath 自相关对焦值</a><strong id="metric-voll-f4">—</strong><div class="measure-reading"><small>灰度²</small><span class="measure-direction direction-proxy" title="同一场景中，较高值常表示细节或边缘响应较强。噪声和过度锐化同样会提高它。">↑ 通常看高值</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="噪声强度估计"><h5>噪声强度估计 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-IMMER" data-result-group="single" data-metric-id="IMMER" data-export-index="47" tabindex="-1"><a href="#definition-IMMER"><b>IMMER</b> Immerkaer 噪声标准差估计</a><strong id="metric-immer">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="在同一场景与分辨率下，数值越小，估计的模糊、噪声或分块伪影越轻。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-HH-MAD" data-result-group="single" data-metric-id="HH-MAD" data-export-index="50" tabindex="-1"><a href="#definition-HH-MAD"><b>HH-MAD</b> 小波对角噪声估计</a><strong id="metric-hh-mad">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="在同一场景与分辨率下，数值越小，估计的模糊、噪声或分块伪影越轻。">↓ 越小越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="模糊与边缘扩展"><h5>模糊与边缘扩展 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-BLUR-9" data-result-group="single" data-metric-id="BLUR-9" data-export-index="48" tabindex="-1"><a href="#definition-BLUR-9"><b>BLUR-9</b> Crété 重模糊度</a><strong id="metric-blur-9">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-lower" title="在同一场景与分辨率下，数值越小，估计的模糊、噪声或分块伪影越轻。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-EDGE-WIDTH" data-result-group="single" data-metric-id="EDGE-WIDTH" data-export-index="51" tabindex="-1"><a href="#definition-EDGE-WIDTH"><b>EDGE-WIDTH</b> 垂直边缘扩展宽度</a><strong id="metric-edge-width">—</strong><div class="measure-reading"><small>px</small><span class="measure-direction direction-lower" title="在同一场景与分辨率下，数值越小，估计的模糊、噪声或分块伪影越轻。">↓ 越小越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="块效应与感知质量"><h5>块效应与感知质量 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-BEF-8" data-result-group="single" data-metric-id="BEF-8" data-export-index="49" tabindex="-1"><a href="#definition-BEF-8"><b>BEF-8</b> 八像素网格块效应</a><strong id="metric-bef-8">—</strong><div class="measure-reading"><small>灰度²</small><span class="measure-direction direction-lower" title="在同一场景与分辨率下，数值越小，估计的模糊、噪声或分块伪影越轻。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-PIQE" data-result-group="single" data-metric-id="PIQE" data-export-index="52" tabindex="-1"><a href="#definition-PIQE"><b>PIQE</b> 感知图像质量评价</a><strong id="metric-piqe">—</strong><div class="measure-reading"><small>分</small><span class="measure-direction direction-lower" title="对训练或建模所针对的自然照片，较低的分数通常代表较好的感知质量。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-NIQE" data-result-group="single" data-metric-id="NIQE" data-export-index="126" tabindex="-1"><a href="#definition-NIQE"><b>NIQE</b> 自然图像质量评价</a><strong id="metric-niqe">—</strong><div class="measure-reading"><small>距离</small><span class="measure-direction direction-lower" title="对训练或建模所针对的自然照片，较低的分数通常代表较好的感知质量。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-BRISQUE" data-result-group="single" data-metric-id="BRISQUE" data-export-index="127" tabindex="-1"><a href="#definition-BRISQUE"><b>BRISQUE</b> 灰度空间域盲图像质量评价</a><strong id="metric-brisque">—</strong><div class="measure-reading"><small>分</small><span class="measure-direction direction-lower" title="对训练或建模所针对的自然照片，较低的分数通常代表较好的感知质量。">↓ 越小越好</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="fusion" data-category="信息传递"><h4>信息传递 <small>19 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="灰度互信息"><h5>灰度互信息 <small>6 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-MI" data-result-group="fusion" data-metric-id="MI" data-export-index="0" tabindex="-1"><a href="#definition-MI"><b>MI</b> 互信息</a><strong id="metric-mi">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-NMI" data-result-group="fusion" data-metric-id="NMI" data-export-index="1" tabindex="-1"><a href="#definition-NMI"><b>NMI</b> 归一化互信息</a><strong id="metric-nmi">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QMI" data-result-group="fusion" data-metric-id="QMI" data-export-index="5" tabindex="-1"><a href="#definition-QMI"><b>QMI</b> Hossny 融合互信息</a><strong id="metric-qmi">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QTE" data-result-group="fusion" data-metric-id="QTE" data-export-index="6" tabindex="-1"><a href="#definition-QTE"><b>QTE</b> Tsallis 融合互信息（未归一化）</a><strong id="metric-qte">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-Q-ARIMOTO" data-result-group="fusion" data-metric-id="Q-ARIMOTO" data-export-index="62" tabindex="-1"><a href="#definition-Q-ARIMOTO"><b>Q-ARIMOTO</b> Arimoto 熵融合互信息</a><strong id="metric-q-arimoto">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-Q-NAVA-2010" data-result-group="fusion" data-metric-id="Q-NAVA-2010" data-export-index="63" tabindex="-1"><a href="#definition-Q-NAVA-2010"><b>Q-NAVA-2010</b> Nava 三变量归一化互信息</a><strong id="metric-q-nava-2010">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="联合与条件互信息"><h5>联合与条件互信息 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-JOINT-MI" data-result-group="fusion" data-metric-id="JOINT-MI" data-export-index="2" tabindex="-1"><a href="#definition-JOINT-MI"><b>JOINT-MI</b> 双源联合互信息</a><strong id="metric-joint-mi">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-CMI-IR" data-result-group="fusion" data-metric-id="CMI-IR" data-export-index="3" tabindex="-1"><a href="#definition-CMI-IR"><b>CMI-IR</b> 给定可见光的红外条件互信息</a><strong id="metric-cmi-ir">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-CMI-VIS" data-result-group="fusion" data-metric-id="CMI-VIS" data-export-index="4" tabindex="-1"><a href="#definition-CMI-VIS"><b>CMI-VIS</b> 给定红外的可见光条件互信息</a><strong id="metric-cmi-vis">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="信息关联与均衡"><h5>信息关联与均衡 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-QNCIE" data-result-group="fusion" data-metric-id="QNCIE" data-export-index="7" tabindex="-1"><a href="#definition-QNCIE"><b>QNCIE</b> 非线性相关信息熵</a><strong id="metric-qncie">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-FS" data-result-group="fusion" data-metric-id="FS" data-export-index="9" tabindex="-1"><a href="#definition-FS"><b>FS</b> 融合信息对称性</a><strong id="metric-fs">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-balanced" title="关心两路贡献是否均衡时，最均衡值为 2。贡献相等时仍需检查信息总量。">◎ 越接近 2 越均衡</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="信息距离与散度"><h5>信息距离与散度 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-VI" data-result-group="fusion" data-metric-id="VI" data-export-index="8" tabindex="-1"><a href="#definition-VI"><b>VI</b> 灰度信息变差</a><strong id="metric-vi">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-OCE" data-result-group="fusion" data-metric-id="OCE" data-export-index="10" tabindex="-1"><a href="#definition-OCE"><b>OCE</b> 双源直方图相对熵</a><strong id="metric-oce">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-lower" title="数值越小，灰度分布越接近。该距离忽略像素的空间位置。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-CE" data-result-group="fusion" data-metric-id="CE" data-export-index="71" tabindex="-1"><a href="#definition-CE"><b>CE</b> 交叉熵（VIFB）</a><strong id="metric-ce">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-lower" title="VIFB 只累加共有灰度。直方图部分重叠时可能为负，完全不相交时也可能为 0。">↓ 基准取低值</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="局部特征互信息"><h5>局部特征互信息 <small>5 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-FMI-PIXEL" data-result-group="fusion" data-metric-id="FMI-PIXEL" data-export-index="11" tabindex="-1"><a href="#definition-FMI-PIXEL"><b>FMI-PIXEL</b> 局部像素特征互信息</a><strong id="metric-fmi-pixel">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-FMI-GRAD" data-result-group="fusion" data-metric-id="FMI-GRAD" data-export-index="12" tabindex="-1"><a href="#definition-FMI-GRAD"><b>FMI-GRAD</b> 水平梯度特征互信息</a><strong id="metric-fmi-grad">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-FMI-EDGE" data-result-group="fusion" data-metric-id="FMI-EDGE" data-export-index="72" tabindex="-1"><a href="#definition-FMI-EDGE"><b>FMI-EDGE</b> 二值边缘特征互信息</a><strong id="metric-fmi-edge">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-FMI-DCT" data-result-group="fusion" data-metric-id="FMI-DCT" data-export-index="13" tabindex="-1"><a href="#definition-FMI-DCT"><b>FMI-DCT</b> 余弦变换特征互信息</a><strong id="metric-fmi-dct">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-FMI-WAVELET" data-result-group="fusion" data-metric-id="FMI-WAVELET" data-export-index="14" tabindex="-1"><a href="#definition-FMI-WAVELET"><b>FMI-WAVELET</b> 离散 Meyer 小波特征互信息</a><strong id="metric-fmi-wavelet">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组输入下，数值越大，融合图与源图共享的统计信息通常越多。">↑ 越大越好</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="fusion" data-category="结构与感知"><h4>结构与感知 <small>27 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="线性与差分相关"><h5>线性与差分相关 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-CC" data-result-group="fusion" data-metric-id="CC" data-export-index="15" tabindex="-1"><a href="#definition-CC"><b>CC</b> 相关系数</a><strong id="metric-cc">—</strong><div class="measure-reading"><small>相关系数</small><span class="measure-direction direction-higher" title="数值越大，与源图的正向相关或一致性越强。跨模态解读需考虑源图之间的差异。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-SCD" data-result-group="fusion" data-metric-id="SCD" data-export-index="16" tabindex="-1"><a href="#definition-SCD"><b>SCD</b> 差分相关系数和</a><strong id="metric-scd">—</strong><div class="measure-reading"><small>相关系数和</small><span class="measure-direction direction-higher" title="数值越大，两路差分所体现的互补信息通常保留得越充分。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-CCC" data-result-group="fusion" data-metric-id="CCC" data-export-index="26" tabindex="-1"><a href="#definition-CCC"><b>CCC</b> 一致性相关系数</a><strong id="metric-ccc">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，与源图的正向相关或一致性越强。跨模态解读需考虑源图之间的差异。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="结构相似性系列"><h5>结构相似性系列 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-SSIM" data-result-group="fusion" data-metric-id="SSIM" data-export-index="17" tabindex="-1"><a href="#definition-SSIM"><b>SSIM</b> 结构相似性</a><strong id="metric-ssim">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项参考图像与聚合规则衡量的相似性越高。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-MS-SSIM" data-result-group="fusion" data-metric-id="MS-SSIM" data-export-index="21" tabindex="-1"><a href="#definition-MS-SSIM"><b>MS-SSIM</b> 多尺度结构相似性</a><strong id="metric-ms-ssim">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项参考图像与聚合规则衡量的相似性越高。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-MEF-SSIM" data-result-group="fusion" data-metric-id="MEF-SSIM" data-export-index="35" tabindex="-1"><a href="#definition-MEF-SSIM"><b>MEF-SSIM</b> 多曝光结构相似性</a><strong id="metric-mef-ssim">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="在多曝光输入上，数值越大通常表示曝光序列的局部结构保留得越好。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="局部统计与共离散"><h5>局部统计与共离散 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-UIQI" data-result-group="fusion" data-metric-id="UIQI" data-export-index="18" tabindex="-1"><a href="#definition-UIQI"><b>UIQI</b> 通用图像质量指数</a><strong id="metric-uiqi">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项参考图像与聚合规则衡量的相似性越高。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QILV" data-result-group="fusion" data-metric-id="QILV" data-export-index="31" tabindex="-1"><a href="#definition-QILV"><b>QILV</b> 局部方差质量指数</a><strong id="metric-qilv">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项参考图像与聚合规则衡量的相似性越高。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-CQ-M" data-result-group="fusion" data-metric-id="CQ-M" data-export-index="36" tabindex="-1"><a href="#definition-CQ-M"><b>CQ-M</b> 最大共离散融合质量</a><strong id="metric-cq-m">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="源图加权结构质量"><h5>源图加权结构质量 <small>5 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-Qw" data-result-group="fusion" data-metric-id="Qw" data-export-index="19" tabindex="-1"><a href="#definition-Qw"><b>Qw</b> 显著性加权融合质量</a><strong id="metric-qw">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QS" data-result-group="fusion" data-metric-id="QS" data-export-index="22" tabindex="-1"><a href="#definition-QS"><b>QS</b> Piella 局部融合质量</a><strong id="metric-qs">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QE" data-result-group="fusion" data-metric-id="QE" data-export-index="23" tabindex="-1"><a href="#definition-QE"><b>QE</b> Piella 边缘融合质量</a><strong id="metric-qe">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QY" data-result-group="fusion" data-metric-id="QY" data-export-index="24" tabindex="-1"><a href="#definition-QY"><b>QY</b> Yang 结构融合质量</a><strong id="metric-qy">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QC" data-result-group="fusion" data-metric-id="QC" data-export-index="25" tabindex="-1"><a href="#definition-QC"><b>QC</b> Cvejic 局部融合质量</a><strong id="metric-qc">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="视觉信息保真度"><h5>视觉信息保真度 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-VIF" data-result-group="fusion" data-metric-id="VIF" data-export-index="70" tabindex="-1"><a href="#definition-VIF"><b>VIF</b> 视觉信息保真度（双源求和）</a><strong id="metric-vif">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组源图下，数值越大表示保留的可感知信息通常越多。不同 VIF 版本的标度不同。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-VIFp" data-result-group="fusion" data-metric-id="VIFp" data-export-index="20" tabindex="-1"><a href="#definition-VIFp"><b>VIFp</b> 像素域视觉信息保真度（双源均值）</a><strong id="metric-vifp">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组源图下，数值越大表示保留的可感知信息通常越多。不同 VIF 版本的标度不同。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-VIFF" data-result-group="fusion" data-metric-id="VIFF" data-export-index="28" tabindex="-1"><a href="#definition-VIFF"><b>VIFF</b> 融合视觉信息保真度</a><strong id="metric-viff">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="同一组源图下，数值越大表示保留的可感知信息通常越多。不同 VIF 版本的标度不同。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="感知特征相似度"><h5>感知特征相似度 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-HaarPSI" data-result-group="fusion" data-metric-id="HaarPSI" data-export-index="27" tabindex="-1"><a href="#definition-HaarPSI"><b>HaarPSI</b> Haar 小波感知相似性</a><strong id="metric-haarpsi">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项参考图像与聚合规则衡量的相似性越高。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-FSIM" data-result-group="fusion" data-metric-id="FSIM" data-export-index="37" tabindex="-1"><a href="#definition-FSIM"><b>FSIM</b> 特征相似性</a><strong id="metric-fsim">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项参考图像与聚合规则衡量的相似性越高。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QP" data-result-group="fusion" data-metric-id="QP" data-export-index="61" tabindex="-1"><a href="#definition-QP"><b>QP</b> Zhao 相位一致性融合度</a><strong id="metric-qp">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="视觉对比与失真"><h5>视觉对比与失真 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-QCB" data-result-group="fusion" data-metric-id="QCB" data-export-index="29" tabindex="-1"><a href="#definition-QCB"><b>QCB</b> Chen–Blum 对比度保留度</a><strong id="metric-qcb">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-QCV" data-result-group="fusion" data-metric-id="QCV" data-export-index="30" tabindex="-1"><a href="#definition-QCV"><b>QCV</b> Chen–Varshney 区域视觉失真</a><strong id="metric-qcv">—</strong><div class="measure-reading"><small>加权灰度²</small><span class="measure-direction direction-lower" title="数值越小，检测到的边缘损失、融合伪影或感知失真通常越少。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-NLPD" data-result-group="fusion" data-metric-id="NLPD" data-export-index="32" tabindex="-1"><a href="#definition-NLPD"><b>NLPD</b> 归一化拉普拉斯金字塔距离</a><strong id="metric-nlpd">—</strong><div class="measure-reading"><small>距离</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="视觉加权信噪比"><h5>视觉加权信噪比 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-PSNR-HVS" data-result-group="fusion" data-metric-id="PSNR-HVS" data-export-index="33" tabindex="-1"><a href="#definition-PSNR-HVS"><b>PSNR-HVS</b> 视觉加权峰值信噪比</a><strong id="metric-psnr-hvs">—</strong><div class="measure-reading"><small>dB</small><span class="measure-direction direction-higher" title="数值越大，按本项衡量的像素或视觉加权误差越小。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-PSNR-HVS-M" data-result-group="fusion" data-metric-id="PSNR-HVS-M" data-export-index="34" tabindex="-1"><a href="#definition-PSNR-HVS-M"><b>PSNR-HVS-M</b> 视觉掩蔽峰值信噪比</a><strong id="metric-psnr-hvs-m">—</strong><div class="measure-reading"><small>dB</small><span class="measure-direction direction-higher" title="数值越大，按本项衡量的像素或视觉加权误差越小。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="灰度秩相关"><h5>灰度秩相关 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-SPEARMAN" data-result-group="fusion" data-metric-id="SPEARMAN" data-export-index="64" tabindex="-1"><a href="#definition-SPEARMAN"><b>SPEARMAN</b> Spearman 灰度秩相关</a><strong id="metric-spearman">—</strong><div class="measure-reading"><small>系数</small><span class="measure-direction direction-higher" title="数值越大，与源图的正向相关或一致性越强。跨模态解读需考虑源图之间的差异。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-KENDALL" data-result-group="fusion" data-metric-id="KENDALL" data-export-index="65" tabindex="-1"><a href="#definition-KENDALL"><b>KENDALL</b> Kendall 灰度秩相关</a><strong id="metric-kendall">—</strong><div class="measure-reading"><small>系数</small><span class="measure-direction direction-higher" title="数值越大，与源图的正向相关或一致性越强。跨模态解读需考虑源图之间的差异。">↑ 越大越好</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="fusion" data-category="边缘与细节"><h4>边缘与细节 <small>9 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="边缘保留、损失与增益"><h5>边缘保留、损失与增益 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-Qabf" data-result-group="fusion" data-metric-id="Qabf" data-export-index="38" tabindex="-1"><a href="#definition-Qabf"><b>Qabf</b> 边缘保留度</a><strong id="metric-qabf">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-LABF" data-result-group="fusion" data-metric-id="LABF" data-export-index="41" tabindex="-1"><a href="#definition-LABF"><b>LABF</b> 融合边缘损失</a><strong id="metric-labf">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-lower" title="数值越小，检测到的边缘损失、融合伪影或感知失真通常越少。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-NABF" data-result-group="fusion" data-metric-id="NABF" data-export-index="42" tabindex="-1"><a href="#definition-NABF"><b>NABF</b> 修正融合伪影</a><strong id="metric-nabf">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-lower" title="数值越小，检测到的边缘损失、融合伪影或感知失真通常越少。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-Q-DELTA" data-result-group="fusion" data-metric-id="Q-DELTA" data-export-index="43" tabindex="-1"><a href="#definition-Q-DELTA"><b>Q-DELTA</b> 互补边缘增益</a><strong id="metric-q-delta">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-descriptive" title="衡量两路在边缘保留上的独有贡献，应与总保留量和边缘损失结合解释。">◇ 无固定优劣</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="空间频率与小波细节"><h5>空间频率与小波细节 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-QSF" data-result-group="fusion" data-metric-id="QSF" data-export-index="39" tabindex="-1"><a href="#definition-QSF"><b>QSF</b> 参考空间频率相对误差</a><strong id="metric-qsf">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-zero" title="越接近零，融合图的空间频率与参考频率越接近。正负号表示偏高或偏低。">◎ 接近 0 更好</span></div></div>
+        <div class="measure-value" id="result-Q-M" data-result-group="fusion" data-metric-id="Q-M" data-export-index="46" tabindex="-1"><a href="#definition-Q-M"><b>Q-M</b> 双尺度小波细节保持</a><strong id="metric-q-m">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-higher" title="数值越大，按本项定义衡量的结构或视觉特征通常保留得越充分。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="梯度与边缘相似度"><h5>梯度与边缘相似度 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-GMSD" data-result-group="fusion" data-metric-id="GMSD" data-export-index="40" tabindex="-1"><a href="#definition-GMSD"><b>GMSD</b> 梯度幅值相似度偏差</a><strong id="metric-gmsd">—</strong><div class="measure-reading"><small>指数</small><span class="measure-direction direction-lower" title="数值越小，局部梯度相似度的波动越小。仍需检查整体的结构保留。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-EPI" data-result-group="fusion" data-metric-id="EPI" data-export-index="44" tabindex="-1"><a href="#definition-EPI"><b>EPI</b> 拉普拉斯边缘相关</a><strong id="metric-epi">—</strong><div class="measure-reading"><small>相关系数</small><span class="measure-direction direction-higher" title="数值越大，与源图的正向相关或一致性越强。跨模态解读需考虑源图之间的差异。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-MS-GMSD" data-result-group="fusion" data-metric-id="MS-GMSD" data-export-index="45" tabindex="-1"><a href="#definition-MS-GMSD"><b>MS-GMSD</b> 多尺度梯度幅值相似度偏差</a><strong id="metric-ms-gmsd">—</strong><div class="measure-reading"><small>偏差</small><span class="measure-direction direction-lower" title="数值越小，局部梯度相似度的波动越小。仍需检查整体的结构保留。">↓ 越小越好</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="fusion" data-category="像素误差"><h4>像素误差 <small>11 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="平均偏差与绝对误差"><h5>平均偏差与绝对误差 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-MAE" data-result-group="fusion" data-metric-id="MAE" data-export-index="47" tabindex="-1"><a href="#definition-MAE"><b>MAE</b> 平均绝对误差</a><strong id="metric-mae">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-BIAS" data-result-group="fusion" data-metric-id="BIAS" data-export-index="51" tabindex="-1"><a href="#definition-BIAS"><b>BIAS</b> 有符号亮度偏差</a><strong id="metric-bias">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-zero" title="越接近零，平均亮度偏差越小。局部的正负偏差可能相互抵消。">◎ 接近 0 更好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="平方误差及归一化"><h5>平方误差及归一化 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-MSE" data-result-group="fusion" data-metric-id="MSE" data-export-index="48" tabindex="-1"><a href="#definition-MSE"><b>MSE</b> 均方误差</a><strong id="metric-mse">—</strong><div class="measure-reading"><small>灰度²</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-RMSE" data-result-group="fusion" data-metric-id="RMSE" data-export-index="49" tabindex="-1"><a href="#definition-RMSE"><b>RMSE</b> 均方根误差</a><strong id="metric-rmse">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-NRMSE" data-result-group="fusion" data-metric-id="NRMSE" data-export-index="55" tabindex="-1"><a href="#definition-NRMSE"><b>NRMSE</b> 能量归一化均方根误差</a><strong id="metric-nrmse">—</strong><div class="measure-reading"><small>比值</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="峰值信噪比"><h5>峰值信噪比 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-PSNR" data-result-group="fusion" data-metric-id="PSNR" data-export-index="50" tabindex="-1"><a href="#definition-PSNR"><b>PSNR</b> 峰值信噪比</a><strong id="metric-psnr">—</strong><div class="measure-reading"><small>dB</small><span class="measure-direction direction-higher" title="数值越大，按本项衡量的像素或视觉加权误差越小。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-PSNR-B" data-result-group="fusion" data-metric-id="PSNR-B" data-export-index="56" tabindex="-1"><a href="#definition-PSNR-B"><b>PSNR-B</b> 分块效应峰值信噪比</a><strong id="metric-psnr-b">—</strong><div class="measure-reading"><small>dB</small><span class="measure-direction direction-higher" title="数值越大，按本项衡量的像素或视觉加权误差越小。">↑ 越大越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="误差分位数与极值"><h5>误差分位数与极值 <small>3 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-MAXAE" data-result-group="fusion" data-metric-id="MAXAE" data-export-index="52" tabindex="-1"><a href="#definition-MAXAE"><b>MAXAE</b> 最大绝对误差</a><strong id="metric-maxae">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-MEDAE" data-result-group="fusion" data-metric-id="MEDAE" data-export-index="53" tabindex="-1"><a href="#definition-MEDAE"><b>MEDAE</b> 中位绝对误差</a><strong id="metric-medae">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-P95AE" data-result-group="fusion" data-metric-id="P95AE" data-export-index="54" tabindex="-1"><a href="#definition-P95AE"><b>P95AE</b> 高分位绝对误差</a><strong id="metric-p95ae">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="数值越小，融合图与源图在本项误差或距离上的差异越小。">↓ 越小越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="残差分布"><h5>残差分布 <small>1 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-DIFF-EN" data-result-group="fusion" data-metric-id="DIFF-EN" data-export-index="69" tabindex="-1"><a href="#definition-DIFF-EN"><b>DIFF-EN</b> 有符号残差熵</a><strong id="metric-diff-en">—</strong><div class="measure-reading"><small>bit</small><span class="measure-direction direction-descriptive" title="描述残差的取值多样性。判断误差大小时可同时查看 MAE 或 RMSE。">◇ 无固定优劣</span></div></div></div></section></div></section><section class="measure-result-section" data-mode="fusion" data-category="灰度分布"><h4>灰度分布 <small>7 项</small></h4><div class="measure-topic-grid">
+        <section class="measure-subcategory" data-subcategory="直方图重叠与搬运"><h5>直方图重叠与搬运 <small>2 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-HIST-I" data-result-group="fusion" data-metric-id="HIST-I" data-export-index="57" tabindex="-1"><a href="#definition-HIST-I"><b>HIST-I</b> 直方图交集</a><strong id="metric-hist-i">—</strong><div class="measure-reading"><small>比例</small><span class="measure-direction direction-higher" title="数值越大，灰度分布的重叠或形状一致性越高。像素的空间布局需另行检查。">↑ 越大越好</span></div></div>
+        <div class="measure-value" id="result-W1" data-result-group="fusion" data-metric-id="W1" data-export-index="60" tabindex="-1"><a href="#definition-W1"><b>W1</b> 灰度分布搬运距离</a><strong id="metric-w1">—</strong><div class="measure-reading"><small>灰度</small><span class="measure-direction direction-lower" title="数值越小，灰度分布越接近。该距离忽略像素的空间位置。">↓ 越小越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="概率分布距离"><h5>概率分布距离 <small>4 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-HELL" data-result-group="fusion" data-metric-id="HELL" data-export-index="58" tabindex="-1"><a href="#definition-HELL"><b>HELL</b> Hellinger 分布距离</a><strong id="metric-hell">—</strong><div class="measure-reading"><small>距离</small><span class="measure-direction direction-lower" title="数值越小，灰度分布越接近。该距离忽略像素的空间位置。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-JS-D" data-result-group="fusion" data-metric-id="JS-D" data-export-index="59" tabindex="-1"><a href="#definition-JS-D"><b>JS-D</b> Jensen–Shannon 分布距离</a><strong id="metric-js-d">—</strong><div class="measure-reading"><small>距离</small><span class="measure-direction direction-lower" title="数值越小，灰度分布越接近。该距离忽略像素的空间位置。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-HIST-KS" data-result-group="fusion" data-metric-id="HIST-KS" data-export-index="66" tabindex="-1"><a href="#definition-HIST-KS"><b>HIST-KS</b> 灰度累积分布最大距离</a><strong id="metric-hist-ks">—</strong><div class="measure-reading"><small>距离</small><span class="measure-direction direction-lower" title="数值越小，灰度分布越接近。该距离忽略像素的空间位置。">↓ 越小越好</span></div></div>
+        <div class="measure-value" id="result-HIST-CHI2" data-result-group="fusion" data-metric-id="HIST-CHI2" data-export-index="67" tabindex="-1"><a href="#definition-HIST-CHI2"><b>HIST-CHI2</b> 对称卡方直方图距离</a><strong id="metric-hist-chi2">—</strong><div class="measure-reading"><small>距离</small><span class="measure-direction direction-lower" title="数值越小，灰度分布越接近。该距离忽略像素的空间位置。">↓ 越小越好</span></div></div></div></section>
+        <section class="measure-subcategory" data-subcategory="直方图形状相关"><h5>直方图形状相关 <small>1 项</small></h5>
+          <div class="measure-values">
+        <div class="measure-value" id="result-HIST-COR" data-result-group="fusion" data-metric-id="HIST-COR" data-export-index="68" tabindex="-1"><a href="#definition-HIST-COR"><b>HIST-COR</b> 直方图形状相关系数</a><strong id="metric-hist-cor">—</strong><div class="measure-reading"><small>系数</small><span class="measure-direction direction-higher" title="数值越大，灰度分布的重叠或形状一致性越高。像素的空间布局需另行检查。">↑ 越大越好</span></div></div></div></section></div></section></div>
+      <dialog id="metric-preview" class="measure-dialog" aria-labelledby="metric-preview-caption"><div><h3 id="metric-preview-caption">图像预览</h3><button type="button" data-preview-close autofocus>关闭</button></div><canvas aria-label="放大图像"></canvas></dialog></div>
+</div>
+<section class="library wrap" aria-labelledby="library-title" id="metric-guide">
+  <div class="shelf">
+    <div class="shelf-title">
+      <h2 id="library-title"><svg class="books" aria-hidden="true" shape-rendering="crispEdges" viewBox="0 0 24 24"><path fill="#1e3658" d="M1 2h7v3h5V4l6-2 4 18-7 2-2-8v8H1z"/><path fill="#5b8efe" d="M3 4h3v16H3z"/><path fill="#4fd9c8" d="M8 7h4v13H8z"/><path fill="#ff9753" d="m14 6 4-1 3 14-4 1z"/><path fill="white" d="M3 6h3v2H3zm0 10h3v2H3zm5-6h4v2H8zm0 6h4v2H8zm7-7 4-1v2l-4 1z"/></svg>指标目录</h2>
+      <div class="shelf-actions">
+        <label class="search"><svg class="ico i-search" aria-hidden="true" viewBox="0 0 20 20"><path d="M15.2 8.6a6.6 6.6 0 1 1-13.2 0 6.6 6.6 0 1 1 13.2 0M13.3 13.3l4.6 4.6"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索指标" aria-label="搜索指标名称、缩写或用途"><kbd>/</kbd></label>
+        <button id="export" title="导出筛选结果的 BibTeX 文献" aria-label="导出筛选结果的 BibTeX 文献"><svg class="ico i-export" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>导出文献</span></button>
+      </div>
+    </div>
+    <div class="selectors">
+      <div class="tabs" role="group" aria-label="指标分组">
+        <button data-mode="all" aria-pressed="true">全部 <small>201</small></button>
+        <button data-mode="fusion" aria-pressed="false">双源融合 <small>73</small></button>
+        <button data-mode="single" aria-pressed="false">单图指标 <small>128</small></button>
+        <button data-mode="saved" aria-pressed="false"><svg class="ico i-star" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1.5l2.7 5.4 5.9.85-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 5.9-.85z"/></svg>已收藏 <small id="saved-count">0</small></button>
+      </div>
+      <div class="menus">
+        <label><svg class="ico i-filter" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h3m4 0h9M2 15h9m4 0h3M5 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M11 15a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><select id="category" aria-label="按评估维度筛选"><option value="">全部维度</option></select><svg class="ico i-down" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5"/></svg></label>
+        <label><svg class="ico i-sort" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4h8M3 9h6M3 14h4M14 4v13m-4-4 4 4 4-4"/></svg><select id="order" aria-label="指标排序"><option value="common">常用优先</option><option value="alpha">简称 A–Z</option><option value="class">按评估维度</option></select><svg class="ico i-down" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5"/></svg></label>
+      </div>
+    </div>
+    <div id="filter-note" hidden><span id="result-total" role="status"></span><button id="clear">清除筛选 <svg class="ico i-close" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5"/></svg></button></div>
+  </div>
+  <div class="metric-list" id="metrics"></div>
+  <div class="empty" id="empty" hidden>
+    <img src="assets/logo.svg" width="53" height="42" alt="">
+    <h3>没有找到匹配的指标</h3>
+    <p>试试其他关键字或清除筛选。</p>
+    <button class="flat" id="show-all">查看全部指标</button>
+  </div>
+  <p class="list-end"><span id="list-status"></span><a href="#metric-guide">返回目录 <svg class="ico i-up" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a></p>
+  <noscript>请启用 JavaScript 使用目录，也可访问 <a href="https://mmifusion.github.io/metrics.html#metric-guide">MMIFusion 主站公式库</a>。</noscript>
+</section>
+
+</main><footer class="end">
+  <div class="wrap">
+    <a href="https://mmifusion.github.io/" class="byline"><img src="assets/community.png" width="27" height="27" alt=""> 公众号「多模态信息融合」</a>
+    <div><a href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站</a><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a><button data-dialog="manual">使用说明</button></div>
+  </div>
+</footer>
+<button id="top" aria-label="回到顶部" title="回到顶部" hidden><svg class="ico i-up" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog class="manual" id="manual" aria-labelledby="manual-title">
+  <div class="dialog-head"><h2 id="manual-title">使用说明</h2><button aria-label="关闭说明" data-close><svg class="ico i-close" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5"/></svg></button></div>
+  <div class="dialog-body">
+    <h3>单图和双源融合怎么选？</h3>
+    <p>评估一张图的亮度、纹理或清晰度，选<a href="lab.html?mode=single&amp;sample=custom">单图指标</a>。要比较融合图保留了多少源图的信息，选<a href="lab.html?sample=custom">双源融合</a>。红外图 A、可见光图 B 与融合图 F 需配准且尺寸相同。</p>
+    <p>图像只在浏览器内处理。单图最多 1600 万像素，双源模式每张最多 400 万像素。输入统一转为 8 位灰度，透明像素先与白色背景合成。部分指标另有窗口或尺寸限制。</p>
+    <h3>怎样查找指标？</h3>
+    <p>按 <kbd>/</kbd> 搜索指标名、缩写或相关写法。查询多项时用逗号隔开，例如 <b>EN, MI, SSIM</b>。点击一行即可查看公式、实现和文献。点击星标收藏，收藏记录仅保存在当前浏览器。</p>
+    <p>常用顺序以 <a href="https://mmifusion.github.io/metrics.html#metric-lab" target="_blank" rel="noopener">MMIFusion 主站</a> 的 32 项常用指标为基础，参考 <a href="https://github.com/Zhaozixiang1228/MMIF-CDDFuse" target="_blank" rel="noopener">CDDFuse</a>、<a href="https://github.com/Linfeng-Tang/Evaluation-for-Image-Fusion" target="_blank" rel="noopener">Tang 等的评测工具</a>、<a href="https://github.com/xingchenzhang/VIFB" target="_blank" rel="noopener">VIFB</a>、<a href="https://github.com/xingchenzhang/MEFB" target="_blank" rel="noopener">MEFB</a> 和 <a href="https://github.com/xingchenzhang/MFIFB" target="_blank" rel="noopener">MFIFB</a> 的选项整理。顺序仅用于查找，不代表论文引用量或指标优劣。</p>
+    <h3>如何引用？</h3>
+    <p>展开指标后可复制 LaTeX、参考文献或 BibTeX。原始方法、基础研究、评测应用和标准定义有不同标记。基础统计量可直接查阅定义。同一个缩写可能对应多种计算方式，引用时请核对窗口、灰度级和双源汇总规则。</p>
+    <p>点击“导出文献”可下载当前筛选结果中去重后的 BibTeX。只需要几项时，先收藏，再切到“已收藏”导出。</p>
+    <h3>示例与计算实现</h3>
+    <p>两组源图来自 Alexander Toet 的 <a href="https://doi.org/10.6084/m9.figshare.1008029.v2" target="_blank" rel="noopener">TNO Image Fusion Dataset v2</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 使用。行人场景使用主站提供的融合图，农场场景使用两张源图的逐像素均值并四舍五入。单图分数取自融合图。</p>
+    <p>本页沿用主站的 <a href="assets/metrics-core.js" target="_blank" rel="noopener">JavaScript 计算引擎</a>。页面列出核心代码和调用方式。<a href="assets/MMIFusion-LICENSE.txt" target="_blank" rel="noopener">主站代码许可</a> · <a href="assets/BRISQUE-NOTICE.txt" target="_blank" rel="noopener">BRISQUE 模型说明</a> · <a href="assets/fonts/skylens-OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>
+  </div>
+</dialog>
+</body>
+</html>
