@@ -491,6 +491,7 @@
   }
   function refreshMode(startCalculation=true) {
     lab.dataset.mode=mode;
+    Metrics.refreshReturns();
     const single=mode==='single';
     $('.measure-quick').hidden=single;
     all('[data-metric-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metricMode===mode)));

@@ -1,0 +1,193 @@
+/* 同类指标对照与公式阅读 */
+#contrast, .tools button, .math-actions, .reader-controls, .zoom-group, .copy-math,
+.duo-controls, .choose-preset, .duo-actions, .duo-actions>div, .duo-actions button, .formula-pop {display:flex;align-items:center}
+#contrast {gap:8px; border:1px solid #cedbeb; background:white; border-radius:8px; height:43px; padding:0 14px; color:#263f65; box-shadow:0 2px 0 #eaf0f8; font-size:14px; font-weight:550; white-space:nowrap}
+#contrast:hover {background:#f4f9ff; border-color:#92b2da; color:var(--blue)}
+.math-actions {gap:14px}
+.eng {display:block;font:550 14px/1.5 var(--display);color:#4f6889;margin-bottom:4px}
+.brief .overview p {font-weight:560; line-height:1.65}
+.tools button {justify-content:center}
+#comparison,#formula-reader {
+  padding:0; border:2px solid #233958; border-radius:13px; background:white; color:var(--ink);
+  box-shadow:0 4px #233958,0 18px 62px #18304c32; max-width:none;
+  width:min(1100px,calc(100% - 48px)); max-height:calc(100dvh - 46px); overflow:hidden;
+}
+#comparison[open],#formula-reader[open] {display:flex;flex-direction:column}
+#comparison .dialog-head, #formula-reader .dialog-head {padding:15px 23px}
+#compare-title {display:flex; align-items:center; gap:9px}
+#compare-title .glyph {width:28px; height:28px}
+#comparison .toast,#formula-reader .toast {bottom:12px;position:absolute}
+.duo-controls {padding:14px 22px; position:relative; z-index:5; align-items:center; gap:17px; border-bottom:1px solid #d8e4f2; flex:none}
+.choose-preset {gap:12px; font-size:14px; color:#475f7e; white-space:nowrap}
+.choose-preset select,.add-metric input {appearance:none; background:#fff; border:1px solid #cdd9e9; height:40px; border-radius:7px; font-size:14px; color:var(--ink); padding:0 10px}
+.choose-preset select {background:#f8fbff; appearance:auto; font-weight:560}
+.add-metric {position:relative; width:320px; max-width:100%; margin-left:auto}
+.add-metric input {width:100%; padding-left:38px; outline:none}
+.add-metric input:focus {border-color:#739ae5;box-shadow:0 0 0 3px #346eee19}
+.add-metric input:disabled {background:#f4f6fa}
+.add-metric label {position:absolute; left:12px; top:8px; color:#617792}
+.quota {font:600 14px var(--display); color:#385a82; white-space:nowrap}
+#suggestions {position:absolute; top:calc(100% + 5px); right:0; width:100%; max-height:min(44dvh,316px); background:#fff; border:1px solid #d6e2f0; box-shadow:0 7px 18px #11244623; border-radius:8px; overflow:auto; overscroll-behavior:contain; padding:5px 0}
+#suggestions button {display:flex;gap:8px; width:100%; padding:9px 12px; align-items:center; text-align:left; font-size:13px; color:#354f70}
+#suggestions p {font-size:13px; color:#465b7a; text-align:center; padding:13px 5px}
+#suggestions .glyph {width:22px;height:22px;flex:none}
+#suggestions b {font:650 15px var(--display)}
+#suggestions .i-star {margin-left:auto; fill:#ffd463; stroke:#d69b33; width:14px}
+#suggestions button:is(:hover,[aria-selected=true]) {background:#ebf3ff;color:var(--blue)}
+.duo-main,.reader-body {overflow:auto; min-height:0; overscroll-behavior:contain; padding:18px 22px 22px}
+#compare-lesson {font-size:15px; color:#284569; line-height:1.8; padding:0 0 15px}
+.duo-scroll {border:1px solid #d6e2f0; border-radius:9px; width:100%; overflow:auto; overscroll-behavior-x:contain; scrollbar-width:thin}
+#duo-table {font-size:14px; line-height:1.65; text-align:left; table-layout:fixed; border-collapse:separate; border-spacing:0; min-width:calc(109px + var(--cols) * 196px); width:100%; color:#324b6d}
+#duo-table th,#duo-table td {padding:11px 16px; border-right:1px solid #dce5f2; border-bottom:1px solid #dce5f2; background:#fff; overflow-wrap:anywhere; vertical-align:top}
+#duo-table thead th {background:#edf4ff}
+#duo-table tbody th {background:#f7faff; font-size:13px; color:#456082; font-weight:580}
+#duo-table th:first-child {width:112px; vertical-align:middle; position:sticky; left:0; z-index:2}
+#duo-table th:last-child,#duo-table td:last-child {border-right:0}
+#duo-table tbody tr:last-child > * {border-bottom:none}
+#duo-table thead th>div {display:flex; align-items:center; gap:7px; margin:0 0 4px}
+#duo-table small {display:block; font-size:13px; font-weight:480; line-height:1.55; color:#536889}
+#duo-table .glyph {width:23px; height:23px; flex:none}
+#duo-table [data-detail] {font:700 18px/1.3 var(--display); color:#153563; text-align:left; overflow-wrap:anywhere}
+#duo-table [data-detail]:hover,.duo-actions button:hover,.formula-pop:hover,.copy-math:hover {text-decoration:underline;text-underline-offset:4px}
+#duo-table .drop {margin-left:auto; padding:2px 4px; border-radius:6px; color:#51698b}
+#duo-table .drop:hover {background:#dde9fb}
+#duo-table .drop:disabled {visibility:hidden}
+#duo-table .i-external {width:14px;height:14px;vertical-align:middle}
+#duo-table .duo-score {font:600 15px/1.5 var(--mono); color:#214f91; white-space:nowrap}
+#duo-table .duo-score:hover {color:#195bd6}
+#duo-table .formula-pop {gap:6px; font-size:14px; color:var(--link)}
+.duo-actions {justify-content:space-between; gap:12px; margin-top:17px; flex-wrap:wrap}
+.duo-actions p {font-size:13px; color:var(--muted)}
+.duo-actions>div {gap:18px}
+.duo-actions button,.copy-math {font-size:14px; gap:5px; font-weight:570; color:var(--link); white-space:nowrap}
+.duo-actions button .ico,.copy-math .ico {width:16px;height:16px}
+#formula-reader {width:min(930px,calc(100% - 48px))}
+#reader-title {font-family:var(--display);font-size:21px;font-weight:670;overflow-wrap:anywhere}
+#formula-reader .dialog-head button {flex:none}
+.reader-name {margin-bottom:12px; font:550 15px var(--display); color:#456181}
+.reader-controls {justify-content:space-between; gap:8px}
+.zoom-group {border:1px solid #ccdbef; border-radius:7px; overflow:hidden}
+.zoom-group button {font:600 15px/1 var(--display); min-height:34px; min-width:34px; color:#314e77; background:#f6faff}
+.zoom-group button:disabled {color:#91a3c0}
+.zoom-group button:hover:not(:disabled){background:#e7efff}
+.zoom-group [data-zoom="0"] {font:550 13px var(--sans);border-inline:1px solid #cedcef; padding-inline:11px}
+.reader-math {display:flex; align-items:center; margin-top:14px; border:1px solid #d8e3f4; min-height:146px; background:#f5f8ff; border-radius:8px; color:#152f57; padding:27px 14px; overflow:auto; overscroll-behavior-inline:contain}
+.reader-math math {display:block; margin:auto; width:max-content; min-width:max-content; font-family:math,"Cambria Math","STIX Two Math",serif; line-height:1.25}
+.reader-detail {color:#3f5578; font-size:15px; line-height:1.9}
+.reader-more {text-align:right; font-size:13px; color:var(--muted); margin-top:9px}
+.reader-body h3 {font-size:15px; margin:20px 0 9px}
+.reader-tex {padding:15px; color:#233e62; background:#f1f5fb; border-radius:7px; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.7 var(--mono)}
+@media(max-width:920px) {
+  #comparison,#formula-reader {width:calc(100% - 28px)}
+  .duo-controls {gap:10px}
+  .shelf-actions {gap:9px}
+  .shelf-actions .search {width:min(34vw,295px)}
+  .duo-actions {gap:10px}
+  .duo-controls,.duo-main {padding-inline:15px}
+  .choose-preset span {display:none}
+  .add-metric {width:min(46%,320px); flex:auto}
+  .duo-scroll::after {display:block; content:''}
+}
+@media(max-width:740px) {
+  #contrast {width:40px; height:39px; padding:0; justify-content:center}
+  #contrast span {display:none}
+  .shelf-actions .search {width:min(43vw,310px)}
+  #duo-table th,#duo-table td {padding:10px}
+  #duo-table th:first-child {width:94px}
+  #duo-table {min-width:calc(94px + var(--cols) * 194px)}
+  .duo-actions>div {gap:13px}
+  .duo-actions button {font-size:13px}
+}
+@media(max-width:620px){
+  .shelf-title {gap:8px}
+  .shelf-actions {gap:6px; min-width:0}
+  .shelf-actions .search {width:35vw; min-width:0; flex-shrink:1}
+  #contrast {width:36px; height:36px; flex:none}
+  #export {flex:none}
+  .math-actions {gap:10px}
+  .panel-title {gap:8px}
+  .panel-title button {font-size:12px}
+  .panel-title button .ico {width:13px}
+  .eng {font-size:13px}
+  .tools [data-link]::after {content:'链接'}
+  .tools button,.tools a {font-size:12px;padding-inline:8px}
+  .tools {gap:6px; justify-content:flex-start}
+  .tools a {margin-left:auto}
+  #comparison,#formula-reader {max-height:calc(100dvh - 32px); width:calc(100% - 18px)}
+  #comparison .dialog-head,#formula-reader .dialog-head {padding:9px 13px}
+  #compare-title {font-size:22px}
+  #reader-title {font-size:17px}
+  .duo-main,.reader-body {padding:13px}
+  .duo-controls {display:grid; grid-template-columns:minmax(0,1fr) auto; padding:10px 13px; gap:8px}
+  .choose-preset {grid-area:1/1}
+  .choose-preset select,.add-metric input {height:37px;font-size:16px;width:100%}
+  .add-metric {grid-area:2/1/3/3; width:100%}
+  #compare-lesson {font-size:14px; line-height:1.65; padding-bottom:10px}
+  .duo-scroll {max-height:57dvh}
+  #duo-table {font-size:13px; min-width:calc(73px + var(--cols) * 157px)}
+  #duo-table th,#duo-table td {padding:10px}
+  #duo-table th:first-child {width:74px;font-size:12px}
+  #duo-table .glyph {display:none}
+  #duo-table [data-detail] {font-size:15px}
+  #duo-table thead th {position:sticky; top:0; z-index:3}
+  #duo-table thead th:first-child{z-index:4}
+  #duo-table thead th>div {gap:1px}
+  #duo-table small {font-size:12px}
+  .duo-actions {gap:10px}
+  .duo-actions>div {width:100%;justify-content:space-between;gap:4px}
+  .duo-actions button {font-size:12px;gap:3px}
+  .reader-name {font-size:14px}
+  .zoom-group [data-zoom="0"] {padding-inline:7px}
+  .copy-math {font-size:13px}
+}
+@media(max-width:370px){
+  .shelf h2 {gap:5px; font-size:19px}
+  .shelf .books {width:19px}
+  .shelf-title {gap:5px}
+  .shelf-actions {gap:5px}
+  .shelf-actions .search {width:32vw; padding:0 6px}
+  .tools button,.tools a {padding-inline:6px}
+  .tools button .ico,.tools a .ico {width:14px}
+  .panel-title h3 {font-size:14px; gap:4px}
+  .panel-title button {gap:3px}
+  .math-actions {gap:7px}
+  .zoom-group [data-zoom="0"] {font-size:12px;padding-inline:5px}
+  .zoom-group button {min-width:29px}
+}
+.column-nav {display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px}
+.column-nav button {display:grid;place-items:center;border:1px solid #c8d9ed;color:#1d57b0;border-radius:6px;background:#f6f9ff;min-height:29px;min-width:36px}
+.column-nav button:disabled {color:#92a5bf;background:#f8faff}
+.column-nav span {min-width:130px;text-align:center;font-size:13px;color:var(--muted)}
+#prev-column .ico {transform:rotate(180deg)}
+#duo-table thead th {position:sticky;top:0;z-index:3}
+#duo-table thead th:first-child {z-index:4}
+@media(max-width:620px) {
+ .duo-main {padding-top:8px}
+ #comparison .duo-scroll {container-type:inline-size;max-height:calc(100dvh - 378px); min-height:249px}
+ #duo-table {min-width:calc(74px + var(--cols) * max(118px, (100cqi - 74px)/2))}
+ #duo-table th,#duo-table td {padding:8px}
+ #duo-table th:first-child {font-size:12px;padding-inline:5px;text-align:center}
+ #compare-lesson {font-size:13px;line-height:1.55}
+ .duo-score {font-size:13px!important}
+}
+@media(max-height:540px){
+ #comparison[open],#formula-reader[open] {max-height:calc(100dvh - 14px);overflow:auto;display:block}
+ .reader-body,.duo-main {overflow:visible}
+ #suggestions {max-height:33dvh}
+}
+#filter-note {gap:14px;align-items:center;flex-wrap:wrap; border-bottom:1px solid var(--line)}
+#detail-filter {display:flex;align-items:center;position:relative;max-width:100%;flex:none}
+#topic {appearance:none;font:inherit;background:#fff;padding:4px 26px 4px 10px;min-width:120px;max-width:100%;height:32px;border:1px solid #cedaeb;border-radius:5px}
+#detail-filter .ico {position:absolute;pointer-events:none;right:6px;width:14px}
+.filter-links {margin-left:auto;display:flex;align-items:center;gap:16px}
+#share-subset {display:flex;align-items:center;gap:5px;color:var(--link);font-size:inherit}
+#share-subset .ico {width:15px}
+#clear,#share-subset {min-height:30px;white-space:nowrap}
+#share-subset:hover,#clear:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:675px){
+ #filter-note {row-gap:2px;column-gap:8px;padding-block:5px}
+ #filter-note:has(#detail-filter:not([hidden])) #share-subset {display:none}
+ #detail-filter {min-width:0;flex:1}
+ #topic {min-width:0;max-width:100%;width:100%;font-size:13px}
+ .filter-links {gap:11px}
+}

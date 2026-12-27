@@ -12,7 +12,10 @@ const Metrics = (() => {
   const items = new Map(metricIndex.map(m => [m.id,m]));
   const groups = [...new Set(metricIndex.map(m=>m.category))];
   const storeKey = 'mmif-metrics.saved.v1';
-  const clean = text => text.normalize('NFKC').toLowerCase().replace(/[\s./\\_^{}-]+/g,'');
+  const clean = text => text.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*[:：]\s*)/,'').replace(/\\(?:mathrm|operatorname|text|mathbf)\b/g,'')
+    .replace(/(?:gray|grey)/g,'grey').replace(/neighbou?r/g,'neighbour').replace(/normalised/g,'normalized')
+    .replace(/[\s./\\_^{}()'’·:：、\[\]－—−–$-]+/g,'');
   const escape = text => String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const format = v => {
     if (v === null) return '无定义';
@@ -73,8 +76,8 @@ const Metrics = (() => {
         </div>
       </article>`;
   }
-  function exportPapers() {
-    const refs = new Set(matches.flatMap(m=>m.refs.map(([,key])=>key)));
+  function exportPapers(entries=matches) {
+    const refs = new Set(entries.flatMap(m=>m.refs.map(([,key])=>key)));
     if(!refs.size) return;
     const bib = [...refs].map(asBib).join('\n\n')+'\n';
     const url = URL.createObjectURL(new Blob([bib],{type:'application/x-bibtex;charset=utf-8'}));
@@ -210,6 +213,19 @@ const Metrics = (() => {
       if(wide)eq.tabIndex=0;else eq.removeAttribute('tabindex');
     }
   });
+  function updateReturn(link, m) {
+    if(!isLab)return;
+    const active=document.querySelector('#metric-lab').dataset.mode;
+    const extra=active==='fusion' && extras.has(m.id);
+    link.href='#result-'+(extra?'fused-':'')+m.id;
+    const dest=active===m.group||extra?'本次得分':m.group==='single'?'切换到单图':'切换到双源';
+    link.innerHTML=symbols.calculator+dest;
+  }
+  function refreshReturns(){
+    for(const link of list.querySelectorAll('.start-one')){
+      updateReturn(link,items.get(link.closest('details').dataset.id));
+    }
+  }
   function mount(el,m) {
     const body=document.createElement('div');
     body.className='details-body';
@@ -219,15 +235,16 @@ const Metrics = (() => {
     const extra = m.siteConvention?' · 本站口径':'';
     const official = m.refs.some(([,key]) => citation(papers[key]).link.toLowerCase()===m.source.toLowerCase());
     body.innerHTML=`<div class="brief">
-        <p>${escape(m.brief)}</p>
+        <div class="overview"><span class="eng" lang="en">${escape(m.english)}</span><p>${escape(m.brief)}</p></div>
         <div class="tools">
+          <button data-compare="${m.id}" aria-haspopup="dialog" aria-controls="comparison">${symbols.layers}对照</button>
           <button data-link title="复制指标链接" aria-label="复制 ${m.id} 链接">${symbols.link}</button>
           <a href="${isLab?'#result-'+m.id:'lab.html?'+calc}" class="start-one">${symbols.calculator}${isLab?'本次得分':see+'计算'}</a>
         </div>
       </div>
       <div class="explanation">
         <div class="method">
-          <div class="panel-title"><h3>${symbols.formula}计算公式</h3><button data-tex>${symbols.copy}复制 LaTeX</button></div>
+          <div class="panel-title"><h3>${symbols.formula}计算公式</h3><div class="math-actions"><button data-enlarge-eq>${symbols.full}放大</button><button data-tex>${symbols.copy}复制 LaTeX</button></div></div>
           <div class="equation" aria-label="${escape(m.id)} 公式">${m.math}<span>${escape(m.formula)}</span></div>
           <div class="math-hint">↔ 左右滚动查看完整公式</div>
           <p class="definition">${m.group==='single'?'F 为待评估图像。':'A、B 分别为红外图和可见光图，F 为融合图。'}${escape(m.description)}</p>
@@ -252,11 +269,13 @@ const Metrics = (() => {
         <p class="code-help"></p>
       </section>`;
     el.append(body);
+    updateReturn(body.querySelector('.start-one'),m);
     const eq=body.querySelector('.equation');
     equations.observe(eq);
+    body.querySelector('[data-enlarge-eq]').onclick=()=>openFormula(m);
     body.querySelector('[data-tex]').onclick=()=>copyText(m.tex,'已复制 LaTeX 公式');
     body.querySelector('[data-link]').onclick=()=>{
-      const url = new URL('index.html#'+el.id,location.href);
+      const url = new URL('./#'+el.id,location.href);
       copyText(url.href,'已复制 '+m.id+' 的链接');
     };
     const codeBox=body.querySelector('.code-box');
@@ -264,15 +283,68 @@ const Metrics = (() => {
     showCode(codeBox,m);
   }
 
-  // 查找优先识别简称，多个简称按精确匹配做并集，减少 MI 匹配 FMI 的干扰。
+  // 优先匹配完整简称。空格分隔一组简称，完整英文名和带上下标的写法保留为一个词。
   const exact = new Map(metricIndex.map(m=>[clean(m.id),m.id]));
-  const searchable = new Map(metricIndex.map(m=>[m.id,[m.id,m.name,m.topic||m.subcategory,m.category,...m.aliases,
-      ...m.refs.map(([,key])=>papers[key].title+' '+papers[key].author)].map(clean)]));
-  function matcher(value) {
-    const terms=value.split(/[,，;；、\n]+/).map(clean).filter(Boolean);
-    return id=>!terms.length || terms.some(term=> exact.has(term)
-      ? exact.get(term)===id : searchable.get(id).some((key,i)=>(term.length>=5 || i<4+items.get(id).aliases.length) && key.includes(term)));
+  const exactNames = new Map(metricIndex.map(m=>[clean(m.name),m.id]));
+  const aliases = new Map();
+  const terms = new Map();
+  for (const m of metricIndex) {
+    const names=[m.id,m.name,m.english,...m.aliases].map(clean);
+    const topics=[m.category,m.subcategory].map(clean);
+    for (const term of names.slice(1)) {
+      if (!term) continue;
+      if(!aliases.has(term)) aliases.set(term,new Set());
+      aliases.get(term).add(m.id);
+    }
+    const details=[m.brief,m.method,...m.refs.flatMap(([,k])=>{
+      const p=papers[k];
+      return [p.title,p.author,...p.author.split(' and ').map(shortName),p.doi||''];
+    })].map(clean);
+    terms.set(m.id,{names,topics,details});
   }
+  function tokens(value) {
+    return value.split(/[,，;；、\n|+]+/).flatMap(part=>{
+      const single=clean(part);
+      if(!single)return [];
+      if(exact.has(single)||aliases.has(single))return [single];
+      const words=part.trim().split(/\s+/).map(clean);
+      return words.length>1 && words.every(w=>exact.has(w)||aliases.has(w)) ? words : [single];
+    });
+  }
+  function termMatch(term,id){
+    if(exact.has(term)) return exact.get(term)===id;
+    if(exactNames.has(term)) return exactNames.get(term)===id;
+    const keys=terms.get(id);
+    if(aliases.has(term)&&!/[\u3400-\u9fff]/.test(term)) return aliases.get(term).has(id);
+    if(keys.names.some(name=>name.includes(term)) || keys.topics.some(name=>name.includes(term))) return true;
+    return (term.length>=4||/[\u3400-\u9fff]/.test(term)) && keys.details.some(name=>name.includes(term));
+  }
+  function matcher(value) {
+    const words=tokens(value);
+    return id=>!words.length || words.some(q=>termMatch(q,id));
+  }
+  function ranked(value) {
+    const term=clean(value);
+    return m => {
+      if (exact.get(term)===m.id) return 0;
+      const key=terms.get(m.id);
+      if (key.names.includes(term)) return 1;
+      if (key.names.some(n=>n.startsWith(term))) return 2;
+      if (key.names.some(n=>n.includes(term))) return 3;
+      if (key.topics.some(n=>n.includes(term))) return 4;
+      return 5;
+    };
+  }
+  function searchResults(value) {
+    const match=matcher(value);
+    const found=metricIndex.filter(m=>match(m.id));
+    if(value && tokens(value).length===1) {
+      const priority=ranked(value);
+      found.sort((a,b)=>priority(a)-priority(b));
+    }
+    return found;
+  }
+
   function inGroup(m) {
     if (selected==='all') return true;
     if (selected==='combined') return extras.has(m.id) || m.group==='fusion';
@@ -286,18 +358,34 @@ const Metrics = (() => {
     select.replaceChildren(new Option('全部维度',''),...groups.filter(g=>active.has(g)).map(g=>new Option(g,g)));
     if(active.has(value))select.value=value;
   }
+  const detailFilter=$id('topic');
+  function updateTopics() {
+    const scope=metricIndex.filter(m=>inGroup(m)&&(!select.value||select.value===m.category));
+    const topics=new Map();
+    for (const m of scope)topics.set(m.subcategory,(topics.get(m.subcategory)||0)+1);
+    const visible=Boolean(topic || (select.value && topics.size>1));
+    $id('detail-filter').hidden=!visible;
+    if (!visible) return;
+    if (!topics.has(topic))topic='';
+    const signature=[...topics].join('|');
+    if (detailFilter.dataset.topics!==signature) {
+      detailFilter.replaceChildren(new Option('细分用途',''),
+          ...[...topics].map(([name,count])=>new Option(name+' · '+count,name)));
+      detailFilter.dataset.topics=signature;
+    }
+    detailFilter.value=topic;
+  }
   const collator = new Intl.Collator('en',{numeric:true,sensitivity:'base'});
   function render() {
+    updateTopics();
     for(const button of tabs) button.setAttribute('aria-pressed',String(button.dataset.mode===selected));
     $id('saved-count').textContent=saved.size;
     const value=search.value.trim();
-    const match=matcher(value);
-    const exactId=exact.get(clean(value));
-    matches=metricIndex.filter(m=>inGroup(m)&&(!select.value||m.category===select.value)&&
-      (!topic||m.subcategory===topic)&&match(m.id));
+    const candidates=searchResults(value);
+    matches=candidates.filter(m=>inGroup(m)&&(!select.value||m.category===select.value)&&(!topic||m.subcategory===topic));
     if (order.value==='alpha') matches.sort((a,b)=>collator.compare(a.id,b.id));
     else if(order.value==='class') matches.sort((a,b)=>groups.indexOf(a.category)-groups.indexOf(b.category));
-    else if(exactId) matches.sort((a,b)=>Number(b.id===exactId)-Number(a.id===exactId));
+
     const visible=new Set(matches.map(m=>m.id));
     for(const [id,row] of cards) row.hidden=!visible.has(id);
     let cursor=list.firstElementChild;
@@ -312,8 +400,9 @@ const Metrics = (() => {
     const nothing=!matches.length;
     const noSaved=selected==='saved'&&!saved.size;
     const note=$id('filter-note');
-    note.hidden=!(value||topic||select.value||selected==='combined');
-    $id('result-total').textContent=[selected==='combined'?'融合对照及附加统计':'',topic,'匹配 '+matches.length+' 项'].filter(Boolean).join(' · ');
+    note.hidden=!(value||topic||select.value||selected==='combined'||selected==='saved');
+    $id('share-subset').hidden=nothing;
+    $id('result-total').textContent=[selected==='combined'?'融合与附加统计':'',matches.length+' 项'].filter(Boolean).join(' · ');
     $id('empty').hidden=!nothing;
     $id('empty').querySelector('h3').textContent=noSaved?'还没有收藏指标':'没有找到匹配的指标';
     $id('empty').querySelector('p').textContent=noSaved?'点击指标右侧的星标，即可集中查看并导出文献。':'更换关键词，或清除当前筛选。';
@@ -376,7 +465,24 @@ const Metrics = (() => {
   search.addEventListener('compositionend',applyFilters);
   select.addEventListener('change',()=>{topic='';applyFilters()});
   order.addEventListener('change',applyFilters);
-  $id('export').addEventListener('click',exportPapers);
+  detailFilter.addEventListener('change',()=>{topic=detailFilter.value;applyFilters()});
+  $id('share-subset').onclick=()=>{
+    const url=new URL('index.html',location.href);
+    url.searchParams.set('formula',matches.map(m=>m.id).join(','));
+    if(order.value!=='common')url.searchParams.set('sort',order.value);
+    url.hash='catalog';
+    copyText(url.href,'已复制 '+matches.length+' 项指标的分享链接');
+  };
+  search.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'||event.isComposing||!matches.length)return;
+    event.preventDefault();
+    const first=cards.get(matches[0].id);
+    const item=first.querySelector('details');
+    item.open=true;
+    item.querySelector('summary').focus({preventScroll:true});
+    first.scrollIntoView({block:'start'});
+  });
+  $id('export').addEventListener('click',()=>exportPapers());
   $id('clear').onclick=$id('show-all').onclick=clear;
   document.addEventListener('keydown',e=>{
     if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||e.isComposing ||
@@ -422,7 +528,7 @@ const Metrics = (() => {
   });
   function reveal(hash) {
     if(!hash.startsWith('#definition-'))return;
-    const id=hash.slice(12);
+    const id=hash.slice('#definition-'.length);
     const row=cards.get(id);
     if(!row)return;
     if(row.hidden){setFilters(); const url=guideURL('all','','','');url.hash=hash;history.replaceState(history.state,'',url)}
@@ -496,5 +602,7 @@ const Metrics = (() => {
       updateScene();
     }));
   }
-  return {matcher,guideURL,setFilters,readFilters,reveal};
+  return {refreshReturns, matcher, guideURL, setFilters, readFilters, reveal, items, escape, format, searchResults,
+    iconName, citation, asBib, exportPapers, savedIds:()=>[...saved], visibleIds:()=>matches.map(m=>m.id)};
+
 })();

@@ -325,7 +325,7 @@
   .brief {padding:14px 0; gap:11px}
   .brief p,.method p {font-size:14px}
   .tools {width:100%; justify-content:space-between}
-  .tools button::after {content:"复制链接"; margin-left:5px}
+  .tools [data-link]::after {content:"复制链接"; margin-left:5px}
   .explanation {margin:18px 0}
   .panel-title {margin-bottom:9px}
   .equation {padding:14px 11px; min-height:80px}
