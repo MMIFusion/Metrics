@@ -505,6 +505,7 @@ const Metrics = (() => {
       updateCategories(select.value);
       render();
     }
+    document.dispatchEvent(new Event('metrics:saved'));
     announce((marked?'已收藏 ':'已取消收藏 ')+id+(persisted?'':' · 本次浏览有效'));
   }
   window.addEventListener('storage',event=>{
@@ -516,6 +517,7 @@ const Metrics = (() => {
       }
       updateCategories(select.value);
       render();
+      document.dispatchEvent(new Event("metrics:saved"));
     } catch { /* 忽略不是本页写入的值。 */ }
   });
   list.addEventListener('click',event=>{

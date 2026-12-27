@@ -17,11 +17,13 @@
   <script defer src="assets/catalog.js?v=83b3e637b42d"></script>
   <script defer src="assets/papers.js?v=1c231395f37b"></script>
   <script defer src="assets/nav.js?v=bb960de4bf85"></script>
-  <script defer src="assets/home.js?v=911243cc1e73"></script>
+  <script defer src="assets/home.js?v=5b2e7885016f"></script>
   <script defer src="assets/compare.js?v=798c3878c245"></script>
   <link rel="stylesheet" href="assets/compare.css?v=fe03b8a0d012">
-  <link rel="stylesheet" href="assets/metric-lab.css?v=9a97f05916fb">
-  <script defer src="assets/metric-lab.js?v=487e9adf18d3"></script>
+  <link rel="stylesheet" href="assets/metric-lab.css?v=fdcaf53f2cc5">
+  <link rel="stylesheet" href="assets/bench.css?v=2139ce136c46">
+  <script defer src="assets/bench.js?v=f0b3f99bfc1c"></script>
+  <script defer src="assets/metric-lab.js?v=f9e76d060c77"></script>
   <noscript><style>.metric-lab {display:none}</style></noscript>
 </head>
 <body class="calculator-page">
@@ -933,55 +935,42 @@
         <div><h1><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/badges.svg#camera"/></svg>在线计算</h1><p>选择示例或本地图像，计算在浏览器内完成，图像不会上传。</p></div>
         <a href="#metric-guide">查看指标目录 ↓</a>
       </header>
-      <div class="measure-content"><div class="measure-modes" role="group" aria-label="评估模式"><button type="button" data-metric-mode="single" aria-pressed="false"><strong>单图统计</strong><span>单张图像 · 128 项</span></button><button type="button" data-metric-mode="fusion" aria-pressed="true"><strong>融合对照</strong><span>IR、VIS、F · 73 项</span></button></div>
-      <div class="measure-toolbar"><label>样例图像<select id="metric-example"><option value="farm">TNO · 农场</option><option value="entrance">TNO · 行人</option></select></label><label>融合方式<select id="metric-fusion-method"><option value="mean">逐像素均值</option><option value="max">逐像素最大值</option></select></label><small>支持 PNG、JPEG、WebP、BMP，每张最多 20 MB。</small></div>
+      <div class="measure-content"><div class="input-tools"><div class="measure-modes" role="group" aria-label="评估模式"><button type="button" data-metric-mode="single" aria-pressed="false"><strong>单图统计</strong><span>单张图像 · 128 项</span></button><button type="button" data-metric-mode="fusion" aria-pressed="true"><strong>融合对照</strong><span>IR、VIS、F · 73 项</span></button></div>
+      <div class="measure-toolbar"><label>样例图像<select id="metric-example"><option value="farm">TNO · 农场</option><option value="entrance">TNO · 行人</option></select></label><label>融合方式<select id="metric-fusion-method"><option value="mean">逐像素均值</option><option value="max">逐像素最大值</option></select></label></div></div><div class="format-line"><span>点击选择或将图片拖入对应位置。支持 PNG、JPEG、WebP、BMP，每张最多 20 MB。</span><button type="button" id="reset-inputs" hidden>清空当前输入</button></div>
       <div class="measure-sources">
-        <div class="measure-source" data-source="ir"><button type="button" class="measure-frame" data-enlarge="ir" disabled aria-label="放大输入 IR" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 IR</strong><span data-image-name>待选择</span></div><label class="measure-file">选择图片<input id="metric-file-ir" type="file" data-metric-file="ir" aria-label="选择输入 IR" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div>
-        <div class="measure-source" data-source="vis"><button type="button" class="measure-frame" data-enlarge="vis" disabled aria-label="放大输入 VIS" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 VIS</strong><span data-image-name>待选择</span></div><label class="measure-file">选择图片<input id="metric-file-vis" type="file" data-metric-file="vis" aria-label="选择输入 VIS" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div>
-        <div class="measure-source" data-source="fused"><button type="button" class="measure-frame" data-enlarge="fused" disabled aria-label="放大融合图 F" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>融合图 F</strong><span data-image-name>待选择</span></div><label class="measure-file">选择图片<input id="metric-file" type="file" data-metric-file="fused" aria-label="选择融合图 F" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div></div>
-      <p class="measure-hint" id="metric-hint">三张图需完成配准，宽高一致。每张最多 400 万像素。</p>
-      <details class="measure-protocol"><summary>样例来源与计算约定</summary>
+        <div class="measure-source" data-source="ir"><button type="button" class="measure-frame" data-enlarge="ir" disabled aria-label="放大输入 IR" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 IR</strong><span data-image-name>待选择</span></div><div class="file-line"><label class="measure-file">选择图片<input id="metric-file-ir" type="file" data-metric-file="ir" aria-label="选择输入 IR" accept="image/png,image/jpeg,image/webp,image/bmp"></label><small class="dimensions"></small></div></div>
+        <div class="measure-source" data-source="vis"><button type="button" class="measure-frame" data-enlarge="vis" disabled aria-label="放大输入 VIS" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>输入 VIS</strong><span data-image-name>待选择</span></div><div class="file-line"><label class="measure-file">选择图片<input id="metric-file-vis" type="file" data-metric-file="vis" aria-label="选择输入 VIS" accept="image/png,image/jpeg,image/webp,image/bmp"></label><small class="dimensions"></small></div></div>
+        <div class="measure-source" data-source="fused"><button type="button" class="measure-frame" data-enlarge="fused" disabled aria-label="放大融合图 F" aria-haspopup="dialog" aria-controls="metric-preview"><canvas width="4" height="3" aria-hidden="true"></canvas><span aria-hidden="true">⤢</span></button><div class="measure-source-text"><strong>融合图 F</strong><span data-image-name>待选择</span></div><div class="file-line"><label class="measure-file">选择图片<input id="metric-file" type="file" data-metric-file="fused" aria-label="选择融合图 F" accept="image/png,image/jpeg,image/webp,image/bmp"></label><small class="dimensions"></small></div></div></div>
+      <p class="measure-hint" id="metric-hint">红外、可见光、融合图需配准且尺寸相同。每张最多 400 万像素。</p>
+      <section class="score-summary" aria-labelledby="summary-title">
+ <div class="summary-title">
+   <div>
+    <h2 id="summary-title">常用指标</h2>
+    <span class="summary-progress" id="summary-state" role="status"></span>
+   </div>
+   <div class="summary-links">
+     <button type="button" id="bench-open" class="start-bench" aria-haspopup="dialog" aria-controls="bench" disabled><svg class="ico i-layers" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h6v14H2zM12 3h6v14h-6zM2 7h6m4 0h6"/></svg>方法对比</button>
+     <a href="#metric-results" id="summary-full">全部结果 <svg class="ico i-down" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5"/></svg></a>
+   </div>
+ </div>
+ <div id="summary-values" class="summary-values"></div>
+ <div class="summary-bottom">
+   <label>显示范围<select id="summary-set" aria-label="常用得分筛选"></select></label>
+   <button type="button" id="summary-copy" disabled><svg class="ico i-copy" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 7h10v11H7zM4 14H2V2h10v2"/></svg>复制得分</button>
+   <button type="button" id="summary-csv" disabled><svg class="ico i-export" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出所选</button>
+ </div>
+</section>
+
+<details class="measure-protocol"><summary>样例来源与计算约定</summary>
         <p>农场与行人的两路输入均来自 Alexander Toet / TNO（Soesterberg, The Netherlands）。<a class="text-link" href="https://doi.org/10.6084/m9.figshare.1008029.v2" target="_blank" rel="noopener noreferrer">原始数据 ↗</a> · <a class="text-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>。行人对应 Kaptein_1123 场景，融合原图由本站提供，三张图均为 620 × 450 像素。</p><p>融合对照中，均值取两路同位置灰度的算术平均并四舍五入，最大值逐像素保留较亮的灰度。行人默认展示本站提供的融合图。渐变的红外输入沿水平方向变化，可见光输入沿垂直方向变化。棋盘的两路方格边长分别为 16 和 32 像素。黑白使用一张纯黑图与一张纯白图。单图统计直接读取对应示例；选择本地图像时按原图计算。</p><p>按解码后的原始分辨率计算，透明像素与白底合成，彩色图按 0.299R + 0.587G + 0.114B 四舍五入到 8 位灰度。单图指标描述评估图的灰度、纹理或清晰度。融合对照指标把 IR 和 VIS 当作源输入。接近某一路输入的程度，应结合任务及另一模态的信息保留情况解读。</p><p>MMIFusion 主站于 2026 年 11 月 28 日更新了 AG、PIQE、SSIM、GMSD、QY 的计算约定和转灰度时的舍入。同日校正了 LABF 和 NABF 的梯度尺度与边界处理，提高了近常量图像的标准差和相关系数精度，以及互信息对微弱关联的分辨能力。比较旧实验时，请用同一版本重算各组图像。</p></details>
       <details class="measure-protocol" id="metric-coverage"><summary>常用基准覆盖与指标选择</summary>
         <p>做红外与可见光融合，可先查看<a class="text-link" href="#definition-Qabf">边缘保留（Qabf）</a>、<a class="text-link" href="#definition-MI">互信息（MI）</a>与<a class="text-link" href="#definition-QP">相位一致性（QP）</a>。多曝光可查看 <a class="text-link" href="#definition-MEF-SSIM">MEF-SSIM</a>。相同指标在不同工具中可能使用不同的窗口和边界处理，展开条目可核对本站公式。</p><p>复现 CDDFuse 时，作者代码的 VIFF 函数对应本站 <a class="text-link" href="#definition-VIF">VIF</a>。其 MI 以 nat 计，本站 bit 值乘 ln 2 即可换算。其 SSIM 对两路求和，本站取均值，复现时还需核对窗口。<a class="text-link" href="https://github.com/Zhaozixiang1228/MMIF-CDDFuse/blob/main/utils/Evaluator.py" target="_blank" rel="noopener noreferrer">查看 CDDFuse 作者实现 ↗</a></p>
       <p>DenseFuse 与 NestFuse 的 SSIMa 对两路 SSIM 取均值，可查<a class="text-link" href="#definition-SSIM">SSIM</a>。DenseFuse 的 MS_SSIM 引用 Ma 等的<a class="text-link" href="#definition-MEF-SSIM">多曝光结构相似性</a>，NestFuse 的 VIF 引用 Han 等的<a class="text-link" href="#definition-VIFF">融合视觉保真度</a>。<a class="text-link" href="https://arxiv.org/pdf/1804.08361#page=6" target="_blank" rel="noopener noreferrer">DenseFuse 公式（8） ↗</a> · <a class="text-link" href="https://arxiv.org/pdf/2007.00328#page=6" target="_blank" rel="noopener noreferrer">NestFuse 公式（11） ↗</a></p>
       <p>运行 Fast-FMI 时，作者的 fmi.m 省略特征参数会选择<a class="text-link" href="#definition-FMI-EDGE">二值边缘（FMI-EDGE）</a>。要比较原始灰度，在作者函数中指定 none，对应本站<a class="text-link" href="#definition-FMI-PIXEL">像素版</a>。<a class="text-link" href="https://github.com/mhaghighat/fmi/blob/master/fmi.m#L54-L85" target="_blank" rel="noopener noreferrer">查看特征选择代码 ↗</a></p>
       <p>复现 VIFB 的交叉熵可选 <a class="text-link" href="#definition-CE">CE</a>。若源图的某个灰度在融合图中消失，CE 跳过该灰度，<a class="text-link" href="#definition-OCE">OCE</a> 则返回正无穷。</p><p>单图统计中的共生、游程、连通区和邻域指标描述纹理。<a class="text-link" href="#definition-NIQE">NIQE</a> 衡量图像与自然照片统计的距离，<a class="text-link" href="#definition-BRISQUE">BRISQUE</a> 根据自然图像训练模型预测失真程度。评价红外图时，可将这些结果与目标边缘、可见光纹理及融合对照分数一起解读。</p><p><a class="text-link" href="https://github.com/MMIFusion/MMIFusion.github.io/blob/main/docs/METRIC-COVERAGE.md" target="_blank" rel="noopener noreferrer">查看基准清单、同义指标与适用范围 ↗</a></p></details>
-<nav class="measure-quick" aria-labelledby="metric-quick-title"><h3 id="metric-quick-title">图像融合常用 32 项</h3><p>选择指标跳到本次结果。EN、SD、SF、AG 直接取自当前融合图。</p><div class="measure-quick-legend" aria-label="指标方向"><span class="direction-higher">↑ 越大越好</span><span class="direction-lower">↓ 越小越好</span><span class="direction-proxy">↗ 通常看高值，也受噪声或反差影响</span></div><div class="measure-quick-grid">
-        <a href="#result-MI" aria-label="MI 互信息，越大越好" title="↑ 越大越好"><b>MI <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>互信息</span></a>
-        <a href="#result-Qabf" aria-label="Qabf 边缘保留，越大越好" title="↑ 越大越好"><b>Qabf <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>边缘保留</span></a>
-        <a href="#result-VIF" aria-label="VIF 视觉保真，越大越好" title="↑ 越大越好"><b>VIF <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>视觉保真</span></a>
-        <a href="#result-SCD" aria-label="SCD 差分相关，越大越好" title="↑ 越大越好"><b>SCD <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>差分相关</span></a>
-        <a href="#result-fused-EN" aria-label="EN 信息熵，通常看高值" title="↑ 通常看高值"><b>EN <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>信息熵</span></a>
-        <a href="#result-fused-SD" aria-label="SD 灰度反差，通常看高值" title="↑ 通常看高值"><b>SD <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>灰度反差</span></a>
-        <a href="#result-fused-SF" aria-label="SF 空间频率，通常看高值" title="↑ 通常看高值"><b>SF <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>空间频率</span></a>
-        <a href="#result-fused-AG" aria-label="AG 平均梯度，通常看高值" title="↑ 通常看高值"><b>AG <i class="quick-symbol direction-proxy" aria-hidden="true">↗</i></b><span>平均梯度</span></a>
-        <a href="#result-SSIM" aria-label="SSIM 结构相似，越大越好" title="↑ 越大越好"><b>SSIM <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>结构相似</span></a>
-        <a href="#result-MS-SSIM" aria-label="MS-SSIM 多尺度结构，越大越好" title="↑ 越大越好"><b>MS-SSIM <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>多尺度结构</span></a>
-        <a href="#result-CC" aria-label="CC 灰度相关，越大越好" title="↑ 越大越好"><b>CC <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>灰度相关</span></a>
-        <a href="#result-NABF" aria-label="NABF 融合伪影，越小越好" title="↓ 越小越好"><b>NABF <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>融合伪影</span></a>
-        <a href="#result-FMI-PIXEL" aria-label="FMI-PIXEL 像素特征互信息，越大越好" title="↑ 越大越好"><b>FMI-PIXEL <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>像素特征互信息</span></a>
-        <a href="#result-FMI-DCT" aria-label="FMI-DCT 余弦特征互信息，越大越好" title="↑ 越大越好"><b>FMI-DCT <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>余弦特征互信息</span></a>
-        <a href="#result-FMI-WAVELET" aria-label="FMI-WAVELET 小波特征互信息，越大越好" title="↑ 越大越好"><b>FMI-WAVELET <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>小波特征互信息</span></a>
-        <a href="#result-VIFF" aria-label="VIFF 融合视觉保真，越大越好" title="↑ 越大越好"><b>VIFF <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>融合视觉保真</span></a>
-        <a href="#result-Qw" aria-label="Qw 显著性加权，越大越好" title="↑ 越大越好"><b>Qw <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>显著性加权</span></a>
-        <a href="#result-QY" aria-label="QY 局部结构保留，越大越好" title="↑ 越大越好"><b>QY <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>局部结构保留</span></a>
-        <a href="#result-QCB" aria-label="QCB 显著对比度，越大越好" title="↑ 越大越好"><b>QCB <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>显著对比度</span></a>
-        <a href="#result-QCV" aria-label="QCV 区域视觉失真，越小越好" title="↓ 越小越好"><b>QCV <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>区域视觉失真</span></a>
-        <a href="#result-QP" aria-label="QP 相位一致性，越大越好" title="↑ 越大越好"><b>QP <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>相位一致性</span></a>
-        <a href="#result-QNCIE" aria-label="QNCIE 非线性信息熵，越大越好" title="↑ 越大越好"><b>QNCIE <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>非线性信息熵</span></a>
-        <a href="#result-CE" aria-label="CE 交叉熵（VIFB），基准取低值" title="↓ 基准取低值"><b>CE <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>交叉熵（VIFB）</span></a>
-        <a href="#result-LABF" aria-label="LABF 融合边缘损失，越小越好" title="↓ 越小越好"><b>LABF <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>融合边缘损失</span></a>
-        <a href="#result-PSNR" aria-label="PSNR 峰值信噪比，越大越好" title="↑ 越大越好"><b>PSNR <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>峰值信噪比</span></a>
-        <a href="#result-MSE" aria-label="MSE 均方误差，越小越好" title="↓ 越小越好"><b>MSE <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>均方误差</span></a>
-        <a href="#result-RMSE" aria-label="RMSE 均方根误差，越小越好" title="↓ 越小越好"><b>RMSE <i class="quick-symbol direction-lower" aria-hidden="true">↓</i></b><span>均方根误差</span></a>
-        <a href="#result-FSIM" aria-label="FSIM 特征相似，越大越好" title="↑ 越大越好"><b>FSIM <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>特征相似</span></a>
-        <a href="#result-NMI" aria-label="NMI 归一化互信息，越大越好" title="↑ 越大越好"><b>NMI <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>归一化互信息</span></a>
-        <a href="#result-UIQI" aria-label="UIQI 通用质量指数，越大越好" title="↑ 越大越好"><b>UIQI <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>通用质量指数</span></a>
-        <a href="#result-QS" aria-label="QS 局部融合质量，越大越好" title="↑ 越大越好"><b>QS <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>局部融合质量</span></a>
-        <a href="#result-QE" aria-label="QE 边缘融合质量，越大越好" title="↑ 越大越好"><b>QE <i class="quick-symbol direction-higher" aria-hidden="true">↑</i></b><span>边缘融合质量</span></a></div></nav>
-      <div class="measure-result-head"><div><h3 id="metric-results">计算结果</h3><p id="metric-image-info"></p><p id="metric-message" role="status"></p><button type="button" class="text-link" hidden id="metric-retry">重新计算</button></div>
-      <button class="button secondary" type="button" id="metric-export" disabled>导出结果 CSV ↓</button></div>
+
+      <div class="measure-result-head"><div><h2 id="metric-results">全部结果</h2><p id="metric-image-info"></p><p id="metric-message" role="status"></p><button type="button" class="text-link" hidden id="metric-retry">重新计算</button></div>
+      <button class="button secondary" type="button" id="metric-export" disabled>导出全部 CSV ↓</button></div>
       <details id="metric-source-pairs" class="measure-pairs" hidden>
         <summary><b>双源对照</b><span>分别查看红外、可见光与融合图的 12 项得分</span></summary>
         <p>IR 是红外图，VIS 是可见光图，F 是融合图。单路相似度高，可能只是更接近该输入。对照两路得分时，请同时查看目标与背景纹理。</p>
@@ -1361,7 +1350,48 @@
   <noscript>请启用 JavaScript 使用目录，也可访问 <a href="https://mmifusion.github.io/metrics.html#metric-guide">MMIFusion 主站公式库</a>。</noscript>
 </section>
 
-</main><footer class="end">
+</main><dialog id="bench" class="bench" aria-labelledby="bench-title" aria-describedby="bench-note">
+  <header class="dialog-head">
+   <h2 id="bench-title"><svg aria-hidden="true" class="glyph" viewBox="0 0 16 16"><use href="assets/badges.svg#histo"/></svg>方法对比</h2>
+   <button type="button" data-bench-close aria-label="关闭方法对比" autofocus><svg class="ico i-close" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5"/></svg></button>
+  </header>
+  <div class="bench-body">
+    <section class="bench-input" aria-label="添加对比图像">
+      <div><h3 id="bench-inputs"></h3><p id="bench-note"></p></div>
+      <label class="bench-pick"><b>＋</b><span>添加融合图</span><input id="bench-files" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple></label>
+    </section>
+    <div class="bench-work" hidden>
+      <p id="job-label" role="status"></p><progress id="job-progress" max="1" value="0"></progress>
+      <button type="button" id="job-cancel">停止计算</button>
+    </div>
+    <ul id="bench-log" hidden></ul>
+    <div class="bench-controls">
+      <label>指标<select id="bench-set" aria-label="对比使用的指标"></select></label>
+      <label class="bench-search"><svg class="ico i-search" aria-hidden="true" viewBox="0 0 20 20"><path d="M15.2 8.6a6.6 6.6 0 1 1-13.2 0 6.6 6.6 0 1 1 13.2 0M13.3 13.3l4.6 4.6"/></svg><input id="bench-filter" type="search" aria-label="筛选对比指标" placeholder="输入 MI、SCD 等" autocomplete="off"></label>
+      <label id="bench-base-label">显示<select id="bench-mode" aria-label="得分显示方式"><option value="raw">原始得分</option><option value="delta">与首列之差</option></select></label>
+      <label>精度<select id="bench-precision" aria-label="小数位数"><option value="4">4 位</option><option value="6">6 位</option><option value="8">8 位</option></select></label>
+    </div>
+    <div id="bench-pager" class="column-nav" hidden>
+      <button data-bench-shift="-1" aria-label="查看上一列"><svg class="ico i-right" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+      <span id="bench-pos"></span>
+      <button data-bench-shift="1" aria-label="查看下一列"><svg class="ico i-right" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="bench-view" tabindex="0" aria-label="逐项得分对比，可横向滚动查看更多方法">
+      <table id="bench-table"></table>
+      <p class="bench-empty" hidden>没有匹配的指标，换个关键词试试。</p>
+    </div>
+    <div class="bench-note"><p id="bench-legend"></p><span id="bench-counter"></span></div>
+    <div class="bench-foot">
+      <p>CSV 保留各图原值。切换输入或刷新后会清空对比记录。</p>
+      <div>
+        <button id="bench-copy"><svg class="ico i-copy" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 7h10v11H7zM4 14H2V2h10v2"/></svg>复制表格</button>
+        <button id="bench-latex" title="复制 LaTeX 表格，需要 graphicx 宏包"><svg class="ico i-formula" aria-hidden="true" viewBox="0 0 20 20"><path d="M16 4c-4-3-6-2-7 4l-1 6c-.5 3-2 4-5 2M5 8h9"/></svg>复制 LaTeX</button>
+        <button id="bench-csv" title="按当前指标导出原始数值"><svg class="ico i-export" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出 CSV</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<footer class="end">
   <div class="wrap">
     <a href="https://mmifusion.github.io/" class="byline"><img src="assets/community.png" width="27" height="27" alt=""> 公众号「多模态信息融合」</a>
     <div><a href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站</a><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a><button data-dialog="manual">使用说明</button></div>
@@ -1375,6 +1405,9 @@
     <h3>单图和双源融合怎么选？</h3>
     <p>评估一张图的亮度、纹理或清晰度，选<a href="lab.html?mode=single&amp;sample=custom">单图指标</a>。要比较融合图保留了多少源图的信息，选<a href="lab.html?sample=custom">双源融合</a>。红外图 A、可见光图 B 与融合图 F 需配准且尺寸相同。</p>
     <p>图像只在浏览器内处理。单图最多 1600 万像素，双源模式每张最多 400 万像素。输入统一转为 8 位灰度，透明像素先与白色背景合成。部分指标另有窗口或尺寸限制。</p>
+    <h3>如何对比不同融合方法？</h3>
+    <p>在计算台选好同一场景的两张源图和一张融合图。得到分数后点击“方法对比”，再选择其他方法的融合图。源图保持不变，仅替换参与比较的融合图。内置 TNO 示例也会显示均值、最大值等基线结果。</p>
+    <p>比较多幅图像时，工具会核对尺寸。场景是否匹配、图像是否完成配准，需要结合图像内容判断。可编辑表头中的方法名。CSV 始终保留原始数值，复制表格则按所选精度和差值模式输出。LaTeX 表格按每组最多 8 项排版，使用 <code>graphicx</code> 宏包，中文方法名需使用支持中文的编译环境。切换输入或刷新页面会清空对比记录。</p>
     <h3>怎样查找指标？</h3>
     <p>按 <kbd>/</kbd> 搜索指标名、缩写或相关写法。可输入英文名、相关作者或 DOI，也可以用空格或逗号同时查找多项，例如 <b>EN MI SSIM</b>。点击一行即可查看公式、实现和文献。点击星标收藏，收藏记录仅保存在当前浏览器。按维度筛选后，还能按具体用途细分。点击“分享清单”可复制当前指标组合的链接，仅包含指标编号，不会传出图像。</p>
     <p>常用顺序以 <a href="https://mmifusion.github.io/metrics.html#metric-lab" target="_blank" rel="noopener">MMIFusion 主站</a> 的 32 项常用指标为基础，参考 <a href="https://github.com/Zhaozixiang1228/MMIF-CDDFuse" target="_blank" rel="noopener">CDDFuse</a>、<a href="https://github.com/Linfeng-Tang/Evaluation-for-Image-Fusion" target="_blank" rel="noopener">Tang 等的评测工具</a>、<a href="https://github.com/xingchenzhang/VIFB" target="_blank" rel="noopener">VIFB</a>、<a href="https://github.com/xingchenzhang/MEFB" target="_blank" rel="noopener">MEFB</a> 和 <a href="https://github.com/xingchenzhang/MFIFB" target="_blank" rel="noopener">MFIFB</a> 的选项整理。顺序仅用于查找，不代表论文引用量或指标优劣。</p>

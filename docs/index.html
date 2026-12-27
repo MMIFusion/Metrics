@@ -17,7 +17,7 @@
   <script defer src="assets/catalog.js?v=83b3e637b42d"></script>
   <script defer src="assets/papers.js?v=1c231395f37b"></script>
   <script defer src="assets/nav.js?v=bb960de4bf85"></script>
-  <script defer src="assets/home.js?v=911243cc1e73"></script>
+  <script defer src="assets/home.js?v=5b2e7885016f"></script>
   <script defer src="assets/compare.js?v=798c3878c245"></script>
   <link rel="stylesheet" href="assets/compare.css?v=fe03b8a0d012">
 </head>
@@ -134,6 +134,9 @@
     <h3>单图和双源融合怎么选？</h3>
     <p>评估一张图的亮度、纹理或清晰度，选<a href="lab.html?mode=single&amp;sample=custom">单图指标</a>。要比较融合图保留了多少源图的信息，选<a href="lab.html?sample=custom">双源融合</a>。红外图 A、可见光图 B 与融合图 F 需配准且尺寸相同。</p>
     <p>图像只在浏览器内处理。单图最多 1600 万像素，双源模式每张最多 400 万像素。输入统一转为 8 位灰度，透明像素先与白色背景合成。部分指标另有窗口或尺寸限制。</p>
+    <h3>如何对比不同融合方法？</h3>
+    <p>在计算台选好同一场景的两张源图和一张融合图。得到分数后点击“方法对比”，再选择其他方法的融合图。源图保持不变，仅替换参与比较的融合图。内置 TNO 示例也会显示均值、最大值等基线结果。</p>
+    <p>比较多幅图像时，工具会核对尺寸。场景是否匹配、图像是否完成配准，需要结合图像内容判断。可编辑表头中的方法名。CSV 始终保留原始数值，复制表格则按所选精度和差值模式输出。LaTeX 表格按每组最多 8 项排版，使用 <code>graphicx</code> 宏包，中文方法名需使用支持中文的编译环境。切换输入或刷新页面会清空对比记录。</p>
     <h3>怎样查找指标？</h3>
     <p>按 <kbd>/</kbd> 搜索指标名、缩写或相关写法。可输入英文名、相关作者或 DOI，也可以用空格或逗号同时查找多项，例如 <b>EN MI SSIM</b>。点击一行即可查看公式、实现和文献。点击星标收藏，收藏记录仅保存在当前浏览器。按维度筛选后，还能按具体用途细分。点击“分享清单”可复制当前指标组合的链接，仅包含指标编号，不会传出图像。</p>
     <p>常用顺序以 <a href="https://mmifusion.github.io/metrics.html#metric-lab" target="_blank" rel="noopener">MMIFusion 主站</a> 的 32 项常用指标为基础，参考 <a href="https://github.com/Zhaozixiang1228/MMIF-CDDFuse" target="_blank" rel="noopener">CDDFuse</a>、<a href="https://github.com/Linfeng-Tang/Evaluation-for-Image-Fusion" target="_blank" rel="noopener">Tang 等的评测工具</a>、<a href="https://github.com/xingchenzhang/VIFB" target="_blank" rel="noopener">VIFB</a>、<a href="https://github.com/xingchenzhang/MEFB" target="_blank" rel="noopener">MEFB</a> 和 <a href="https://github.com/xingchenzhang/MFIFB" target="_blank" rel="noopener">MFIFB</a> 的选项整理。顺序仅用于查找，不代表论文引用量或指标优劣。</p>

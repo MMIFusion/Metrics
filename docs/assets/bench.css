@@ -1,0 +1,249 @@
+/* 输入与摘要。计算数值始终取自原图，预览画布只负责显示。 */
+.lab-page .input-tools,.format-line,.file-line,.summary-title,.summary-title>div,.summary-links,
+.summary-bottom,.summary-bottom>*,.summary-chip div,.bench-input,.bench-pick,.bench-controls,
+.bench-controls label,.method-title,.bench-note,.bench-foot,.bench-foot>div,.bench-foot button {display:flex;align-items:center}
+.lab-page .input-tools {justify-content:space-between;gap:18px;align-items:flex-end;margin:0 0 12px}
+.lab-page .measure-toolbar {margin:0;gap:16px}
+.lab-page .measure-toolbar label {font-size:14px;gap:5px;color:#354d74}
+.lab-page .measure-toolbar select {font-size:14px;color:#1e365d;background-color:#f7faff;min-width:160px}
+.lab-page .measure-modes button {min-width:158px;min-height:62px;padding:9px 17px}
+.format-line {flex-wrap:wrap;justify-content:space-between;gap:7px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.format-line #reset-inputs {font-size:13px;font-weight:570;color:var(--link)}
+.lab-page .measure-content {border-radius:13px;padding:clamp(18px,2vw,27px)}
+.lab-page .measure-source {border-radius:9px;background:white}
+.lab-page .measure-source.dragging {outline:3px solid #5793f6;outline-offset:2px}
+.measure-source.unfilled .measure-frame {position:relative;cursor:pointer;background:#f2f6ff}
+.measure-source.unfilled .measure-frame canvas,.measure-source.unfilled .measure-frame span {visibility:hidden}
+.measure-source.unfilled .measure-frame::after {content:"＋ 添加图片";width:calc(100% - 16px);height:calc(100% - 16px);display:grid;place-content:center;position:absolute;inset:8px;font-size:14px;font-weight:560;color:#315998;border:1.5px dashed #98b2dd;border-radius:6px}
+.measure-source.dragging .measure-frame::after {content:"松开以放入这里";position:absolute;display:grid;place-content:center;inset:0;background:#eaf3ffd9;color:#144694;font-weight:630}
+.lab-page .measure-source-text {padding-top:8px}
+.file-line {justify-content:space-between;padding-right:12px;gap:6px}
+.file-line .measure-file {margin:0 0 3px 12px;white-space:nowrap;min-height:35px}
+.file-line small {font:520 13px/1.4 var(--display);color:#576e8e;overflow-wrap:anywhere}
+.lab-page .measure-hint {font-size:13px; margin-top:10px}
+.lab-page .measure-content .measure-result-head {align-items:flex-start}
+.lab-page .measure-result-head h2 {font-size:23px}
+.lab-page .measure-result-head p {font-size:14px}
+.score-summary {margin:19px 0 21px; min-width:0; border-top:1px solid #dce5f1; padding-top:17px}
+.summary-title {justify-content:space-between;gap:12px;flex-wrap:wrap}
+.summary-title>div {gap:13px}
+.summary-title h2 {font-size:21px;white-space:nowrap;font-weight:680;letter-spacing:-.02em;line-height:1.5}
+.summary-title>div:first-child {flex:1;min-width:0}
+.summary-progress {font-size:13px;color:#486283;overflow-wrap:anywhere;line-height:1.6}
+.summary-progress.error {color:#a33d24}
+#summary-full,.start-bench,.bench-pick,.bench-foot button {display:inline-flex;align-items:center;gap:5px;line-height:1.4;font-size:14px;font-weight:600}
+#summary-full {color:var(--blue)}
+#summary-full svg {width:16px}
+.start-bench,.bench-pick {background:#2e63cb;border:1px solid #172e54;box-shadow:0 2px 0 #1a345d;color:white;border-radius:6px;padding:8px 14px;cursor:pointer}
+.start-bench:hover,.bench-pick:hover {background:#194da8}
+.start-bench .ico,.summary-bottom .ico,.bench-foot .ico {width:16px;height:16px}
+.summary-values {display:grid;margin:15px 0 10px;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.lab-page .summary-chip {min-width:0;padding:12px 11px 10px;display:flex;flex-direction:column;gap:5px;line-height:1.3;border:1px solid #d6e3f5;border-radius:8px;background:#f6f9ff;text-decoration:none}
+.lab-page .summary-chip:hover {background:#e9f2ff;text-decoration:none;border-color:#82a8e4}
+.summary-chip div {gap:6px}
+.summary-chip b {font:650 14px/1.35 var(--display);color:#325578;word-break:break-word}
+.summary-chip svg {width:20px;height:20px;flex:none}
+.summary-chip strong {font:700 clamp(17px,1.63vw,21px)/1.3 var(--display);color:#142f57;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.summary-chip span {font-size:12px;color:#526a8b;overflow-wrap:anywhere}
+.summary-values:has(>:nth-child(9)) {max-height:460px;overflow:auto}
+.summary-bottom {justify-content:flex-end;gap:16px;flex-wrap:wrap;color:#416183}
+.summary-bottom>* {font-size:13px;gap:6px;line-height:1.5;height:35px}
+.summary-bottom label {margin-right:auto}
+.summary-bottom button {color:var(--blue);font-weight:540}
+.summary-bottom button:hover {text-decoration:underline}
+.summary-bottom select {border:1px solid #d0def0;border-radius:6px;font-size:13px;padding:5px;color:#1f3a5d}
+#summary-full:focus-visible,.lab-page .summary-chip:focus-visible {outline:2px solid var(--blue);outline-offset:-2px}
+#bench {width:min(1130px,calc(100% - 42px)); max-width:none; max-height:calc(100dvh - 50px); margin:auto; color:var(--ink); border:2px solid #21385d; border-radius:13px; background:#fff; padding:0; box-shadow:0 5px 0 #21385d,0 20px 55px #12315c2b}
+#bench[open] {display:flex;flex-direction:column;overflow:hidden}
+#bench .dialog-head {padding:13px 20px}
+#bench-title {display:flex;align-items:center;gap:10px}
+#bench-title .glyph {width:28px;height:28px}
+#bench .toast {position:absolute}
+.bench-body {padding:17px 22px 19px;min-height:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain}
+.bench-input,.bench-foot {justify-content:space-between;gap:16px}
+.bench-input h3 {font-size:16px;line-height:1.5;overflow-wrap:anywhere;color:#1d395e}
+.bench-input p {color:#526880;font-size:14px;line-height:1.6;margin-top:3px}
+.bench-pick {position:relative;white-space:nowrap;flex:none;min-height:40px;gap:5px}
+.bench-pick input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.bench-pick.in-progress {opacity:.58}
+.bench-pick b {font-size:16px}
+.bench-pick:focus-within {outline:3px solid #4d90e7;outline-offset:2px}
+.bench-work {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px}
+#job-label {font-size:14px;color:var(--blue);overflow-wrap:anywhere}
+#job-progress {width:100%;height:8px;accent-color:var(--blue)}
+#job-cancel {color:#ad4328;font-size:14px;grid-area:1/2/3/3}
+#bench-log {background:#fff4e8;font-size:14px;color:#88421c;padding:8px 10px 8px 24px;border-radius:6px;max-height:92px;overflow:auto;flex:none;overflow-wrap:anywhere}
+.bench-controls {flex-wrap:wrap;gap:10px 18px}
+.bench-controls label {gap:8px;font-size:14px;color:#455b7e;white-space:nowrap}
+.bench-controls select,.bench-search input {font:inherit;border:1px solid #c8daee;border-radius:7px;height:37px;padding:0 10px;background:#fff;color:#223c5d}
+.bench-search {position:relative;width:240px;max-width:100%;margin-right:auto}
+.bench-search input {width:100%;padding-left:34px}
+.bench-search .ico {position:absolute;left:10px;width:16px}
+.bench-view {border:1px solid var(--line);border-radius:9px;overflow:auto;max-height:56dvh;min-height:154px;overscroll-behavior:contain}
+.bench-empty {text-align:center;padding-block:32px;color:var(--muted)}
+#bench-table {border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;color:var(--ink);min-width:calc(225px + var(--count) * 164px);font-variant-numeric:tabular-nums}
+#bench-table th,#bench-table td {text-align:right;font-size:14px;padding:11px 15px;line-height:1.5;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+#bench-table tr>*:last-child {border-right:0}
+#bench-table tbody tr:last-child>* {border-bottom:0}
+#bench-table thead th {background:#edf4ff;position:sticky;top:0;z-index:3;vertical-align:middle;padding-block:11px}
+#bench-table th:first-child {text-align:left;position:sticky;left:0;z-index:2;background:#f8faff;width:225px}
+#bench-table thead th:first-child {z-index:4;background:#edf4ff}
+#bench-table tbody th a {display:inline-block;min-width:67px;font:680 15px/1.4 var(--display);color:#1f477c}
+#bench-table tbody th a:hover {text-decoration:underline}
+#bench-table tbody th small {font-size:12px;font-weight:450;color:var(--muted)}
+#bench-table tbody th span {color:#386ba7}
+#bench-table td {font:560 15px/1.45 var(--mono);white-space:nowrap;overflow:auto}
+#bench-table td.optimum {background:#e5f7f2;color:#056752;font-weight:700}
+#bench-table tbody tr:hover td:not(.optimum) {background:#f5f9ff}
+.method-title {gap:4px;justify-content:flex-end}
+.method-title input {height:30px;padding:3px 4px;width:100%;line-height:1.4;font-weight:630;color:#233e67;text-align:right;border-radius:4px}
+.method-title input:hover,.method-title input:focus {background:white}
+.method-title button {color:#596d89;flex:none;display:grid;place-items:center}
+.method-title button:hover {color:#7f3021}
+.method-title .ico {width:17px}
+.method-title+span {display:block;font-size:12px;font-weight:460;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bench-note {gap:18px;color:var(--muted);font-size:13px;justify-content:space-between}
+.bench-note span {flex:none;white-space:nowrap}
+.bench-foot {border-top:1px solid var(--line);padding-top:15px;flex-wrap:wrap;row-gap:8px}
+.bench-foot p {font-size:13px;color:var(--muted)}
+.bench-foot>div {gap:17px}
+.bench-foot button {font-size:14px;color:var(--blue)}
+.bench-foot button:hover:not(:disabled) {text-decoration:underline}
+.bench-foot button:disabled {opacity:.5}
+@media(max-width:1130px) {
+ .summary-values {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .lab-page .summary-chip {display:grid;grid-template-columns:1fr auto;align-items:center}
+ .summary-chip strong {font-size:18px}
+ .summary-chip span {grid-column:1/-1}
+}
+@media(max-width:925px) {
+ .lab-page .measure-modes button {min-width:128px;padding:8px 12px}
+ .lab-page .input-tools {gap:12px}
+ .lab-page .measure-toolbar {gap:10px}
+ .lab-page .measure-toolbar select {min-width:0}
+ .summary-title>div:first-child {align-items:flex-start;flex-direction:column;gap:5px}
+ .summary-title {align-items:flex-start}
+ .lab-page .summary-chip {display:flex;align-items:flex-start}
+ .summary-chip strong {font-size:20px}
+ .bench-controls {gap:8px 12px}
+ .bench-controls select,.bench-controls input {font-size:14px}
+ .bench-controls .bench-search {width:210px}
+ #bench-table th:first-child {width:156px}
+ #bench-table tbody th small {display:block}
+ #bench-table {min-width:calc(156px + var(--count) * 160px)}
+}
+@media(max-width:740px){
+ .lab-page .input-tools {display:block}
+ .lab-page .measure-toolbar {display:grid;grid-template-columns:1fr 1fr;margin-top:13px;gap:12px}
+ .lab-page .measure-toolbar select {width:100%}
+ .lab-page .measure-modes button {flex:1;padding-inline:9px;min-width:0}
+ .file-line {flex-wrap:wrap;gap:0;justify-content:center;padding-inline:4px 6px}
+ .file-line .measure-file {font-size:13px;min-height:36px;margin:0}
+ .file-line .dimensions {font-size:12px;margin-bottom:6px}
+ .measure-source-text {text-align:center}
+ .measure-source-text span {display:block}
+ .lab-page .measure-content {padding:13px}
+ .summary-links {flex-wrap:wrap;justify-content:flex-end}
+ .summary-bottom {gap:9px}
+ .summary-bottom>* {font-size:12px;gap:5px}
+ .summary-bottom label {font-size:0}
+ .summary-bottom select {font-size:13px;padding:4px 2px}
+ .start-bench {padding:8px 10px;font-size:13px}
+ .summary-title h2 {font-size:19px}
+ #summary-full {font-size:13px}
+ .summary-title>div {gap:7px}
+ .summary-progress {font-size:12px}
+ #bench {width:calc(100% - 20px);max-height:calc(100dvh - 24px)}
+ #bench .dialog-head {padding:9px 14px}
+ .bench-body {padding:12px;gap:10px}
+ .bench-input {align-items:flex-start;gap:9px}
+ .bench-input h3 {font-size:14px}
+ .bench-input p {font-size:13px}
+ .bench-pick {font-size:13px;padding:6px 9px;min-height:36px}
+ .bench-controls {display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+ .bench-controls label {gap:4px;font-size:12px;min-width:0}
+ .bench-controls .bench-search {width:auto}
+ .bench-controls select,.bench-controls input {font-size:14px;width:100%;height:34px;padding-inline:5px}
+ .bench-controls .bench-search input {padding-left:27px;font-size:14px}
+ .bench-controls .bench-search .ico {left:7px}
+ #bench-table th,#bench-table td {padding:7px 8px;font-size:13px}
+ #bench-table th:first-child {width:98px}
+ #bench-table tbody th a {font-size:13px;min-width:0;overflow-wrap:anywhere}
+ #bench-table tbody th small {display:none}
+ #bench-table {min-width:calc(98px + var(--count) * 128px)}
+ .bench-note,.bench-foot p {font-size:12px}
+ .bench-note {flex-wrap:wrap;gap:4px}
+ .bench-foot {padding-top:9px}
+ .bench-foot>div {justify-content:space-between;width:100%;gap:6px}
+ .bench-foot button {font-size:13px}
+ .bench-foot .ico {width:15px}
+ .bench-view {max-height:56dvh; min-height:210px}
+}
+@media(max-width:575px) {
+ .score-summary {margin-top:12px;padding-top:13px}
+ .lab-page .summary-chip {padding:8px;gap:3px;min-height:68px}
+ .summary-chip svg {width:17px;height:17px}
+ .summary-chip b {font-size:13px;overflow-wrap:anywhere}
+ .summary-chip div {gap:4px}
+ .summary-chip strong {font-size:15px}
+ .summary-chip span {font-size:11px}
+ .summary-values {gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab-page .summary-chip {display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .summary-chip span {grid-column:1/-1}
+ .format-line {font-size:12px}
+ .measure-source.unfilled .measure-frame::after {content:"＋";font-size:20px}
+ .file-line {display:grid;justify-items:center}
+ .file-line .measure-file {font-size:12px}
+ .file-line .dimensions {font-size:11px}
+ .summary-title>div:first-child {flex:1 1 130px}
+ .summary-title>div.summary-links {gap:7px}
+ .summary-values:has(>:nth-child(9)) {max-height:380px}
+}
+@media(max-width:389px){
+ .summary-title>div {width:100%;justify-content:flex-start}
+ .lab-page .summary-chip {display:flex}
+ .summary-bottom {justify-content:flex-start}
+ .bench-input {flex-wrap:wrap}
+ .bench-input h3 {font-size:13px}
+ .bench-foot p {display:none}
+ .bench-foot button {font-size:12px}
+ .bench-controls label,.bench-controls .bench-search input {font-size:12px}
+}
+@media(max-height:640px) {
+ #bench[open] {overflow:auto;display:block}
+ .bench-body {overflow:visible}
+ #bench .dialog-head {position:sticky;top:0;z-index:5}
+}
+#bench-pager {margin:0}
+#bench-pager [data-bench-shift="-1"] .ico {transform:rotate(180deg)}
+#bench-table tbody th a {display:inline-flex;align-items:center;gap:5px}
+#bench-table tbody th small {max-width:100%;overflow-wrap:anywhere}
+#bench-table tbody th a>span {margin-right:5px}
+#bench-table td {font-variant-numeric:tabular-nums}
+.bench-note p {text-wrap:pretty}
+.bench-view {container-type:inline-size}
+@media(min-width:926px){
+ #bench-table tbody th {width:240px}
+ .lab-page .measure-source-text>[data-image-name] {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:740px){
+ #bench-table th:first-child {width:80px}
+ #bench-table {min-width:calc(80px + var(--count) * max(106px,(100cqi - 80px)/2))}
+ .bench-view {min-height:170px}
+ #bench-table th,#bench-table td {padding:6px}
+ #bench-table thead th .method-title input {font-size:12px;padding-inline:2px}
+ .bench-controls .bench-search input::placeholder {font-size:12px}
+ .bench-body {gap:8px}
+ .bench-foot p {display:none}
+ .bench-note span {white-space:nowrap}
+ .method-title+span {font-size:11px}
+ #bench-table thead th {padding-block:5px}
+}
+@media(max-width:575px) {
+ .lab-page .summary-chip:has(b:not(:only-child)) {min-height:64px}
+ .summary-chip strong {overflow-wrap:normal}
+ .summary-chip div {max-width:100%;flex-wrap:wrap;row-gap:2px}
+ .summary-chip b {font-size:12px;overflow-wrap:anywhere}
+ .summary-values:has(>:nth-child(9)) .summary-chip {display:flex}
+ .summary-progress {text-wrap:pretty}
+}

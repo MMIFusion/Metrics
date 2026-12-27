@@ -133,6 +133,7 @@
     $('.measure-matches').hidden=!(hasCategory || find.value.trim());
     $('#metric-found').textContent=visibleResults ? '显示 '+visibleResults+' 项' : '没有匹配的结果，请更换关键词或筛选条件。';
     updateGuideLink();
+    if(latest && latest.mode===mode)board.updateSummary();
   }
   $('.measure-result-tools').hidden=false;
   category.addEventListener('change',()=>{updatePickers(mode,category,subcategory,category.value);filterResults();writeExperiment(true);});
@@ -214,9 +215,9 @@
   const keys=()=>mode==='single' ? ['fused'] : ['ir','vis','fused'];
   let mode='fusion', example='farm', controller, latest, engineRequest, deferredLab;
   let engineAttempts=0, workerURL=lab.dataset.workerSrc;
-  function loadEngine() {
+  function loadEngine(quiet=false) {
     if(window.FusionMetrics) return Promise.resolve(window.FusionMetrics);
-    message.textContent='正在加载指标计算组件…';
+    if(!quiet)message.textContent='正在加载指标计算组件…';
     if(engineRequest) return engineRequest;
     const script=document.createElement('script');
     const url=new URL(lab.dataset.workerSrc,document.baseURI);
@@ -258,7 +259,10 @@
     }
   }
   function clearResults() {
-    latest=null;exporter.disabled=true;info.textContent='';
+    latest=null;
+    board.reset(mode);
+    $('#reset-inputs').hidden=example!=='custom';
+    exporter.disabled=true;info.textContent='';
     pairs.hidden=true;pairExport.disabled=true;pairs.querySelector('tbody').replaceChildren();
     for(const el of all('.measure-value strong')){
       el.textContent='—';el.removeAttribute('title');el.style.removeProperty('--value-chars');
@@ -277,9 +281,15 @@
   function preview(key,image,name) {
     const record=renders[key];
     record.image=image;
-    record.card.querySelector('[data-enlarge]').disabled=!image;
+    const enlarge=record.card.querySelector('[data-enlarge]');
+    enlarge.disabled=false;
+    const role=record.card.querySelector('strong').textContent;
+    enlarge.setAttribute('aria-label',(image?'放大':'选择')+role);
     const {canvas,name:caption}=record;
     drawPreview(canvas,image,720);
+    record.card.classList.toggle('unfilled',!image);
+    record.card.querySelector('.dimensions').textContent=image?
+      (image.naturalWidth||image.width)+' × '+(image.naturalHeight||image.height):'';
     caption.textContent=name;caption.title=name;
   }
   const previewDialog=$('#metric-preview');
@@ -407,6 +417,28 @@
     if(signal.aborted) throw Error('已切换图像');
     return window.FusionMetrics.finishPage(planes,width,height,basic,onPartial,signal);
   }
+  // 基准结果和新增方法必须使用同一组尺寸限制与同一个计算引擎。
+  function markLimits(activeMode,w,h,skipped) {
+    if(activeMode==='fusion'){
+      if(!window.MMIFusionPerceptual.supportsFullTransform(w,h)){
+        for(const id of ['qcb','qcv']) skipped.add(id);
+        if(Math.min(w,h)>=3) for(const id of ['fmi-dct','fmi-wavelet']) skipped.add(id);
+      }
+      if(!window.MMIFusionVisual.supportsTransform(w,h)) skipped.add('fsim');
+      if(Math.min(w,h)>=2 && !window.MMIFusionFusionAudit.supportsPhase(w,h)) skipped.add('qp');
+    }
+  }
+  async function evaluateNext(image,signal) {
+    const active=latest;
+    const sources=active.mode==='fusion'?[renders.ir.image,renders.vis.image,image]:[image];
+    const {width,height}=active;
+    await loadEngine(true);
+    if(signal.aborted)throw Error('已停止');
+    const skipped=new Set();
+    markLimits(active.mode,width,height,skipped);
+    const values=await calculate(sources,width,height,signal,()=>{},{});
+    return {values,skipped};
+  }
   async function run() {
     deferredLab?.disconnect();deferredLab=null;
     controller?.abort();controller=new AbortController();const {signal}=controller;
@@ -417,7 +449,7 @@
       const inputs=await Promise.all(slots.map(async key=>{
         const source=example==='custom' ? files[key] : [mode,example,key,key==='fused' ? methodSelect.value : ''].join('/');
         const label=example!=='custom' && key==='fused' ? sampleName(example) : inputName(example,key);
-        if(renders[key].source!==source){
+        if(renders[key].source!==source||!renders[key].image){
           renders[key].source=source;
           preview(key,null,label);
         }
@@ -427,7 +459,11 @@
         return image;
       }));
       if(signal.aborted) return;
-      if(inputs.some(i=>!i)){message.textContent=mode==='single'?'请选择一张图。':'请依次选齐 IR、VIS 和融合图。';return;}
+      if(inputs.some(i=>!i)){
+        const names={ir:'红外图 IR',vis:'可见光图 VIS',fused:'融合图 F'};
+        message.textContent=mode==='single'?'请选择一张待评估图。':'待选择：'+slots.filter(k=>!files[k]).map(k=>names[k]).join('、');
+        return;
+      }
       const dims=inputs.map(i=>[i.naturalWidth||i.width,i.naturalHeight||i.height]);
       const [w,h]=dims[0];
       if(dims.some(([x,y])=>x!==w||y!==h)) throw Error('尺寸不一致：'+slots.map((k,i)=>({ir:'IR',vis:'VIS',fused:'F'})[k]+' '+dims[i].join('×')).join('，')+'。请换成同尺寸配准图。');
@@ -440,14 +476,7 @@
         await loadEngine();
         if(signal.aborted) return;
         message.textContent='正在计算…';
-        if(mode==='fusion'){
-          if(!window.MMIFusionPerceptual.supportsFullTransform(w,h)){
-            for(const id of ['qcb','qcv']) skipped.add(id);
-            if(Math.min(w,h)>=3) for(const id of ['fmi-dct','fmi-wavelet']) skipped.add(id);
-          }
-          if(!window.MMIFusionVisual.supportsTransform(w,h)) skipped.add('fsim');
-          if(Math.min(w,h)>=2 && !window.MMIFusionFusionAudit.supportsPhase(w,h)) skipped.add('qp');
-        }
+        markLimits(mode,w,h,skipped);
       }
       const fields=resultCards(mode).map(card=>[card.querySelector('strong'),card.dataset.metricId.toLowerCase()]);
       const renderValues=(values,partial=false)=>{
@@ -475,6 +504,7 @@
       if(cacheKey && !cached && !modelUnavailable) builtInResults.set(cacheKey,{values,bySource,skipped});
       $('#metric-retry').hidden=!modelUnavailable;
       latest={mode,example,method:methodField.hidden?'':methodSelect.value,width:w,height:h,inputs:Object.fromEntries(slots.map(key=>[key,inputName(example,key)])),values,bySource,skipped};
+      board.attach(latest);
       if(mode==='fusion')showSourceRows(latest);
       exporter.disabled=false;
       const missing=fields.filter(([,k])=>values[k]===null && !skipped.has(k)).length;
@@ -493,7 +523,7 @@
     lab.dataset.mode=mode;
     Metrics.refreshReturns();
     const single=mode==='single';
-    $('.measure-quick').hidden=single;
+
     all('[data-metric-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metricMode===mode)));
     find.value='';
     updatePickers(mode,category,subcategory);
@@ -521,12 +551,43 @@
   }));
   select.addEventListener('change',()=>{selected[mode]=example=select.value;syncMethod();writeExperiment();run();});
   methodSelect.addEventListener('change',()=>{savedMethods[example]=methodSelect.value;writeExperiment();run();});
-  all('[data-metric-file]').forEach(input=>input.addEventListener('change',()=>{
-    if(!input.files.length) return;
-    const key=input.dataset.metricFile;
-    uploads[mode][key]=input.files[0];input.value='';
+  function assignFile(key,file) {
+    if (!file)return;
+    uploads[mode][key]=file;
     selected[mode]=example='custom';select.value='custom';syncMethod();writeExperiment();run();
-  }));
+  }
+  for(const input of all('[data-metric-file]')){
+    const key=input.dataset.metricFile;
+    const card=renders[key].card;
+    input.addEventListener('change',()=>{assignFile(key,input.files[0]);input.value='';});
+    card.addEventListener('dragover',event=>{
+      if(!event.dataTransfer.types.includes('Files'))return;
+      event.preventDefault();event.dataTransfer.dropEffect='copy';card.classList.add('dragging');
+    });
+    card.addEventListener('dragleave',event=>{if(!card.contains(event.relatedTarget))card.classList.remove('dragging')});
+    card.addEventListener('drop',event=>{
+      event.preventDefault();card.classList.remove('dragging');
+      if(event.dataTransfer.files.length!==1) {
+        announce('每个位置请放一张图片。比较多张图片，请使用方法对比。');return;
+      }
+      assignFile(key,event.dataTransfer.files[0]);
+    });
+    card.querySelector('[data-enlarge]').addEventListener('click',event=>{
+      if(!renders[key].image) input.click();
+    });
+  }
+  $('#reset-inputs').addEventListener('click',()=>{
+    uploads[mode]={};
+    for(const key of keys()){
+      renders[key].source=null;
+      preview(key,null,'待选择');
+    }
+    run();
+    announce('已清空当前模式下选择的图片，原文件不变');
+  });
+  for(const type of ['dragover','drop'])window.addEventListener(type,event=>{
+    if(event.dataTransfer.types.includes('Files'))event.preventDefault();
+  });
   $('#metric-retry').addEventListener('click',run);
   const guide=document.getElementById('metric-guide');
   const guideLink=$('.measure-result-tools a');
@@ -558,7 +619,7 @@
     }
     return true;
   }
-  $('.measure-quick').addEventListener('click',event=>{
+  $('#summary-values').addEventListener('click',event=>{
     const link=event.target.closest('a[href]');
     if(link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) revealResult(link.hash);
   });
@@ -599,6 +660,11 @@
     downloadCSV([cols,...rows],['mmifusion',example,method,'source-pairs'].filter(Boolean).join('-'));
   });
 
+  function filteredIds(){
+    return resultCards(mode).filter(el=>!el.closest('[hidden]')).map(el=>el.dataset.metricId);
+  }
+  const board=createBench({builtInResults,methodChoices,methods,decodeFile,evaluateNext,downloadCSV,safe,resultValue,filteredIds});
+  document.addEventListener('metrics:saved',()=>{if(latest)board.updateSummary()});
   // Bookmarks to a formula can open without fetching the engine and sample images.
   const readingGuide=guide.contains(document.getElementById(location.hash.slice(1))) && 'IntersectionObserver' in window;
   readExperiment();
