@@ -388,3 +388,31 @@
   .sky .wrap {height:clamp(342px,83vw,420px)}
   .hero-actions {margin-top:16px}
 }
+
+/* 对应 TNO 示例的分源算例。分量和总分在程序中均保留原精度。 */
+.show-sources {display:flex;align-items:center;gap:5px;color:var(--link);font-size:14px;font-weight:550;margin-top:12px;padding:6px 0;min-height:35px}
+.show-sources:hover {text-decoration:underline;text-underline-offset:3px}
+.show-sources .ico {width:15px;height:15px}
+.show-sources[aria-expanded=true] .ico {transform:rotate(180deg)}
+.source-box {padding:10px 12px 12px;border-radius:8px;border:1px solid var(--line);background:var(--cloud);color:var(--ink);font-size:14px}
+.source-box table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.source-box td,.source-box th {font-size:14px;text-align:right;border-bottom:1px solid var(--line);font-weight:500;padding:6px 5px}
+.source-box td {font-family:var(--mono);font-size:13px}
+.source-box tr>:first-child {text-align:left}
+.source-box tr>:last-child {color:var(--link);font-weight:640}
+.source-box p {display:flex;align-items:baseline;gap:10px;margin:9px 5px 0;font-size:13px}
+.source-box p b {flex:none;color:var(--muted)}
+.source-box p span {font-family:var(--mono)}
+.source-box small {display:block;font-size:13px;color:var(--muted);margin:8px 5px 2px;line-height:1.6}
+#static-help {margin:32px auto;font-size:15px;color:var(--muted)}
+#static-help a {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ .source-box {padding:7px 8px}
+ .source-box th,.source-box td {font-size:12px;padding:5px 2px}
+ .source-box p {font-size:12px;margin:7px 2px 0;gap:6px}
+ .source-box small {margin-inline:2px;font-size:12px}
+ .show-sources {font-size:13px}
+}
+@media(max-width:360px){
+ .source-box th,.source-box td {font-size:11px;letter-spacing:-.03em}
+}

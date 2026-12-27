@@ -42,7 +42,7 @@ const Metrics = (() => {
     const p = papers[key];
     const venue = {article:'journal', inproceedings:'booktitle', incollection:'booktitle', techreport:'institution', misc:'howpublished'};
     const fields = {author:p.author, title:'{'+p.title+'}', [venue[p.type]]:p.venue,
-      year:p.year, volume:p.volume, number:p.number, pages:p.pages?.replace(/[–—]|(?<=\d)-(?=\d)/g,'--'),
+      year:p.year, volume:p.volume, number:p.number, pages:p.pages?.replace(/[–—]/g,'--').replace(/(\d)-(?=\d)/g,'$1--'),
       publisher:p.publisher, doi:p.doi, url:p.url};
     const rows = Object.entries(fields).filter(([,v])=>v).map(([k,v])=>{
       let text = String(v);
@@ -188,7 +188,12 @@ const Metrics = (() => {
     const el=row.firstElementChild;
     cards.set(m.id,row);
     el.addEventListener('toggle',()=>{
-      if (el.open && !el.querySelector('.details-body')) mount(el,m);
+      if (!el.open) return;
+      if (!el.querySelector('.details-body')) mount(el,m);
+      const summary=el.querySelector('summary');
+      // 展开靠近底部的条目时，把标题留在工具栏下方。
+      if (document.activeElement===summary && summary.getBoundingClientRect().bottom>innerHeight-138)
+        row.scrollIntoView({block:'start'});
     });
     return row;
   }
@@ -213,6 +218,34 @@ const Metrics = (() => {
       if(wide)eq.tabIndex=0;else eq.removeAttribute('tabindex');
     }
   });
+  function sourceBreakdown(m){
+    if(!m.parts)return '';
+    const show=n=>n.toFixed(4);
+    const formula=part=>{
+      const a=show(part.ir), b=show(part.vis);
+      if(m.id==='Qabf')return show(part.irWeight)+' × '+a+' + '+show(part.visWeight)+' × '+b;
+      if(m.id==='PSNR')return '10 log₁₀(255² / '+show(part.mse)+')';
+      if(m.id==='RMSE')return '√'+show(part.mse);
+      if(m.id==='VIF'||m.id==='MI')return a+' + '+b;
+      return '('+a+' + '+b+') / 2';
+    };
+    const note=m.id==='Qabf'?'权重是各源图有效区域的 Sobel 梯度幅值之和占两源总量的比例。':
+      m.id==='PSNR'||m.id==='RMSE'?'先将两路 MSE 取平均，再从该均方误差计算最终得分。':
+      m.id==='VIF'||m.id==='VIFp'?'VIF 取两路之和，VIFp 取两路均值。':'';
+    return `<button class="show-sources" aria-expanded="false" aria-controls="parts-${m.id}">两路得分如何汇总 ${symbols.down}</button>
+      <div class="source-box" id="parts-${m.id}" hidden>
+        <table aria-label="${escape(m.id)} 两路得分">
+          <thead><tr><th>示例</th><th>IR 与 F</th><th>VIS 与 F</th><th>汇总</th></tr></thead>
+          <tbody>${['entrance','tno'].map(key=>{
+            const pair=m.parts[key];
+            return `<tr><th>${key==='entrance'?'行人':'农场'}</th><td>${show(pair.ir)}</td><td>${show(pair.vis)}</td><td>${show(m[key])}</td></tr>`;
+          }).join('')}</tbody>
+        </table>
+        ${['entrance','tno'].map(key=>`<p><b>${key==='entrance'?'行人':'农场'}</b><span>${formula(m.parts[key])} ≈ ${show(m[key])}</span></p>`).join('')}
+        <small>${note}显示值保留四位小数，汇总使用未舍入的原值。</small>
+      </div>`;
+  }
+
   function updateReturn(link, m) {
     if(!isLab)return;
     const active=document.querySelector('#metric-lab').dataset.mode;
@@ -250,6 +283,7 @@ const Metrics = (() => {
           <p class="definition">${m.group==='single'?'F 为待评估图像。':'A、B 分别为红外图和可见光图，F 为融合图。'}${escape(m.description)}</p>
           <p class="caution"><b>解读${extra}</b>${escape(m.caution)}</p>
           <div class="example"><span>TNO 示例${m.unit==='指数' || m.unit==='系数'?'':' · '+escape(m.unit)}</span>${resultLink(m,'entrance')}${resultLink(m,'tno')}</div>
+          ${sourceBreakdown(m)}
         </div>
         <aside class="bibliography">
           <div class="panel-title"><h3>${symbols.paper}文献与引用</h3></div>
@@ -286,6 +320,9 @@ const Metrics = (() => {
   // 优先匹配完整简称。空格分隔一组简称，完整英文名和带上下标的写法保留为一个词。
   const exact = new Map(metricIndex.map(m=>[clean(m.id),m.id]));
   const exactNames = new Map(metricIndex.map(m=>[clean(m.name),m.id]));
+  const paperTerms=new Map(Object.entries(papers).map(([key,p])=>[
+    key,[p.title,p.author,...p.author.split(' and ').map(shortName),p.doi||''].map(clean)
+  ]));
   const aliases = new Map();
   const terms = new Map();
   for (const m of metricIndex) {
@@ -296,10 +333,7 @@ const Metrics = (() => {
       if(!aliases.has(term)) aliases.set(term,new Set());
       aliases.get(term).add(m.id);
     }
-    const details=[m.brief,m.method,...m.refs.flatMap(([,k])=>{
-      const p=papers[k];
-      return [p.title,p.author,...p.author.split(' and ').map(shortName),p.doi||''];
-    })].map(clean);
+    const details=[clean(m.brief),clean(m.method),...m.refs.flatMap(([,k])=>paperTerms.get(k))];
     terms.set(m.id,{names,topics,details});
   }
   function tokens(value) {
@@ -407,6 +441,7 @@ const Metrics = (() => {
     $id('empty').querySelector('h3').textContent=noSaved?'还没有收藏指标':'没有找到匹配的指标';
     $id('empty').querySelector('p').textContent=noSaved?'点击指标右侧的星标，即可集中查看并导出文献。':'更换关键词，或清除当前筛选。';
     $id('export').disabled=nothing;
+    $id('more-files').disabled=nothing;
     $id('export').title='导出这 '+matches.length+' 项指标的去重 BibTeX 文献';
     $id('list-status').textContent='共 '+matches.length+' 项指标';
     list.hidden=nothing;
@@ -523,6 +558,12 @@ const Metrics = (() => {
   list.addEventListener('click',event=>{
     const button = event.target.closest('button');
     if(!button)return;
+    if(button.classList.contains('show-sources')){
+      const box=$id(button.getAttribute('aria-controls'));
+      box.hidden=!box.hidden;
+      button.setAttribute('aria-expanded',String(!box.hidden));
+      return;
+    }
     const {save,cite,bib}=button.dataset;
     if(save) toggleSaved(button);
     if(cite) copyText(citation(papers[cite],false).full,'已复制参考文献');
@@ -540,6 +581,7 @@ const Metrics = (() => {
     requestAnimationFrame(()=>row.scrollIntoView({block:'start'}));
   }
   readFilters();
+  $id('static-help').hidden=true;
   window.addEventListener('popstate',readFilters);
   addEventListener('hashchange',()=>reveal(location.hash));
   document.addEventListener('click',event=>{
@@ -604,7 +646,7 @@ const Metrics = (() => {
       updateScene();
     }));
   }
-  return {refreshReturns, matcher, guideURL, setFilters, readFilters, reveal, items, escape, format, searchResults,
+  return {refreshReturns, citeKey, sourceURL, matcher, guideURL, setFilters, readFilters, reveal, items, escape, format, searchResults,
     iconName, citation, asBib, exportPapers, savedIds:()=>[...saved], visibleIds:()=>matches.map(m=>m.id)};
 
 })();

@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'">
   <meta name="theme-color" content="#fafdff">
   <meta name="description" content="检索 201 项图像质量和融合评估指标，查看公式、实现代码、参考文献及计算约定，复制 LaTeX、引用和 BibTeX。">
   <meta property="og:title" content="MMIF Metrics · 图像融合评估指标库">
@@ -10,18 +12,20 @@
   <meta property="og:image" content="https://mmifusion.github.io/Metrics/assets/observatory.webp">
   <link rel="canonical" href="https://mmifusion.github.io/Metrics/">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="preload" href="assets/fonts/skylens.woff2?v=a7bfbc5c7255" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/skylens.woff2?v=958f0575b4b7" as="font" type="font/woff2" crossorigin>
   <title>MMIF Metrics · 图像融合评估指标库</title>
   <script src="assets/appearance.js?v=9ad1e2f68c9b"></script>
-  <link rel="stylesheet" href="assets/common.css?v=1cb469057299">
-  <link rel="stylesheet" href="assets/home.css?v=562225058fe4">
-  <script defer src="assets/catalog.js?v=83b3e637b42d"></script>
+  <link rel="stylesheet" href="assets/common.css?v=ba1070cf152e">
+  <link rel="stylesheet" href="assets/home.css?v=f35536458b35">
+  <script defer src="assets/catalog.js?v=2a90549c578b"></script>
   <script defer src="assets/papers.js?v=1c231395f37b"></script>
-  <script defer src="assets/nav.js?v=1411019fa4d1"></script>
-  <script defer src="assets/home.js?v=5b2e7885016f"></script>
+  <script defer src="assets/nav.js?v=b38d0bc4ca56"></script>
+  <script defer src="assets/home.js?v=5e3ac5c54294"></script>
   <script defer src="assets/compare.js?v=798c3878c245"></script>
-  <link rel="stylesheet" href="assets/compare.css?v=fe03b8a0d012">
+  <script defer src="assets/notes.js?v=03acbf61efa1"></script>
+  <link rel="stylesheet" href="assets/compare.css?v=8cc109dbda2d">
   <link rel="stylesheet" href="assets/appearance.css?v=296c41dcf687">
+<noscript><style>.shelf-actions,.selectors,.list-end,.appearance,.hero-actions button,.mast nav button,.end button {display:none!important}</style></noscript>
 </head>
 <body class="index-page">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -90,7 +94,8 @@
       <div class="shelf-actions">
         <label class="search"><svg class="ico i-search" aria-hidden="true" viewBox="0 0 20 20"><path d="M15.2 8.6a6.6 6.6 0 1 1-13.2 0 6.6 6.6 0 1 1 13.2 0M13.3 13.3l4.6 4.6"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索指标" aria-label="搜索指标名称、缩写或用途"><kbd>/</kbd></label>
         <button id="contrast" aria-haspopup="dialog" aria-controls="comparison" title="对照指标的公式、计算方式与引用" aria-label="指标对照"><svg class="ico i-layers" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h6v14H2zM12 3h6v14h-6zM2 7h6m4 0h6"/></svg><span>指标对照</span></button>
-        <button id="export" title="导出筛选结果的 BibTeX 文献" aria-label="导出筛选结果的 BibTeX 文献"><svg class="ico i-export" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>导出文献</span></button>
+        <div class="split-export"><button id="export" title="导出筛选结果的 BibTeX 文献" aria-label="导出筛选结果的 BibTeX 文献"><svg class="ico i-export" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>导出文献</span></button>
+        <button data-dialog="resource-export" id="more-files" type="button" title="导出 BibTeX、离线手册或 Markdown 笔记" aria-label="导出资料"><span><svg class="ico i-export" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></span><svg class="ico i-down" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5"/></svg></button></div>
       </div>
     </div>
     <div class="selectors">
@@ -118,7 +123,7 @@
     <button class="flat" id="show-all">查看全部指标</button>
   </div>
   <p class="list-end"><span id="list-status"></span><a href="#catalog">返回目录 <svg class="ico i-up" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a></p>
-  <noscript>请启用 JavaScript 使用目录，也可访问 <a href="https://mmifusion.github.io/metrics.html#metric-guide">MMIFusion 主站公式库</a>。</noscript>
+  <p id="static-help">目录尚未加载时，可<a href="handbook.html">直接打开完整指标手册</a>，查阅 201 项公式与来源。</p>
 </section>
 
 </main>
@@ -152,7 +157,7 @@
 <footer class="end">
   <div class="wrap">
     <a href="https://mmifusion.github.io/" class="byline"><img src="assets/community.png" width="27" height="27" alt=""> 公众号「多模态信息融合」</a>
-    <div><a href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站</a><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a><button data-dialog="manual">使用说明</button></div>
+    <div><a href="handbook.html" target="_blank" rel="noopener">指标手册</a><a href="https://mmifusion.github.io/" target="_blank" rel="noopener">MMIFusion 主站</a><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a><button data-dialog="manual">使用说明</button></div>
   </div>
 </footer>
 <button id="top" aria-label="回到顶部" title="回到顶部" hidden><svg class="ico i-up" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></button>
@@ -174,8 +179,8 @@
     <h3>怎样区分名称相似的指标？</h3>
     <p>点击“指标对照”，选择常用组合或搜索添加至多 4 项。可以同时查看各项的输入、计算方式、解释和两组样例得分。对照表可复制为 Markdown，也可复制链接与他人分享。</p>
     <h3>如何引用？</h3>
-    <p>展开指标后可复制 LaTeX、参考文献或 BibTeX。原始方法、基础研究、评测应用和标准定义有不同标记。基础统计量可直接查阅定义。同一个缩写可能对应多种计算方式，引用时请核对窗口、灰度级和双源汇总规则。</p>
-    <p>点击“导出文献”可下载当前筛选结果中去重后的 BibTeX。只需要几项时，先收藏，再切到“已收藏”导出。</p>
+    <p>展开指标后可复制 LaTeX、参考文献或 BibTeX。原始方法、基础研究、评测应用和标准定义有不同标记。基础统计量可直接查阅定义。同一个缩写可能对应多种计算方式，引用时请核对窗口、灰度级和双源汇总规则。MI、Qabf、VIF 等 12 项在示例得分下方提供“两路得分如何汇总”，可查看分量和计算过程。</p>
+    <p>点击“导出文献”可下载当前筛选结果中去重后的 BibTeX。点击旁边的下拉箭头或手机端的下载图标，可导出离线 HTML 手册、Markdown 笔记或复制配套引用命令。只需要几项时，先收藏，再切到“已收藏”导出。</p>
     <h3>示例与计算实现</h3>
     <p>两组源图来自 Alexander Toet 的 <a href="https://doi.org/10.6084/m9.figshare.1008029.v2" target="_blank" rel="noopener">TNO Image Fusion Dataset v2</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 使用。行人场景使用主站提供的融合图，农场场景使用两张源图的逐像素均值并四舍五入。单图分数取自融合图。</p>
     <p>本页沿用主站的 <a href="assets/metrics-core.js?v=981b7510e472" target="_blank" rel="noopener">JavaScript 计算引擎</a>。页面列出核心代码和调用方式。<a href="assets/MMIFusion-LICENSE.txt" target="_blank" rel="noopener">主站代码许可</a> · <a href="assets/BRISQUE-NOTICE.txt" target="_blank" rel="noopener">BRISQUE 模型说明</a> · <a href="assets/fonts/skylens-OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>
@@ -272,6 +277,17 @@
   <p class="reader-detail"></p>
   <h3>LaTeX</h3>
   <pre class="reader-tex" tabindex="0"></pre>
+ </div>
+</dialog>
+<dialog id="resource-export" class="manual" aria-labelledby="output-heading">
+ <div class="dialog-head"><h2 id="output-heading">导出资料</h2><button type="button" data-close aria-label="关闭资料导出" autofocus><svg class="ico i-close" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5"/></svg></button></div>
+ <div class="dialog-body export-list">
+   <p id="export-scope"></p>
+   <button type="button" id="bundle-bib"><svg class="ico i-paper" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM11 2v5h5M7 10h6M7 14h5"/></svg><span><b>参考文献</b><small>去重后的完整书目，保留作者顺序和 DOI 或链接</small></span><strong>.bib</strong></button>
+   <button type="button" id="bundle-html"><svg class="books" aria-hidden="true" shape-rendering="crispEdges" viewBox="0 0 24 24"><path fill="#1e3658" d="M1 2h7v3h5V4l6-2 4 18-7 2-2-8v8H1z"/><path fill="#5b8efe" d="M3 4h3v16H3z"/><path fill="#4fd9c8" d="M8 7h4v13H8z"/><path fill="#ff9753" d="m14 6 4-1 3 14-4 1z"/><path fill="white" d="M3 6h3v2H3zm0 10h3v2H3zm5-6h4v2H8zm0 6h4v2H8zm7-7 4-1v2l-4 1z"/></svg><span><b>离线指标手册</b><small>本地打开并打印。包含公式、计算说明和文献索引</small></span><strong>.html</strong></button>
+   <button type="button" id="bundle-md"><svg class="ico i-code" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 5l-5 5 5 5M14 5l5 5-5 5M12 2 8 18"/></svg><span><b>Markdown 笔记</b><small>可编辑的 LaTeX 公式、指标解释和参考文献</small></span><strong>.md</strong></button>
+   <button type="button" id="bundle-keys"><svg class="ico i-copy" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 7h10v11H7zM4 14H2V2h10v2"/></svg><span><b>复制 LaTeX 引用命令</b><small>引用键与上方导出的 BibTeX 文件一致</small></span><strong>\cite</strong></button>
+   <p>导出内容随目录筛选变化。只需要几项时，可先收藏，再从“已收藏”导出。</p>
  </div>
 </dialog>
 </body>

@@ -49,6 +49,10 @@ for (const button of document.querySelectorAll('[data-dialog]')) {
     dialog.showModal();
     dialog.querySelector('.dialog-body').scrollTop = 0;
   });
+  dialog.addEventListener('close',()=>{
+    const toast=dialog.querySelector('#toast');
+    if (toast) {toast.hidden=true;document.body.append(toast)}
+  });
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click',event => {
     if (event.target !== dialog) return;
