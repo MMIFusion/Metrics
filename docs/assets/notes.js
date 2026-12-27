@@ -15,13 +15,13 @@
   }
   const current=()=>book(visibleIds().map(id=>items.get(id)));
   const lead='F 表示待评估图或融合图，A、B 分别表示红外与可见光输入。网页按浏览器解码后的 8 位灰度计算。比较不同实现时，请同时核对边界、窗口、单位和双源汇总方式。';
-  const quality='取值方向只说明对应的评估维度。相同的缩写可能指向不同实现，应用文献和技术文档仅用于说明实际计算方式。';
+  const quality='比较同一组输入时，↑ 和 ↓ 标出优选方向，◎ 标出参考值。↗ 和 ↘ 说明分数变化代表的图像特征，± 说明正负值的含义。';
   const method=m=>(m.group==='single'?'单图':'双源融合')+' · '+m.category+' · '+m.unit+' · '+m.direction;
   function markdown(data) {
     const lines=['# MMIF Metrics · 图像融合评估指标库','','**'+data.stats+'**','',lead,'',quality,''];
     for(const m of data.entries){
       lines.push('## '+m.id+' · '+m.name,'',m.english+'　｜　'+method(m),'',m.brief,'','$$',m.tex,'$$','',
-        m.description,'','**计算约定**　'+m.method,'','**解读**　'+m.caution,'',
+        m.description,'','**取值解读**　'+m.note,'','**计算约定**　'+m.method,'','**注意**　'+m.caution,'',
         m.refs.map(([label,key])=>label+' ['+data.index.get(key)+']').join(' · '),'',
         '[指标页](<'+endpoint+'#definition-'+m.id+'>) · [计算实现](<'+sourceURL+'#L'+m.focus+'>) · [定义依据](<'+m.source+'>)','');
     }
@@ -42,8 +42,31 @@
   .brand:before{content:"";display:inline-block;width:8px;height:10px;background:#fa814d;box-shadow:10px 0 #75cad8,20px 0 #4876d4;margin-right:30px}
   .stats{font-weight:600;color:#385d92;margin:6px 0 12px}h1{font-size:33px;letter-spacing:-.03em;margin-top:20px}
   .note{color:var(--soft);font-size:14px;margin:3px 0}
-  nav{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0}
-  nav a{font:600 13px/1.5 ui-monospace,monospace;background:#eef4ff;border:1px solid #dce5f6;padding:4px 8px;border-radius:5px}
+  nav{font-size:14px;margin:21px 0 25px}
+  .shortcuts,.sections h3,summary{display:flex;align-items:center}
+  .shortcuts{gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .shortcuts a,.directory a b{font:600 13px/1.5 ui-monospace,monospace}
+  .shortcuts a{padding:4px 8px;background:#edf4ff;border:1px solid var(--line);border-radius:5px}
+  .shortcuts a:last-child{font-family:inherit;margin-left:auto;background:transparent;border-color:transparent}
+  .sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,222px),1fr));gap:14px;align-items:start}
+  .sections section{border:1px solid var(--line);border-radius:8px;overflow:hidden;--accent:#3562be}
+  .sections .single{--accent:#168578}.sections .textures{--accent:#8555c4}
+  .sections h3,summary{padding:9px 12px;gap:8px;border-bottom:1px solid var(--line)}
+  .sections h3{font-size:15px;background:#f2f6fd}
+  .sections h3::before{content:"";width:8px;height:8px;background:var(--accent);box-shadow:0 2px var(--ink)}
+  .sections small{margin-left:auto;color:var(--soft);font:600 12px/1.4 ui-monospace,monospace}
+  summary{cursor:pointer;border:0;padding-block:8px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font:600 17px/1 ui-monospace,monospace}
+  details[open] summary::after{content:"−"}
+  details+details{border-top:1px solid var(--line)}
+  .directory{padding:0 9px 10px}
+  .directory a{display:block;padding:5px 6px;font-size:13px;color:var(--ink);line-height:1.55;overflow-wrap:anywhere}
+  .directory a b{color:var(--blue);margin-right:6px}
+  .directory a:hover,summary:hover{background:#f2f6fd}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  .reading{padding:9px 13px;margin:10px 0;border-left:3px solid #5e93de;background:#f2f7ff;font-size:15px}
+  .reading b{margin-right:8px;color:var(--blue);white-space:nowrap}
   article{border-top:1px solid var(--line);padding:23px 0;scroll-margin-top:12px;overflow-wrap:anywhere}
   article:target{border-color:var(--blue)}
   h2{font-size:22px;line-height:1.45}h2 span{display:inline-block;color:var(--blue);font:600 13px ui-monospace,monospace;margin-right:9px}
@@ -57,14 +80,61 @@
   .biblio span{font-weight:600;color:var(--blue)}
   footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;text-align:center;font-size:14px}
   @media(max-width:590px){body{padding:20px 17px;font-size:15px}h1{font-size:25px}h2{font-size:19px}.math{font-size:16px;padding-inline:12px}.stats,.tools,.line{font-size:13px}}
+  .sections summary code{font:600 12px ui-monospace,monospace;color:var(--soft)}
+  @media (max-width:590px) {
+   .shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+   .shortcuts a{padding:5px 1px;text-align:center;overflow-wrap:anywhere}
+   .shortcuts a:last-child{margin-left:0;padding-inline:0;font-size:12px}
+   .shortcuts a:last-child span{display:none}
+   .sections{grid-template-columns:1fr;gap:10px}
+   .sections h3,summary{padding:9px 12px}
+  }
+  @media screen and (prefers-color-scheme:dark) {
+   :root{color-scheme:dark;--ink:#e1ebff;--blue:#a9cbff;--soft:#b7c9e4;--line:#304665}
+   body{background:#0b1425}.rule,.stats{color:var(--soft)}
+   .sections h3,.directory a:hover,summary:hover,.shortcuts a,.math,.reading,.biblio p:target{background:#152643;border-color:var(--line)}
+   .sections section{--accent:#9bc3ff}.sections .single{--accent:#6edbca}.sections .textures{--accent:#ccb4ff}
+   .math,.biblio p,.line{border-color:var(--line)}.reading{border-color:#8fb9fa}
+  }
   @page{size:A4;margin:15mm 16mm 16mm;@bottom-center{content:counter(page);color:#456080;font-size:9pt}}
   @media print{body{margin:0 auto;max-width:none;padding:0;color:#182743;font-size:10pt;line-height:1.55}.brand{font-size:14pt}h1{font-size:17pt;margin-top:10pt}h2{font-size:13pt}.stats{margin:2pt 0;font-size:10pt}
    .note,.english,.tools,.biblio{font-size:9pt}.line{padding-bottom:6pt}header{margin-bottom:8pt}
+   .reading{padding:0;margin:3pt 0;border:0;background:none;font-size:10pt}.reading b{color:#21375b}
    nav,.back,footer,.line>a{display:none}article{break-inside:avoid;padding:9pt 0}article p{margin-top:3pt}
    .math{min-height:30pt;padding:8pt;margin:6pt 0;border:1px solid var(--line);background:none;overflow:visible;font-size:12pt}
    .tools{margin-top:6pt}.biblio h2{break-after:avoid}.biblio p{break-inside:avoid;padding:5pt 0}
    .biblio{margin-top:9pt}.biblio p:target{background:none}a{color:#23467d}
   }`;
+  // 整本与筛选导出共享索引。原生折叠项可在离线环境下使用。
+  function directory(entries) {
+    const families={GLCM:'灰度共生矩阵', GLRLM:'灰度游程', GLSZM:'连通区大小', GLDZM:'连通区边距', NGLDM:'灰度依赖', NGTDM:'邻域灰度差'};
+    const columns=[
+      {kind:'fusion',title:'双源融合',sections:new Map()},
+      {kind:'single',title:'单图 · 基础统计',sections:new Map()},
+      {kind:'textures',title:'单图 · 纹理矩阵',sections:new Map()}
+    ];
+    for (const m of entries) {
+      const family=families[m.id.split('-')[0]];
+      const {sections}=columns[m.group==='fusion'?0:family?2:1];
+      const label=family ? m.id.split('-')[0] : m.category;
+      if (!sections.has(label)) sections.set(label,[]);
+      sections.get(label).push(m);
+    }
+    const panels=columns.filter(c=>c.sections.size).map(({kind,title,sections})=>{
+      const count=[...sections.values()].reduce((n,rows)=>n+rows.length,0);
+      const categories=[...sections].map(([label,rows])=>{
+        const links=rows.map(m=>`<a href="#definition-${m.id}"><b>${m.id}</b>${escape(m.name)}</a>`).join('');
+        const heading=kind==='textures' ? `<code>${label}</code>${families[label]}` : escape(label);
+        return `<details${entries.length<=12?' open':''}><summary>${heading}<small>${rows.length}</small></summary><div class="directory">${links}</div></details>`;
+      }).join('\n');
+      return `<section class="${kind}"><h3>${title}<small>${count} 项</small></h3>${categories}</section>`;
+    });
+    const shortcuts=entries.slice(0,9).map(m=>`<a href="#definition-${m.id}" title="${escape(m.name)}">${m.id}</a>`).join('');
+    return `<nav aria-label="指标索引">
+      <div class="shortcuts">${shortcuts}<a href="#sources">参考文献<span> ↓</span></a></div>
+      <div class="sections">${panels.join('')}</div>
+    </nav>`;
+  }
   function handbook(data) {
     const title='MMIF Metrics · 图像融合评估指标库';
     const entries=data.entries.map((m,i)=>{
@@ -73,10 +143,11 @@
         <h2><span>${String(i+1).padStart(3,'0')}</span>${m.id} · ${escape(m.name)}</h2>
         <p class="english">${escape(m.english)}　｜　${escape(method(m))}</p>
         <p><b>${escape(m.brief)}</b></p>
+        <p class="reading"><b>取值解读</b>${escape(m.note)}</p>
         <div class="math">${m.math}<span>${escape(m.formula)}</span></div>
         <p>${escape(m.description)}</p>
         <p class="rule"><b>计算约定　</b>${escape(m.method)}</p>
-        <p class="note"><b>解读　</b>${escape(m.caution)}</p>
+        <p class="note"><b>注意　</b>${escape(m.caution)}</p>
         <div class="tools">${refs}
           <a href="${escape(m.source)}">定义依据 ↗</a>
           <a href="${sourceURL}#L${m.focus}">实现 L${m.focus} ↗</a>
@@ -103,7 +174,7 @@
  <p class="stats">${data.stats}</p>
  <p class="note">${lead}</p><p class="note">${quality}</p>
 </header>
-<nav aria-label="指标索引">${data.entries.map(m=>`<a href="#definition-${m.id}" title="${escape(m.name)}">${m.id}</a>`).join('')}<a href="#sources">参考文献 ↓</a></nav>
+${directory(data.entries)}
 <main>${entries}
 <section class="biblio" id="sources"><h2>参考文献与技术资料</h2>${papers}</section>
 </main>

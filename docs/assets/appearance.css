@@ -42,7 +42,6 @@
 [data-theme=night] .portal {background:#1d355c;color:#d3e7ff;border-color:#577ab3;box-shadow:0 2px var(--shade)}
 [data-theme=night] .portal:hover {background:#294878}
 [data-theme=night] :is(.portal,.end-portal) img {filter:drop-shadow(0 0 1px #bad4ff)}
-[data-theme=night] .byline img {outline-color:#c3aedc}
 [data-theme=night] :is(.github,.appearance:hover,.measure-head .appearance,.hero .appearance,#top,.skip) {
   color:var(--strong);background:#1d3051;border-color:#55719b;box-shadow:0 2px var(--shade)
 }
@@ -101,6 +100,7 @@
 [data-theme=night] .metric-name span,[data-theme=night] .definition {color:var(--subtle)}
 [data-theme=night] .metric-mode {background:#203c69;color:#aacbff}
 [data-theme=night] .metric-mode.single {background:#133f42;color:#89e6c9}
+[data-theme=night] .descriptive b {color:#c9afff}
 [data-theme=night] .higher b {color:var(--aqua)}
 [data-theme=night] .lower b {color:var(--rose)}
 [data-theme=night] :is(.proxy,.balanced,.zero) b {color:var(--warm)}
@@ -154,6 +154,7 @@
 [data-theme=night] .lab-page .measure-value {background:#122038}
 [data-theme=night] .lab-page .measure-value:target {background:#264877;outline-color:#8ab4ff}
 [data-theme=night] .measure-direction {background:#273856;color:#c8d5ee}
+[data-theme=night] .direction-descriptive {background:#302a4b;color:#ddc9ff}
 [data-theme=night] .direction-higher {background:#174348;color:#97eecf}
 [data-theme=night] .direction-lower {background:#243d64;color:#bbd8ff}
 [data-theme=night] :is(.direction-proxy,.direction-balanced,.direction-zero) {background:#4b3920;color:#ffe2a1}

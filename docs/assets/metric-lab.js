@@ -77,7 +77,7 @@
     }
   }
   for (const card of all('.measure-value')) {
-    card.querySelector('a').insertAdjacentHTML('afterbegin', Metrics.glyph(card.dataset.metricId));
+    card.querySelector('b').insertAdjacentHTML('afterbegin', Metrics.glyph(card.dataset.metricId));
     // 只以分数栏的宽度缩放数字，整张卡片仍可与邻列共享行高。
     const value=card.querySelector('strong');
     const score=document.createElement('div');

@@ -174,7 +174,7 @@ const Metrics = (() => {
         <span class="metric-name"><b>${escape(m.id)}</b><span>${escape(m.name)}</span></span>
         <span class="metric-mode ${m.group}">${m.group==='single'?'单图':'双源融合'}</span>
         <span class="dimension">${escape(m.category)}</span>
-        <span class="trend ${m.kind}" title="${escape(m.note)}"><b>${m.direction.slice(0,1)}</b>${escape(m.direction.slice(2))}</span>
+        <span class="trend ${m.kind}" title="${escape(m.note)}"><b>${m.direction[0]}</b><span>${escape(m.direction.slice(2)).replace('，','，<wbr>')}</span></span>
         <span class="expand" aria-hidden="true">${symbols.down}</span>
       </summary>
     </details>
@@ -262,7 +262,9 @@ const Metrics = (() => {
     const extra = m.siteConvention?' · 本站口径':'';
     const official = m.refs.some(([,key]) => citation(papers[key]).link.toLowerCase()===m.source.toLowerCase());
     body.innerHTML=`<div class="brief">
-        <div class="overview"><span class="eng" lang="en">${escape(m.english)}</span><p>${escape(m.brief)}</p></div>
+        <div class="overview"><span class="eng" lang="en">${escape(m.english)}</span><p>${escape(m.brief)}</p>
+          <p class="value-note"><b>取值解读</b>${escape(m.note)}</p>
+        </div>
         <div class="tools">
           <button data-compare="${m.id}" aria-haspopup="dialog" aria-controls="comparison">${symbols.layers}对照</button>
           <button data-link title="复制指标链接" aria-label="复制 ${m.id} 链接">${symbols.link}</button>
@@ -275,7 +277,7 @@ const Metrics = (() => {
           <div class="equation" aria-label="${escape(m.id)} 公式">${m.math}<span>${escape(m.formula)}</span></div>
           <div class="math-hint">↔ 左右滚动查看完整公式</div>
           <p class="definition">${m.group==='single'?'F 为待评估图像。':'A、B 分别为红外图和可见光图，F 为融合图。'}${escape(m.description)}</p>
-          <p class="caution"><b>解读${extra}</b>${escape(m.caution)}</p>
+          <p class="caution"><b>注意${extra}</b>${escape(m.caution)}</p>
           <div class="example"><span>TNO 示例${m.unit==='指数' || m.unit==='系数'?'':' · '+escape(m.unit)}</span>${resultLink(m,'entrance')}${resultLink(m,'tno')}</div>
           ${sourceBreakdown(m)}
         </div>
@@ -327,7 +329,7 @@ const Metrics = (() => {
       if(!aliases.has(term)) aliases.set(term,new Set());
       aliases.get(term).add(m.id);
     }
-    const details=[clean(m.brief),clean(m.method),...m.refs.flatMap(([,k])=>paperTerms.get(k))];
+    const details=[clean(m.brief),clean(m.method),clean(m.direction.slice(2)),...m.refs.flatMap(([,k])=>paperTerms.get(k))];
     terms.set(m.id,{names,topics,details});
   }
   function tokens(value) {

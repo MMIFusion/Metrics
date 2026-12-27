@@ -15,16 +15,16 @@
   <link rel="preload" href="assets/fonts/skylens.woff2?v=958f0575b4b7" as="font" type="font/woff2" crossorigin>
   <title>MMIF Metrics · 图像融合评估指标库</title>
   <script src="assets/appearance.js?v=9ad1e2f68c9b"></script>
-  <link rel="stylesheet" href="assets/common.css?v=e16a90de6f47">
-  <link rel="stylesheet" href="assets/home.css?v=f35536458b35">
-  <script defer src="assets/catalog.js?v=2a90549c578b"></script>
+  <link rel="stylesheet" href="assets/common.css?v=4afb32c7a54f">
+  <link rel="stylesheet" href="assets/home.css?v=1bc52d597198">
+  <script defer src="assets/catalog.js?v=507f663754c0"></script>
   <script defer src="assets/papers.js?v=1c231395f37b"></script>
   <script defer src="assets/nav.js?v=4a6a1257e2a8"></script>
-  <script defer src="assets/home.js?v=79085ae9ab3c"></script>
-  <script defer src="assets/compare.js?v=5616673a9402"></script>
-  <script defer src="assets/notes.js?v=03acbf61efa1"></script>
+  <script defer src="assets/home.js?v=a68db072d3c9"></script>
+  <script defer src="assets/compare.js?v=c570f533cb29"></script>
+  <script defer src="assets/notes.js?v=b3d09554555a"></script>
   <link rel="stylesheet" href="assets/compare.css?v=8cc109dbda2d">
-  <link rel="stylesheet" href="assets/appearance.css?v=be8ac57d988f">
+  <link rel="stylesheet" href="assets/appearance.css?v=b34d5c77540c">
 <noscript><style>.shelf-actions,.selectors,.list-end,.appearance,.hero-actions button,.mast nav button,.end button {display:none!important}</style></noscript>
 </head>
 <body class="index-page">
@@ -35,7 +35,7 @@
     <nav aria-label="项目导航">
       <a href="#catalog" aria-current="page">指标库</a>
       <a href="lab.html" data-nav="lab" aria-label="在线计算"><span>在线</span>计算</a>
-      <button type="button" data-dialog="manual">使用说明</button>
+      <a href="handbook.html" class="handbook-link" target="_blank" rel="noopener" aria-label="指标手册"><span>指标</span>手册</a>
     </nav>
     <div class="external">
       <button class="appearance" type="button" aria-label="切换夜间模式" title="切换夜间模式">
@@ -157,7 +157,7 @@
 <footer class="end">
   <div class="wrap">
     <a href="https://mmifusion.github.io/about.html#connect" class="byline" data-dialog="wechat-dialog" aria-label="关注公众号「多模态信息融合」"><img src="assets/community.png" width="27" height="27" alt=""> 公众号「多模态信息融合」</a>
-    <div><a href="handbook.html" target="_blank" rel="noopener">指标手册</a><a href="https://mmifusion.github.io/" target="_blank" rel="noopener" class="end-portal"><img src="assets/station.svg" width="20" height="19" alt="">MMIFusion 主站</a><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a><button data-dialog="manual">使用说明</button></div>
+    <div><a href="https://mmifusion.github.io/" target="_blank" rel="noopener" class="end-portal"><img src="assets/station.svg" width="20" height="19" alt="">MMIFusion 主站</a><button data-dialog="manual">使用说明</button><a href="https://github.com/MMIFusion/Metrics/issues" target="_blank" rel="noopener">问题反馈 ↗</a></div>
   </div>
 </footer>
 <button id="top" aria-label="回到顶部" title="回到顶部" hidden><svg class="ico i-up" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></button>
@@ -176,6 +176,8 @@
     <h3>怎样查找指标？</h3>
     <p>按 <kbd>/</kbd> 搜索指标名、缩写或相关写法。可输入英文名、相关作者或 DOI，也可以用空格或逗号同时查找多项，例如 <b>EN MI SSIM</b>。点击一行即可查看公式、实现和文献。点击星标收藏，收藏记录仅保存在当前浏览器。按维度筛选后，还能按具体用途细分。点击“分享清单”可复制当前指标组合的链接，仅包含指标编号，不会传出图像。</p>
     <p>常用顺序以 <a href="https://mmifusion.github.io/metrics.html#metric-lab" target="_blank" rel="noopener">MMIFusion 主站</a> 的 32 项常用指标为基础，参考 <a href="https://github.com/Zhaozixiang1228/MMIF-CDDFuse" target="_blank" rel="noopener">CDDFuse</a>、<a href="https://github.com/Linfeng-Tang/Evaluation-for-Image-Fusion" target="_blank" rel="noopener">Tang 等的评测工具</a>、<a href="https://github.com/xingchenzhang/VIFB" target="_blank" rel="noopener">VIFB</a>、<a href="https://github.com/xingchenzhang/MEFB" target="_blank" rel="noopener">MEFB</a> 和 <a href="https://github.com/xingchenzhang/MFIFB" target="_blank" rel="noopener">MFIFB</a> 的选项整理。顺序仅用于查找，不代表论文引用量或指标优劣。</p>
+    <h3>如何看懂指标数值？</h3>
+    <p>“越大越好”和“越小越好”表示在同一组输入、同一种算法下的比较方向。亮度、反差和纹理指标直接说明数值变化的含义。例如，MEAN 越大，图像平均越亮。BIAS 越接近 0，整体亮度偏差越小。展开指标可查看具体解释和适用条件。搜索“越大越好”或“越小越好”可按方向筛选。</p>
     <h3>怎样区分名称相似的指标？</h3>
     <p>点击“指标对照”，选择常用组合或搜索添加至多 4 项。可以同时查看各项的输入、计算方式、解释和两组样例得分。对照表可复制为 Markdown，也可复制链接与他人分享。</p>
     <h3>如何引用？</h3>
