@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MMIF Metrics 单图质量与双源融合评估指标手册，按项查阅公式、计算方法与引文。">
 <title>MMIF Metrics · 图像融合评估指标库 · 201 项指标手册</title>
+<meta name="theme-color" content="#fafdff">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<script src="assets/appearance.js?v=d2c02b7a83b6"></script>
 <style>
-  :root{color-scheme:light;--ink:#21375b;--blue:#255db1;--soft:#536983;--line:#d4dfec}
-  *{box-sizing:border-box}body{max-width:860px;margin:auto;padding:34px 24px 64px;color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  :root{color-scheme:light;--paper:#fbfcff;--ink:#192e50;--blue:#1f5ebe;--soft:#546984;--line:#dce5f1}
+  *{box-sizing:border-box}body{background:var(--paper);max-width:860px;margin:auto;padding:34px 24px 64px;color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
   h1,h2,h3,p{margin:0}
   a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
   .line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -56,7 +59,9 @@
   footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;text-align:center;font-size:14px}
   @media(max-width:590px){body{padding:20px 17px;font-size:15px}h1{font-size:25px}h2{font-size:19px}.math{font-size:16px;padding-inline:12px}.stats,.tools,.line{font-size:13px}}
   .sections summary code{font:600 12px ui-monospace,monospace;color:var(--soft)}
-  @media (max-width:590px) {
+  @media screen and (max-width:590px) {
+   article h2{text-wrap:balance}
+   .english{word-break:keep-all;overflow-wrap:anywhere}
    .shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
    .shortcuts a{padding:5px 1px;text-align:center;overflow-wrap:anywhere}
    .shortcuts a:last-child{margin-left:0;padding-inline:0;font-size:12px}
@@ -64,15 +69,18 @@
    .sections{grid-template-columns:1fr;gap:10px}
    .sections h3,summary{padding:9px 12px}
   }
-  @media screen and (prefers-color-scheme:dark) {
-   :root{color-scheme:dark;--ink:#e1ebff;--blue:#a9cbff;--soft:#b7c9e4;--line:#304665}
-   body{background:#0b1425}.rule,.stats{color:var(--soft)}
-   .sections h3,.directory a:hover,summary:hover,.shortcuts a,.math,.reading,.biblio p:target{background:#152643;border-color:var(--line)}
-   .sections section{--accent:#9bc3ff}.sections .single{--accent:#6edbca}.sections .textures{--accent:#ccb4ff}
-   .math,.biblio p,.line{border-color:var(--line)}.reading{border-color:#8fb9fa}
+  @media screen {
+   :root[data-theme=night]{color-scheme:dark;--paper:#0b1425;--ink:#e8effd;--blue:#9ac4ff;--soft:#adc0db;--line:#304564}
+   [data-theme=night] :is(.rule,.stats){color:var(--soft)}
+   [data-theme=night] :is(.sections h3,.directory a:hover,summary:hover,.shortcuts a:not(:last-child),.math,.reading,.biblio p:target){background:#152643}
+   [data-theme=night] .sections section{--accent:#9bc3ff}
+   [data-theme=night] .sections .single{--accent:#6edbca}
+   [data-theme=night] .sections .textures{--accent:#ccb4ff}
+   [data-theme=night] :is(.math,.biblio p,.line){border-color:var(--line)}
+   [data-theme=night] .reading{border-color:#8fb9fa}
   }
   @page{size:A4;margin:15mm 16mm 16mm;@bottom-center{content:counter(page);color:#456080;font-size:9pt}}
-  @media print{body{margin:0 auto;max-width:none;padding:0;color:#182743;font-size:10pt;line-height:1.55}.brand{font-size:14pt}h1{font-size:17pt;margin-top:10pt}h2{font-size:13pt}.stats{margin:2pt 0;font-size:10pt}
+  @media print{body{background:white;margin:0 auto;max-width:none;padding:0;color:#182743;font-size:10pt;line-height:1.55}.brand{font-size:14pt}h1{font-size:17pt;margin-top:10pt}h2{font-size:13pt}.stats{margin:2pt 0;font-size:10pt}
    .note,.english,.tools,.biblio{font-size:9pt}.line{padding-bottom:6pt}header{margin-bottom:8pt}
    .reading{padding:0;margin:3pt 0;border:0;background:none;font-size:10pt}.reading b{color:#21375b}
    nav,.back,footer,.line>a{display:none}article{break-inside:avoid;padding:9pt 0}article p{margin-top:3pt}

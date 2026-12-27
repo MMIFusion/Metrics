@@ -12,14 +12,17 @@
       toggle.setAttribute('aria-label',label);
     }
   }
-  let stored;
-  try { stored=localStorage.getItem(key); } catch {}
-  apply(stored);
+  function restore(){
+    let choice;
+    try { choice=localStorage.getItem(key); } catch {}
+    apply(choice);
+  }
+  restore();
   // 只预加载当前外观需要的风景图，计算台等打开弹窗时再读取。
   if(document.querySelector('link[rel=canonical]')?.href.endsWith('/Metrics/')){
     const hero=document.createElement('link');
     hero.rel='preload';hero.as='image';hero.fetchPriority='high';
-    hero.href='assets/'+(stored==='night'?'observatory-night':'observatory')+'.webp';
+    hero.href='assets/'+(document.documentElement.dataset.theme==='night'?'observatory-night':'observatory')+'.webp';
     document.head.append(hero);
   }
   document.addEventListener('DOMContentLoaded',()=>{
@@ -31,5 +34,7 @@
       try { localStorage.setItem(key,next); } catch {}
     });
   });
-  addEventListener('storage',event=>{if(event.key===key||event.key===null)apply(event.newValue)});
+  addEventListener('storage',event=>{if(event.key===key||event.key===null)restore()});
+  // 从浏览器的前进后退缓存恢复时，另一页可能已经换了外观。
+  addEventListener('pageshow',event=>{if(event.persisted)restore()});
 })();
