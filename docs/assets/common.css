@@ -1,5 +1,5 @@
 @font-face {
-  font-family: 'Skylens'; src:url('fonts/skylens.woff2') format('woff2');
+  font-family: 'Skylens'; src:url('fonts/skylens.woff2?v=a7bfbc5c7255') format('woff2');
   font-display:swap; font-weight:400;
 }
 @font-face {
@@ -109,4 +109,116 @@ kbd {font: 550 .9em/1 var(--mono); color:#526582; border:1px solid #d6e0ed; padd
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
+}
+
+/* 公众号与 GitHub 并列，原二维码只通过视窗裁出规整的白边。 */
+.external {gap:14px}
+.external .portal {margin-right:8px}
+.follow {gap:8px; padding:8px 13px; white-space:nowrap; height:39px; border:1.5px solid var(--ink); border-radius:7px; background:#e6fbf2; color:#193e47; box-shadow:0 2px 0 var(--ink); font-weight:600; font-size:14px}
+.pixel-chat {width:22px; height:21px; image-rendering:pixelated; flex:none}
+.follow:hover {background:#cbf6e3}
+.follow:active{transform:translateY(2px);box-shadow:none}
+.wechat-dialog {width:min(582px,calc(100% - 28px)); max-width:none; max-height:calc(100dvh - 32px); background:white; color:var(--ink); padding:0; border:2px solid var(--ink); border-radius:14px; box-shadow:0 5px var(--ink),0 22px 65px #102b5485; overscroll-behavior:contain}
+.wechat-banner {position:relative; display:flex; align-items:center; min-height:134px; padding:0 26px 14px; background:#cbe6ff url('observatory.webp') center 50%/cover no-repeat; border-bottom:1px solid #bbd3ed}
+.wechat-banner .overline {font-size:11px; margin-bottom:10px}
+.wechat-banner h2 {font:400 32px/1.1 var(--pixel); text-shadow:0 2px #f6fdff}
+.wechat-banner button {position:absolute; right:12px; top:12px; display:grid; place-items:center; background:#fff; border:1px solid var(--ink); border-radius:6px; box-shadow:0 2px var(--ink); width:32px; height:32px}
+.wechat-banner button:hover {background:#eef6ff}
+.wechat-dialog .dialog-body {max-height:none; overflow:visible; padding:0 26px 22px}
+.wechat-choices {display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #d5e0ef}
+.wechat-choices button {display:flex; align-items:center; justify-content:center; gap:8px; min-height:56px; font-size:15px; font-weight:580; color:var(--muted); position:relative}
+.wechat-choices button[aria-pressed=true], .wechat-choices button:hover {color:var(--blue)}
+.wechat-choices button[aria-pressed=true]::after {content:''; position:absolute; inset:auto 0 -1px; background:var(--blue); height:3px; border-radius:2px 2px 0 0}
+.wechat-card {display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:26px; padding:23px 4px}
+.qr-target {display:block; width:211px; max-width:100%; padding:5px; position:relative; background:#fff; outline:1px solid #dfe8f4; border-radius:4px}
+.qr-target::before {content:'';position:absolute;inset:-2px;pointer-events:none; background:linear-gradient(to right,var(--blue) 3px,transparent 3px calc(100% - 3px),var(--blue) 0),linear-gradient(to bottom,var(--blue) 3px,transparent 3px calc(100% - 3px),var(--blue) 0); mask:linear-gradient(#000 0 0) left top/16px 16px no-repeat,linear-gradient(#000 0 0) right top/16px 16px no-repeat,linear-gradient(#000 0 0) left bottom/16px 16px no-repeat,linear-gradient(#000 0 0) right bottom/16px 16px no-repeat}
+.qr-crop {display:block; position:relative; width:100%; aspect-ratio:1; overflow:hidden}
+.qr-crop img {position:absolute; display:block; max-width:none; height:auto; image-rendering:pixelated}
+#official-card .qr-crop img {width:400%; left:-16.960352423%; top:-16.960352423%}
+#contact-card .qr-crop img {width:124.242424242%; left:-12.121212121%; top:-48.484848485%}
+.wechat-text h3 {font-size:21px; font-weight:660}
+.wechat-text p {font-size:15px; line-height:1.75; color:#425b7e; margin:7px 0 19px; text-wrap:pretty}
+#wechat-id {font:700 16px var(--display); color:var(--ink); user-select:all; white-space:nowrap}
+.wechat-actions {display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+.wechat-actions>* {display:inline-flex; gap:5px; align-items:center; font-size:14px; font-weight:560; color:var(--link)}
+.wechat-actions .ico {width:16px; height:16px}
+.wechat-actions .qr-download {padding:8px 13px; background:#3269d5; color:white; border-radius:6px; border:1px solid var(--ink); box-shadow:0 2px var(--ink)}
+.wechat-actions .qr-download:hover {background:#2458bd}
+.wechat-actions>:last-child:hover {text-decoration:underline; text-underline-offset:3px}
+#wechat-help {padding:13px 15px; border:1px solid #dce7f4; color:#435e83; background:#f3f7ff; line-height:1.7; font-size:13px; border-radius:7px}
+.wechat-dialog .toast {position:absolute;bottom:14px}
+@media(max-width:905px){
+  .external {gap:10px}
+  .mast .wrap {gap:16px}
+  .mast nav {gap:22px;margin-inline:auto}
+  .follow,.github {padding-inline:10px; height:36px; font-size:14px}
+}
+@media(max-width:805px){
+  .follow {gap:5px; font-size:13px}
+  .follow .pixel-chat {width:20px}
+  .wordmark {font-size:21px}
+  .mast nav {gap:15px}
+}
+@media(max-width:740px){
+  .external {gap:9px}
+  .mast nav {margin-left:auto;margin-right:0}
+  .mast .wrap {gap:15px}
+  .github {font-size:0; padding:0; width:27px; border:0; box-shadow:none; gap:0; justify-content:center}
+  .github svg {width:22px;height:22px}
+  .follow {padding-inline:8px; height:33px}
+}
+@media(max-width:660px) {
+  .mast nav [aria-current] {display:none}
+  .mast nav [data-dialog=manual] {display:none}
+  .wordmark {font-size:20px}
+  .mast nav {gap:10px}
+}
+@media(max-width:530px) {
+  .mast .wrap {gap:10px}
+  .external {gap:9px}
+  .wordmark {font-size:19px}
+  .wordmark img {width:29px;height:24px}
+  .follow {font-size:12px; font-weight:550; height:32px}
+  .follow .pixel-chat {width:18px}
+  .mast nav>* {font-size:13px}
+  .wechat-dialog .dialog-body {padding:0 18px 17px}
+  .wechat-banner {min-height:105px; padding:0 18px 12px}
+  .wechat-banner .overline {font-size:9px; margin-bottom:7px}
+  .wechat-banner h2 {font-size:clamp(21px,6vw,27px)}
+  .wechat-banner button {width:28px; height:28px; top:7px; right:7px}
+  .wechat-choices button {gap:6px;font-size:14px;min-height:48px}
+  .wechat-choices .pixel-chat {height:19px;width:20px}
+  .wechat-card {grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:19px 0 17px;gap:12px}
+  .qr-target {width:clamp(160px,min(54vw,31dvh),220px)}
+  .wechat-text h3 {font-size:18px}
+  .wechat-text p {font-size:13px; margin:4px auto 12px; max-width:20em; text-wrap:balance}
+  .wechat-actions {gap:17px;justify-content:center}
+  .wechat-actions>* {font-size:13px}
+  #wechat-help {padding:8px 10px;font-size:12px}
+}
+@media(max-width:415px){
+  .wordmark {gap:5px;font-size:18px}
+  .external,.mast .wrap {gap:8px}
+  .follow {padding:5px 6px;gap:4px}
+}
+@media(max-width:374px) {
+  .wordmark {font-size:16px}
+  .wordmark img {width:25px}
+  .follow .pixel-chat {display:none}
+  .mast .wrap {gap:6px}
+  .external {gap:7px}
+}
+@media(max-height:580px){
+  .wechat-banner {min-height:79px;padding-bottom:6px}
+  .wechat-dialog .dialog-body {padding-bottom:10px}
+  #wechat-help {margin-bottom:5px}
+  .wechat-card {padding-block:14px}
+  .wechat-dialog .wechat-choices {min-height:44px}
+}
+@media(max-width:342px){
+  .mast .wordmark {font-size:15px; gap:4px}
+  .mast .wordmark img {width:24px;height:20px}
+  .mast .external {gap:5px}
+  .mast .github {width:24px}
+  .mast .github svg {width:20px; height:20px}
 }
