@@ -24,8 +24,7 @@ const Metrics = (() => {
     return v !== 0 && (Math.abs(v)<.0001 || Math.abs(v)>=1e7) ? v.toExponential(3) : v.toFixed(4);
   };
   const shortName = text => text.replace(/[{}]/g,'').split(', ').reverse().join(' ');
-  const sourceCommit = '5d71542303d3388814fcb7dd446556b3e8ada8cc';
-  const sourceURL = 'https://github.com/MMIFusion/MMIFusion.github.io/blob/'+sourceCommit+'/assets/metrics-core.js';
+  const sourceURL = 'https://github.com/MMIFusion/Metrics/blob/main/docs/assets/metrics-core.js';
   let selected = 'all', topic = '', matches = [], stream, scene = 'entrance';
   let saved = new Set();
   try {
@@ -106,12 +105,13 @@ const Metrics = (() => {
       m.group==='single'?'// F 为一张 8 位灰度图，按行展开为 Uint8Array。':'// A 为红外、B 为可见光、F 为融合图。三者均为同尺寸 8 位灰度 Uint8Array。',
       'function score('+input+', width, height) {',
       '  const values = measure(['+input+'], width, height);',
+      ...(m.alternate?[m.id==='Qabf'?'  // 折返版改用 measure([A, B, F], width, height, undefined, {qabf: "circular"})':'  // 平滑版改用 measure([A, B, F], width, height, undefined, {oce: "smooth"})']:[]),
       "  return values['"+m.id.toLowerCase()+"'];",
       '}'
     ];
   }
   function codeSource() {
-    if (!stream) stream = fetch('assets/metrics-core.js').then(r=>{
+    if (!stream) stream = fetch('assets/metrics-core.js?v=cf88cdd54659').then(r=>{
       if (!r.ok) throw Error('code');
       return r.text();
     }).then(s=>s.split(/\r?\n/)).catch(err=>{stream=null;throw err;});
@@ -125,7 +125,7 @@ const Metrics = (() => {
     for (const el of box.querySelectorAll('[data-code]')) el.setAttribute('aria-pressed', String(el.dataset.code===mode));
     const memo = box.querySelector('.code-help');
     memo.textContent=usage?'以本地计算引擎为依赖。width、height 分别为像素宽度与高度。':
-      (m.group==='single'?'F 为待评估图。':'A 为红外图，B 为可见光图，F 为融合图。')+' 高亮行对应关键计算，行号与主站源码一致。';
+      (m.group==='single'?'F 为待评估图。':'A 为红外图，B 为可见光图，F 为融合图。')+' 高亮行对应关键计算，行号对应本站的 metrics-core.js。';
     copy.disabled=true;
     const fragment=[];
     const code=[];
@@ -134,7 +134,7 @@ const Metrics = (() => {
       code.push(content);
     }
     if (usage) {
-      example(m).forEach((x,i)=>line(i+1,x,i===5));
+      example(m).forEach((x,i)=>line(i+1,x,x.trimStart().startsWith("return values[")));
     } else {
       try {
         const src=await codeSource();
@@ -212,6 +212,14 @@ const Metrics = (() => {
       if(wide)eq.tabIndex=0;else eq.removeAttribute('tabindex');
     }
   });
+  function alternateExample(m){
+    if(!m.alternate)return '';
+    const edge=m.id==='Qabf', label=edge?'Qabf-Circular':'OCE-Smooth';
+    const url=edge?'qabf=circular':'oce=smooth';
+    const links=['entrance','tno'].map(scene=>`<a href="lab.html?sample=${scene==='tno'?'farm':'entrance'}&amp;${url}#result-${m.id}" ${isLab?'target="_blank" rel="noopener"':''}><span>${scene==='tno'?'农场':'行人'}</span><b>${format(m.alternate[scene])}</b>${symbols.external}</a>`).join('');
+    return `<div class="example alternate"><span>${label}</span>${links}</div>`;
+  }
+
   function sourceBreakdown(m){
     if(!m.parts)return '';
     const show=n=>n.toFixed(4);
@@ -220,10 +228,11 @@ const Metrics = (() => {
       if(m.id==='Qabf')return show(part.irWeight)+' × '+a+' + '+show(part.visWeight)+' × '+b;
       if(m.id==='PSNR')return '10 log₁₀(255² / '+show(part.mse)+')';
       if(m.id==='RMSE')return '√'+show(part.mse);
-      if(m.id==='VIF'||m.id==='MI')return a+' + '+b;
+      if(['VIF','MI','SSIM'].includes(m.id))return a+' + '+b;
       return '('+a+' + '+b+') / 2';
     };
-    const note=m.id==='Qabf'?'权重是各源图有效区域的 Sobel 梯度幅值之和占两源总量的比例。':
+    const note=m.id==='Qabf'?'本表为 Tang / CDDFuse 口径，按零填充后各源的 Sobel 梯度总量加权。':
+      m.id==='SSIM'?'单尺度 SSIM 取两路之和，MS-SSIM 仍取均值。':
       m.id==='PSNR'||m.id==='RMSE'?'先将两路 MSE 取平均，再从该均方误差计算最终得分。':
       m.id==='VIF'||m.id==='VIFp'?'VIF 取两路之和，VIFp 取两路均值。':'';
     return `<button class="show-sources" aria-expanded="false" aria-controls="parts-${m.id}">两路得分如何汇总 ${symbols.down}</button>
@@ -279,6 +288,7 @@ const Metrics = (() => {
           <p class="definition">${m.group==='single'?'F 为待评估图像。':'A、B 分别为红外图和可见光图，F 为融合图。'}${escape(m.description)}</p>
           <p class="caution"><b>注意${extra}</b>${escape(m.caution)}</p>
           <div class="example"><span>TNO 示例${m.unit==='指数' || m.unit==='系数'?'':' · '+escape(m.unit)}</span>${resultLink(m,'entrance')}${resultLink(m,'tno')}</div>
+          ${alternateExample(m)}
           ${sourceBreakdown(m)}
         </div>
         <aside class="bibliography">

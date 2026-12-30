@@ -193,3 +193,8 @@
 }
 
 [data-theme=night] .metric-glyph {filter:drop-shadow(0 0 1px #9fc5ff8c)}
+
+[data-theme=night] .metric-rules {background:#132641;border-color:var(--line)}
+[data-theme=night] .rule-controls select {color:var(--ink);background:#182e4b;border-color:#4e709c}
+[data-theme=night] #metric-rule-text {color:#bfd3ec}
+[data-theme=night] #metric-advice {color:#ffda98}

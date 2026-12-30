@@ -15,7 +15,7 @@
   }
   const current=()=>book(visibleIds().map(id=>items.get(id)));
   const lead='F 表示待评估图或融合图，A、B 分别表示红外与可见光输入。网页按浏览器解码后的 8 位灰度计算。比较不同实现时，请同时核对边界、窗口、单位和双源汇总方式。';
-  const quality='比较同一组输入时，↑ 和 ↓ 标出优选方向，◎ 标出参考值。↗ 和 ↘ 说明分数变化代表的图像特征，± 说明正负值的含义。';
+  const quality='SSIM 取两路之和，Qabf 默认采用 Tang / CDDFuse 口径。比较同一组输入时，↑ 和 ↓ 标出优选方向，◎ 标出参考值。↗ 和 ↘ 说明分数变化代表的图像特征，± 说明正负值的含义。';
   const method=m=>(m.group==='single'?'单图':'双源融合')+' · '+m.category+' · '+m.unit+' · '+m.direction;
   function markdown(data) {
     const lines=['# MMIF Metrics · 图像融合评估指标库','','**'+data.stats+'**','',lead,'',quality,''];

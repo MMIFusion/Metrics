@@ -284,3 +284,26 @@ button.measure-frame:disabled{cursor:default}
 
   .measure-modes button {padding-inline:8px}
 }
+
+/* 计算口径和样例输入独立排列，手机端保留两个选择器的完整标签。 */
+.metric-rules {display:flex;gap:16px;align-items:center;margin:14px 0 8px;padding:11px 14px;border:1px solid #cbdcf3;border-radius:8px;background:#f4f8ff}
+.rule-controls {display:flex;align-items:center;gap:16px;flex:none}
+.rule-controls label {display:flex;align-items:center;gap:7px;font:650 14px var(--display);color:var(--ink)}
+.rule-controls select {font:500 14px var(--sans);border-radius:6px;border:1px solid #b7cbea;background:white;color:var(--ink);padding:7px 9px;min-height:36px;max-width:100%}
+#metric-rule-text {color:#405e86;font-size:13px;line-height:1.65;margin:0}
+#metric-advice {font-size:13px;line-height:1.7;color:#815318;padding-top:3px}
+@media(max-width:990px){
+  .metric-rules {display:block}
+  #metric-rule-text {margin-top:8px}
+}
+@media(max-width:600px){
+  .metric-rules {padding:10px}
+  .rule-controls {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:9px}
+  .rule-controls label {display:grid;gap:4px;font-size:13px;min-width:0}
+  .rule-controls select {font-size:12px;width:100%;padding:4px;min-height:38px}
+  #metric-rule-text {font-size:12px}
+}
+@media(max-width:354px){
+  .rule-controls {grid-template-columns:1fr}
+  .rule-controls label {grid-template-columns:46px 1fr}
+}

@@ -119,14 +119,17 @@
 #pixel-caption span:last-child {font-family:var(--mono);font-size:13px;color:var(--second)}
 .region-head b {display:inline-block;min-width:28px;text-align:right}
 @media(max-width:740px) {
- .measure-footnote {flex-wrap:nowrap;gap:9px}
- .measure-footnote #inspect-open {font-size:13px;min-height:40px}
+ .measure-footnote {gap:3px 9px}
+ .measure-footnote .measure-hint {min-width:0}
+ .measure-footnote #inspect-open {margin-left:auto;font-size:13px;min-height:40px}
  #pixel-caption {display:grid;gap:4px;text-align:left}
  #pixel-caption span:last-child {font-size:12px}
  #inspector .inspect-info {flex-wrap:wrap;row-gap:8px}
 }
+@media(max-width:480px) {
+ .measure-footnote .measure-hint {flex-basis:100%}
+}
 @media(max-width:380px) {
- .measure-footnote {flex-wrap:wrap}
  #inspector .inspect-info {gap:6px}
  #inspect-run {font-size:12px}
  #pixel-caption span:last-child {font-size:11px}

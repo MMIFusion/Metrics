@@ -1,6 +1,6 @@
 'use strict';
 // 原图只存在于本地计算台。对比表按顺序读取额外图片，每次只计算一张，保留得分与列名。
-function createBench({builtInResults, methodChoices, methods, decodeFile, evaluateNext, downloadCSV, safe, resultValue, filteredIds}) {
+function createBench({builtInResults, methodChoices, methods, decodeFile, evaluateNext, downloadCSV, safe, resultValue, filteredIds, cacheId, metricLabel, metricName}) {
   const {items,escape,glyph,matcher}=Metrics;
   const modal=$id('bench');
   const btn=$id('bench-open'), fileInput=$id('bench-files'), table=$id('bench-table');
@@ -63,23 +63,23 @@ function createBench({builtInResults, methodChoices, methods, decodeFile, evalua
     snapshots.innerHTML=summary.map(id=>{
       const m=items.get(id), score=ready?read(base,id):null;
       const dest=mode==='fusion'&&extra.includes(id)?'fused-'+id:id;
-      return `<a class="summary-chip" href="#result-${dest}" title="${escape(m.name)} · ${escape(m.direction)}${score?' · '+score.csv:''}">
+      return `<a class="summary-chip" href="#result-${dest}" title="${escape(metricName(id))} · ${escape(m.direction)}${score?' · '+score.csv:''}">
         <div>${glyph(m.id)}
-        <b>${escape(id)}</b></div>
+        <b>${escape(metricLabel(id))}</b></div>
         <strong>${score?score.text:'—'}</strong>
-        <span>${escape(m.name.replace(/（.*?）/g,''))}</span>
+        <span>${escape(metricName(id).replace(/（.*?）/g,''))}</span>
       </a>`;
     }).join('');
   }
   function attach(latest) {
     base=latest;
     const standardName=base.example==='custom'?base.inputs.fused:(base.method?methods[base.method]:base.inputs.fused);
-    reports=[{name:standardName,filename:base.inputs.fused,values:base.values,skipped:base.skipped}];
-    // 同一 TNO 场景的预计算结果与主站一致；不拿其他场景的分数当对照。
+    reports=[{name:standardName,filename:base.inputs.fused,values:base.values,skipped:base.skipped,degenerate:base.degenerate}];
+    // 只对比相同 TNO 场景和同一计算口径下的预计算结果。
     if(mode==='fusion'&&['farm','entrance'].includes(base.example)){
       for(const method of methodChoices(base.example)) {
         if(base.method===method)continue;
-        const candidate=builtInResults.get('fusion/'+base.example+'/'+method);
+        const candidate=builtInResults.get(cacheId('fusion',base.example,method));
         if(candidate)reports.push({...candidate,name:methods[method],filename:base.inputs.ir+' · '+methods[method]});
       }
     }
@@ -99,7 +99,7 @@ function createBench({builtInResults, methodChoices, methods, decodeFile, evalua
   function rawRows(ids,columns) {
     const inputs=mode==='fusion'?['IR','VIS']:[];
     return [
-      ['method',...inputs,'F','width','height',...ids],
+      ['method',...inputs,'F','width','height',...ids.map(metricLabel)],
       ...columns.map((r,i)=>[column(r,i),...inputs.map(k=>safe(base.inputs[k.toLowerCase()])),
         safe(r.filename),base.width,base.height,...ids.map(id=>read(r,id).csv)])
     ];
@@ -108,7 +108,7 @@ function createBench({builtInResults, methodChoices, methods, decodeFile, evalua
   $id('summary-copy').onclick=()=>{
     if(!base)return;
     const numbers=summary.map(id=>read(base,id).csv);
-    copyText(summary.join('\t')+'\n'+numbers.join('\t'),'已复制 '+summary.length+' 项原始得分，可粘贴到表格');
+    copyText(summary.map(metricLabel).join('\t')+'\n'+numbers.join('\t'),'已复制 '+summary.length+' 项原始得分，可粘贴到表格');
   };
   $id('summary-csv').onclick=()=>base && downloadCSV(rawRows(summary,reports.slice(0,1)),'MMIF-Metrics-selected');
   function number(v) {
@@ -134,7 +134,9 @@ function createBench({builtInResults, methodChoices, methods, decodeFile, evalua
     const label=!compared?'添加同一场景的其他图像，就可以并排查看得分。':view.value==='delta'
       ? '首列为原始得分。其余列显示该列减去首列，无法相减的值标为“—”。'
       : '浅绿色标出 ↑ 的最大值或 ↓ 的最小值，按未舍入的有限值比较。其余指标不标色。';
-    $id('bench-legend').textContent=label;
+    const notice=mode==='fusion'?' SSIM 两路求和。QP、FMI-EDGE 和 CE 仅作参考。':'';
+    const skipped=reports.filter(r=>r.degenerate).length;
+    $id('bench-legend').textContent=label+notice+(skipped?' '+skipped+' 张常量或单点图不参与最优值比较。':'');
   }
   const panel=table.parentElement;
   const pager=$id('bench-pager');
@@ -182,19 +184,21 @@ function createBench({builtInResults, methodChoices, methods, decodeFile, evalua
     table.innerHTML=`<thead><tr><th scope="col">评估指标</th>${header}</tr></thead><tbody>${current.map(id=>{
       const m=items.get(id);
       const values=reports.map(r=>read(r,id));
-      const valid=values.filter(q=>q.finite).map(q=>q.value);
-      const highlight=view.value==='raw' && valid.length>=2 && ['higher','lower'].includes(m.kind);
+      const eligible=(v,i)=>v.finite&&!reports[i].degenerate;
+      const valid=values.filter(eligible).map(q=>q.value);
+      const ranked=['higher','lower'].includes(m.kind);
+      const highlight=view.value==='raw' && valid.length>=2 && ranked;
       const min=Math.min(...valid),max=Math.max(...valid);
       const best=m.kind==='higher'?max:min;
       const cells=reports.map((r,i)=>{
         const v=values[i];
-        const winner=highlight&&v.finite&&min!==max&&best===v.value;
+        const winner=highlight&&eligible(v,i)&&min!==max&&best===v.value;
         const delta=view.value==='delta'&&i>0&&v.finite&&values[0].finite;
         const title='原值 '+v.csv+(delta?' · 差值 '+(v.value-values[0].value):'');
         return `<td class="${winner?'optimum':''}" title="${escape(title)}" data-value="${escape(v.csv)}">${display(r,id,i)}</td>`;
       }).join('');
-      return `<tr><th scope="row"><a href="#definition-${id}" title="${escape(m.note)}">${id} <span>${['higher','lower'].includes(m.kind)?m.direction[0]:''}</span></a>
-          <small>${escape(m.name)}</small></th>${cells}</tr>`;
+      return `<tr><th scope="row"><a href="#definition-${id}" title="${escape(m.note)}">${metricLabel(id)} <span>${ranked?m.direction[0]:''}</span></a>
+          <small>${escape(metricName(id))}</small></th>${cells}</tr>`;
     }).join('')}</tbody>`;
     frame.scrollLeft=keepScroll?left:0; frame.scrollTop=keepScroll?top:0; syncPager();
   }
@@ -205,7 +209,7 @@ function createBench({builtInResults, methodChoices, methods, decodeFile, evalua
     const delta=view.value==='delta';
     const labels=current.map(id=>{
       const m=items.get(id),sym=['higher','lower'].includes(m.kind)?m.direction[0]:'';
-      return latex?texEscape(id)+(sym?' $\\'+(sym==='↑'?'uparrow':'downarrow')+'$':''):id;
+      return latex?texEscape(metricLabel(id))+(sym?' $\\'+(sym==='↑'?'uparrow':'downarrow')+'$':''):metricLabel(id);
     });
     const rows=[['Method',...labels],...reports.map((r,i)=>{
       const name=text(r.name)||'方法 '+(i+1);

@@ -7,9 +7,9 @@
   const choices=[
     ['视觉信息保真度','VIF VIFp VIFF','VIF 与 VIFp 使用相同的两路分量，前者求和，后者取平均。VIFF 按尺度与局部增益选源，不能靠乘除 2 换算。'],
     ['互信息与归一化','MI NMI QMI','MI 用 bit 表示两路互信息之和。NMI 的分母是联合熵，QMI 则用两幅图各自熵的和进行归一化。'],
-    ['结构相似性','SSIM MS-SSIM MEF-SSIM','SSIM 使用单尺度窗口，MS-SSIM 合并五个尺度。MEF-SSIM 由多曝光输入构造局部参考，主要面向曝光融合。'],
+    ['结构相似性','SSIM MS-SSIM MEF-SSIM','SSIM 将两路单尺度结果相加，MS-SSIM 将两路五尺度结果取均值。MEF-SSIM 由多曝光输入构造局部参考，主要面向曝光融合。'],
     ['单图常用四项','EN SD SF AG','EN 和 SD 由灰度分布决定，SF 和 AG 还与像素排列有关。只看单图分数，不能判定两路源信息保留得是否充分。'],
-    ['边缘与伪影','Qabf LABF NABF Q-DELTA','Qabf 关注边缘的保留，LABF 与 NABF 分别考察损失和新增伪影。各项采用的梯度参数不同，不能直接相加当作完整性得分。'],
+    ['边缘与伪影','Qabf LABF NABF Q-DELTA','Qabf 默认采用 Tang / CDDFuse 口径，反映边缘的保留，LABF 与 NABF 分别考察损失和新增伪影。各项采用的梯度参数不同，不能直接相加当作完整性得分。'],
     ['像素误差','MSE RMSE PSNR MAE','本页先平均两路 MSE，再取平方根或折算成分贝。MAE 直接使用绝对误差，对极端值的反应与 MSE 不同。'],
     ['相关性','CC SCD CCC','CC 比较灰度线性关系，SCD 考察差分所反映的互补信息，CCC 还计入均值和幅度偏差。'],
     ['特征互信息','FMI-PIXEL FMI-EDGE FMI-DCT FMI-WAVELET','局部互信息的估计方式相近，变化的是输入特征。复现实验时应同时对齐特征类型、窗口和边界。'],

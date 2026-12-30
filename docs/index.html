@@ -16,15 +16,15 @@
   <title>MMIF Metrics · 图像融合评估指标库</title>
   <script src="assets/appearance.js?v=d2c02b7a83b6"></script>
   <link rel="stylesheet" href="assets/common.css?v=4afb32c7a54f">
-  <link rel="stylesheet" href="assets/home.css?v=1bc52d597198">
-  <script defer src="assets/catalog.js?v=507f663754c0"></script>
+  <link rel="stylesheet" href="assets/home.css?v=9850718d07ee">
+  <script defer src="assets/catalog.js?v=120829fafa33"></script>
   <script defer src="assets/papers.js?v=1c231395f37b"></script>
   <script defer src="assets/nav.js?v=4a6a1257e2a8"></script>
-  <script defer src="assets/home.js?v=a68db072d3c9"></script>
-  <script defer src="assets/compare.js?v=c570f533cb29"></script>
-  <script defer src="assets/notes.js?v=6a4694c3c30f"></script>
+  <script defer src="assets/home.js?v=01c313c33d10"></script>
+  <script defer src="assets/compare.js?v=905d87ffbb7c"></script>
+  <script defer src="assets/notes.js?v=b84e9dd07469"></script>
   <link rel="stylesheet" href="assets/compare.css?v=8cc109dbda2d">
-  <link rel="stylesheet" href="assets/appearance.css?v=b34d5c77540c">
+  <link rel="stylesheet" href="assets/appearance.css?v=95719bddbe91">
 <noscript><style>.shelf-actions,.selectors,.list-end,.appearance,.hero-actions button,.mast nav button,.end button {display:none!important}</style></noscript>
 </head>
 <body class="index-page">
@@ -176,6 +176,9 @@
     <h3>怎样查找指标？</h3>
     <p>按 <kbd>/</kbd> 搜索指标名、缩写或相关写法。可输入英文名、相关作者或 DOI，也可以用空格或逗号同时查找多项，例如 <b>EN MI SSIM</b>。点击一行即可查看公式、实现和文献。点击星标收藏，收藏记录仅保存在当前浏览器。按维度筛选后，还能按具体用途细分。点击“分享清单”可复制当前指标组合的链接，仅包含指标编号，不会传出图像。</p>
     <p>常用顺序以 <a href="https://mmifusion.github.io/metrics.html#metric-lab" target="_blank" rel="noopener">MMIFusion 主站</a> 的 32 项常用指标为基础，参考 <a href="https://github.com/Zhaozixiang1228/MMIF-CDDFuse" target="_blank" rel="noopener">CDDFuse</a>、<a href="https://github.com/Linfeng-Tang/Evaluation-for-Image-Fusion" target="_blank" rel="noopener">Tang 等的评测工具</a>、<a href="https://github.com/xingchenzhang/VIFB" target="_blank" rel="noopener">VIFB</a>、<a href="https://github.com/xingchenzhang/MEFB" target="_blank" rel="noopener">MEFB</a> 和 <a href="https://github.com/xingchenzhang/MFIFB" target="_blank" rel="noopener">MFIFB</a> 的选项整理。顺序仅用于查找，不代表论文引用量或指标优劣。</p>
+    <h3>如何选择计算口径？</h3>
+    <p>SSIM 为两路单尺度得分之和，MS-SSIM 为两路均值。Qabf 默认复现 Tang / CDDFuse 的边缘计算，Qabf-Circular 保留旧版折返算法。原始 OCE 可能为 +∞，OCE-Smooth 先平滑直方图。计算页可切换 Qabf 和 OCE，导出列名区分变体。对比方法时请使用同一口径。</p>
+    <p>QP、FMI-EDGE 和 CE 的分数可能受平坦窗口或缺失灰度影响，仅展示结果，不标记最优。常量图和只有一个像素偏离背景的图像不参与最优值比较。无有效信号、退化或窗口不足时可能显示“无定义”，CSV 记作 NA。</p>
     <h3>如何看懂指标数值？</h3>
     <p>“越大越好”和“越小越好”表示在同一组输入、同一种算法下的比较方向。亮度、反差和纹理指标直接说明数值变化的含义。例如，MEAN 越大，图像平均越亮。BIAS 越接近 0，整体亮度偏差越小。展开指标可查看具体解释和适用条件。搜索“越大越好”或“越小越好”可按方向筛选。</p>
     <h3>怎样区分名称相似的指标？</h3>
@@ -185,7 +188,7 @@
     <p>点击“导出文献”可下载当前筛选结果中去重后的 BibTeX。点击旁边的下拉箭头或手机端的下载图标，可导出离线 HTML 手册、Markdown 笔记或复制配套引用命令。只需要几项时，先收藏，再切到“已收藏”导出。</p>
     <h3>示例与计算实现</h3>
     <p>两组源图来自 Alexander Toet 的 <a href="https://doi.org/10.6084/m9.figshare.1008029.v2" target="_blank" rel="noopener">TNO Image Fusion Dataset v2</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 使用。行人场景使用主站提供的融合图，农场场景使用两张源图的逐像素均值并四舍五入。单图分数取自融合图。</p>
-    <p>本页沿用主站的 <a href="assets/metrics-core.js?v=981b7510e472" target="_blank" rel="noopener">JavaScript 计算引擎</a>。页面列出核心代码和调用方式。<a href="assets/MMIFusion-LICENSE.txt" target="_blank" rel="noopener">主站代码许可</a> · <a href="assets/BRISQUE-NOTICE.txt" target="_blank" rel="noopener">BRISQUE 模型说明</a> · <a href="assets/fonts/skylens-OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>
+    <p>本站的计算口径及源码见 <a href="assets/metrics-core.js?v=cf88cdd54659" target="_blank" rel="noopener">JavaScript 计算引擎</a>。页面列出核心代码和调用方式。<a href="assets/MMIFusion-LICENSE.txt" target="_blank" rel="noopener">主站代码许可</a> · <a href="assets/BRISQUE-NOTICE.txt" target="_blank" rel="noopener">BRISQUE 模型说明</a> · <a href="assets/fonts/skylens-OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>
   </div>
 </dialog>
 <dialog id="wechat-dialog" class="wechat-dialog" aria-labelledby="wechat-title" aria-describedby="wechat-help">

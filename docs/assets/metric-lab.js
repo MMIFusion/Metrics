@@ -42,22 +42,53 @@
   const category=$('#metric-category'), subcategory=$('#metric-subcategory'), find=$('#metric-find');
   const fusedStats=$('.measure-fused-stats');
   const pairs=$('#metric-source-pairs'),pairExport=$('#metric-pair-export');
+  const edgeMode=$('#qabf-mode'), oceMode=$('#oce-mode'), ruleBox=$('#metric-rules');
+  const options=()=>({qabf:edgeMode.value,oce:oceMode.value});
+  // 计算、对比、选区和 CSV 共用同一套标签，避免把不同算法放到同名列中。
+  function metricLabel(id){
+    if(id==='Qabf' && edgeMode.value==='circular')return 'Qabf-Circular';
+    if(id==='OCE' && oceMode.value==='smooth')return 'OCE-Smooth';
+    return id;
+  }
+  function metricName(id){
+    if(id==='Qabf' && edgeMode.value==='circular')return '边缘保留度（折返版）';
+    if(id==='OCE' && oceMode.value==='smooth')return '直方图相对熵（平滑版）';
+    return Metrics.items.get(id).name;
+  }
+  function syncRules(){
+    ruleBox.hidden=mode==='single';
+    if(ruleBox.hidden)return;
+    const circular=edgeMode.value==='circular', smooth=oceMode.value==='smooth';
+    $('#metric-rule-text').textContent='SSIM 为两路之和（11×11 高斯窗）。'+
+      (circular?'Qabf-Circular 只取完整窗口，方向按模 π 折返。':'Qabf 采用 Tang / CDDFuse 的零填充与直接角差。')+
+      (smooth?'OCE-Smooth 在每个灰度级加 0.5 个计数。':'原始 OCE 遇到缺失灰度可为 +∞。');
+    for(const id of ['Qabf','OCE']){
+      const card=$('#result-'+id), link=card.querySelector('a');
+      link.querySelector('b').lastChild.textContent=metricLabel(id);
+      link.lastChild.textContent=' '+metricName(id);
+      const alternate=id==='OCE'?smooth:circular;
+      const note=alternate ? (id==='OCE'?'每个灰度级加 0.5 个计数再归一化，值越小，灰度分布越接近。':
+        '只在完整的 3×3 窗口上计算，方向差按模 π 折返。请与同版结果比较。') : Metrics.items.get(id).note;
+      card.querySelector('.measure-direction').title=note;
+    }
+  }
   const pairRows=[
     ['MI','求和'],['NMI','均值'],['VIF','求和'],['VIFp','均值'],
-    ['Qabf','按源图梯度加权'],['SSIM','均值'],['MS-SSIM','均值'],['CC','均值'],
+    ['Qabf','源梯度加权（Tang/CDDFuse）'],['SSIM','求和'],['MS-SSIM','均值'],['CC','均值'],
     ['MAE','均值'],['MSE','均值'],['RMSE','汇总 MSE 开方'],['PSNR','汇总 MSE 换算为 dB']
   ];
   function sourceRows({bySource,values}){
     return pairRows.map(([id,rule])=>{
       const key=id.toLowerCase(),parts=bySource[key==='vifp'?'vif':key];
+      if(id==='Qabf' && edgeMode.value==='circular')rule='源梯度加权（角度折返）';
       return {id,rule,scores:[...parts,values[key]]};
     });
   }
   function showSourceRows(result){
     const rows=sourceRows(result).map(({id,rule,scores})=>{
       const row=document.createElement('tr'),label=document.createElement('th'),link=document.createElement('a');
-      label.scope='row';link.href='#definition-'+id;link.textContent=id;
-      link.setAttribute('aria-label',id+'，查看计算说明');
+      label.scope='row';link.href='#definition-'+id;link.textContent=metricLabel(id);
+      link.setAttribute('aria-label',metricLabel(id)+'，查看计算说明');
       label.append(link);row.append(label);
       scores.forEach((value,i)=>{
         const cell=row.insertCell();
@@ -169,6 +200,8 @@
     setParam(url,'mode',mode==='single'?mode:'');
     setParam(url,'sample',example==='farm'?'':example);
     setParam(url,'method',!methodField.hidden && methodSelect.value!==methodChoices(example)[0] ? methodSelect.value : '');
+    setParam(url,'qabf',mode==='fusion' && edgeMode.value==='circular'?'circular':'');
+    setParam(url,'oce',mode==='fusion' && oceMode.value==='smooth'?'smooth':'');
     setParam(url,'resultCategory',category.value);
     setParam(url,'resultTopic',subcategory.value);
     setParam(url,'resultQuery',find.value.trim());
@@ -187,8 +220,11 @@
     const sample=allowed ? name : 'farm';
     const choices=methodChoices(sample);
     const method=choices.includes(params.get('method')) ? params.get('method') : choices[0];
-    const changed=mode!==nextMode || example!==sample ||
+    const edge=params.get('qabf')==='circular'?'circular':'paper';
+    const oce=params.get('oce')==='smooth'?'smooth':'strict';
+    const changed=mode!==nextMode || example!==sample || edgeMode.value!==edge || oceMode.value!==oce ||
       (nextMode==='fusion' && sample!=='custom' && methodSelect.value!==method);
+    edgeMode.value=edge;oceMode.value=oce;
     mode=nextMode;selected[mode]=sample;
     if(mode==='fusion' && sample!=='custom') savedMethods[sample]=method;
     return changed;
@@ -248,6 +284,9 @@
     return engineRequest;
   }
   const builtInResults=new Map();
+  function cacheId(group,sample,method,edge=edgeMode.value,oce=oceMode.value){
+    return group==='single'?'single/'+sample+'/':[group,sample,method,edge,oce].join('/');
+  }
   const sampleData=JSON.parse($('#metric-sample-scores')?.textContent || '{}');
   for(const [exampleName,{prefix}] of Object.entries(realSamples)){
     const single=sampleData.samples?.[prefix+'/single'], fusion=sampleData.samples?.[prefix+'/fusion'];
@@ -263,12 +302,20 @@
       const scores=original ? {...fusion,en:single.en,sd:single.sd,sf:single.sf,ag:single.ag} : sampleData.samples[sampleKey];
       // Only the original F can reuse single-image fixtures. A different
       // method has its own four statistics, checked against its own pixels.
-      if(parts && scores && ['fmi-dct','fmi-wavelet','qcb','qcv','fsim','qp','en','sd','sf','ag'].every(key=>Number.isFinite(scores[key])))
-        builtInResults.set('fusion/'+exampleName+'/'+method,{values:asScores(scores),bySource:asScores(parts)});
+      const alt=sampleData.variants?.[sampleKey];
+      if(!parts || !alt || !scores)continue;
+      // 不同口径只替换对应指标及其分路值，缓存键包含两个选择。
+      for(const edge of ['paper','circular'])for(const oce of ['strict','smooth']){
+        const values=asScores(scores), bySource=asScores(parts);
+        if(edge==='circular'){values.qabf=alt.circular;bySource.qabf=alt.parts}
+        if(oce==='smooth')values.oce=alt.smooth;
+        builtInResults.set(cacheId('fusion',exampleName,method,edge,oce),{values,bySource});
+      }
     }
   }
   function clearResults() {
     latest=null;
+    $('#metric-advice').hidden=true;
     board.reset(mode);
     inspector.reset();
     $('#reset-inputs').hidden=example!=='custom';
@@ -384,7 +431,7 @@
     const combine=fusionOperator(method);
     return grayFrame(w,h,(_x,_y,i)=>combine(planes[0][i],planes[1][i]));
   }
-  async function calculate(images,width,height,signal,onPartial,bySource) {
+  async function calculate(images,width,height,signal,onPartial,bySource,state={}) {
     const readPlanes=()=>images.map(image=>{
       const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
       return window.FusionMetrics.readGray(canvas,image);
@@ -402,6 +449,7 @@
           payload={planes,width,height,progress:true};transfer=planes.map(plane=>plane.buffer);
         }
         payload.reportFusedStats=images.length===3;
+        payload.options=options();
         worker=new Worker(workerURL);
         return await new Promise((resolve,reject)=>{
           const abort=()=>reject(Error('已切换图像'));
@@ -412,6 +460,7 @@
             signal.removeEventListener('abort',abort);
             if(data.error){evaluationFailed=true;reject(Error(data.error));return;}
             if(data.bySource) Object.assign(bySource,data.bySource);
+            state.degenerate=data.degenerate;
             resolve(data.values);
           };
           worker.onerror=e=>{e.preventDefault();signal.removeEventListener('abort',abort);reject(Error('后台计算不可用'));};
@@ -420,7 +469,8 @@
       }catch(error){if(signal.aborted || evaluationFailed) throw error;}
       finally{worker?.terminate();bitmaps.forEach(b=>b.close());}
     }
-    const planes=readPlanes(), basic=window.FusionMetrics.measureBase(planes,width,height,bySource);
+    const planes=readPlanes(), basic=window.FusionMetrics.measureBase(planes,width,height,bySource,options());
+    state.degenerate=!window.FusionMetrics.hasSignal(planes[planes.length-1]);
     if(planes.length===3) Object.assign(basic,window.FusionMetrics.fusedStatistics(planes[2],width,height));
     onPartial(basic);
     await new Promise(resolve=>setTimeout(resolve,0));
@@ -446,8 +496,9 @@
     if(signal.aborted)throw Error('已停止');
     const skipped=new Set();
     markLimits(active.mode,width,height,skipped);
-    const values=await calculate(sources,width,height,signal,()=>{},{});
-    return {values,skipped};
+    const state={};
+    const values=await calculate(sources,width,height,signal,()=>{},{},state);
+    return {values,skipped,degenerate:state.degenerate};
   }
   async function run() {
     deferredLab?.disconnect();deferredLab=null;
@@ -480,7 +531,7 @@
       const limit=mode==='single'?16000000:4000000;
       if(w*h>limit) throw Error('当前模式每张最多 '+(limit/10000)+' 万像素，请裁剪后重新选择。');
       info.textContent=(example==='custom' ? slots.map(k=>files[k].name).join(' / ') : inputName(example,'fused'))+' · '+w+' × '+h+' px';
-      const cacheKey=example==='custom' ? null : [mode,example,methodField.hidden?'':methodSelect.value].join('/');
+      const cacheKey=example==='custom' ? null : cacheId(mode,example,methodField.hidden?'':methodSelect.value);
       const cached=builtInResults.get(cacheKey),skipped=new Set(cached?.skipped);
       if(!cached){
         await loadEngine();
@@ -500,20 +551,32 @@
         }
       };
       // Built-in pixels are deterministic. Revisiting a sample can reuse its scores.
-      const bySource=cached?.bySource ?? {};
+      const bySource=cached?.bySource ?? {}, state=cached || {};
       const values=cached?.values ?? await calculate(inputs,w,h,signal,partial=>{
         if(signal.aborted) return;
         renderValues(partial,true);
         const count=Object.keys(partial).length;
         const detail=fields.length-count===1 ? (mode==='fusion' ? '正在计算相位一致性（QP）' : '正在评估自然图像质量（BRISQUE）') : '正在计算其余指标';
         message.textContent='已计算 '+count+' / '+fields.length+' 项，'+detail+'…';
-      },bySource);
+      },bySource,state);
       if(signal.aborted) return;
       renderValues(values);
       const modelUnavailable=values.brisque==='model-unavailable';
-      if(cacheKey && !cached && !modelUnavailable) builtInResults.set(cacheKey,{values,bySource,skipped});
+      const degenerate=Boolean(state.degenerate);
+      if(cacheKey && !cached && !modelUnavailable) builtInResults.set(cacheKey,{values,bySource,skipped,degenerate});
       $('#metric-retry').hidden=!modelUnavailable;
-      latest={mode,example,method:methodField.hidden?'':methodSelect.value,width:w,height:h,inputs:Object.fromEntries(slots.map(key=>[key,inputName(example,key)])),values,bySource,skipped};
+      latest={mode,example,method:methodField.hidden?'':methodSelect.value,width:w,height:h,inputs:Object.fromEntries(slots.map(key=>[key,inputName(example,key)])),values,bySource,skipped,degenerate};
+      const warnings=[];
+      if(degenerate)warnings.push('图像为常量或仅一个像素偏离背景，不参与方法最优值比较。');
+      if(mode==='fusion'){
+        if(values.oce===Infinity) warnings.push('OCE 为 +∞，融合图缺少源图中出现的灰度。可选择 OCE-Smooth 单独比较。');
+        if(values.ce<0)warnings.push('CE 跳过未共有灰度，负值不表示更好。');
+        if(values.qp===null && !skipped.has('qp') && Math.min(w,h)>=2)warnings.push('QP 缺少有效相位特征。');
+        if(values['fmi-edge']===null && Math.min(w,h)>=3)warnings.push('FMI-EDGE 缺少有效边缘。');
+        if(values.viff===null && Math.min(w,h)>=41)warnings.push('VIFF 需要两幅源图都具有灰度变化。');
+      }
+      const advice=$('#metric-advice');
+      advice.textContent=warnings.join(' ');advice.hidden=!warnings.length;
       board.attach(latest);
       inspector.attach(latest,inputs);
       if(mode==='fusion')showSourceRows(latest);
@@ -532,6 +595,7 @@
   }
   function refreshMode(startCalculation=true) {
     lab.dataset.mode=mode;
+    syncRules();
     Metrics.refreshReturns();
     const single=mode==='single';
 
@@ -560,6 +624,9 @@
     if(mode===button.dataset.metricMode) return;
     mode=button.dataset.metricMode;refreshMode();writeExperiment();
   }));
+  for(const selector of [edgeMode,oceMode])selector.addEventListener('change',()=>{
+    syncRules();writeExperiment();run();
+  });
   select.addEventListener('change',()=>{selected[mode]=example=select.value;syncMethod();writeExperiment();run();});
   methodSelect.addEventListener('change',()=>{savedMethods[example]=methodSelect.value;writeExperiment();run();});
   function assignFile(key,file) {
@@ -658,7 +725,7 @@
     if(!latest) return;
     const {values,skipped,width,height,inputs,mode,example,method}=latest;
     const ids=resultCards(mode).sort((a,b)=>a.dataset.exportIndex-b.dataset.exportIndex).map(el=>el.dataset.metricId);
-    const cols=['mode','IR','VIS','F','width','height',...ids];
+    const cols=['mode','IR','VIS','F','width','height',...ids.map(metricLabel)];
     const row=[mode,safe(inputs.ir||''),safe(inputs.vis||''),safe(inputs.fused),width,height,...ids.map(id=>resultValue(values[id.toLowerCase()],skipped.has(id.toLowerCase())).csv)];
     downloadCSV([cols,row],['mmifusion',mode,...(method?[example,method]:[]),'metrics'].join('-'));
   });
@@ -666,7 +733,7 @@
     if(latest?.mode!=='fusion')return;
     const {inputs,width,height,example,method}=latest;
     const cols=['metric','IR_F','VIS_F','combined','aggregation','IR','VIS','F','width','height'];
-    const rows=sourceRows(latest).map(({id,rule,scores})=>[id,...scores.map(v=>resultValue(v).csv),rule,
+    const rows=sourceRows(latest).map(({id,rule,scores})=>[metricLabel(id),...scores.map(v=>resultValue(v).csv),rule,
       safe(inputs.ir),safe(inputs.vis),safe(inputs.fused),width,height]);
     downloadCSV([cols,...rows],['mmifusion',example,method,'source-pairs'].filter(Boolean).join('-'));
   });
@@ -682,8 +749,8 @@
     const values=await calculate(frames,size,size,signal,onPartial,{});
     return {values,skipped};
   }
-  const inspector=createInspector({evaluateArea,downloadCSV,safe,resultValue});
-  const board=createBench({builtInResults,methodChoices,methods,decodeFile,evaluateNext,downloadCSV,safe,resultValue,filteredIds});
+  const inspector=createInspector({evaluateArea,downloadCSV,safe,resultValue,metricLabel,metricName});
+  const board=createBench({builtInResults,methodChoices,methods,decodeFile,evaluateNext,downloadCSV,safe,resultValue,filteredIds,cacheId,metricLabel,metricName});
   document.addEventListener('metrics:saved',()=>{if(latest)board.updateSummary()});
   // Bookmarks to a formula can open without fetching the engine and sample images.
   const readingGuide=guide.contains(document.getElementById(location.hash.slice(1))) && 'IntersectionObserver' in window;

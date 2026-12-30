@@ -422,3 +422,6 @@
 @media(max-width:360px){
  .source-box th,.source-box td {font-size:11px;letter-spacing:-.03em}
 }
+
+.example.alternate {margin-top:9px}
+.example.alternate>span {font-family:var(--display);font-weight:650;color:var(--link)}

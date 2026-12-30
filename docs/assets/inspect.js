@@ -1,5 +1,5 @@
 'use strict';
-function createInspector({evaluateArea,downloadCSV,safe,resultValue}) {
+function createInspector({evaluateArea,downloadCSV,safe,resultValue,metricLabel,metricName}) {
   const modal=$id('inspector'), opener=$id('inspect-open'), boxes=$id('regions');
   const side=$id('region-size'), xField=$id('region-x'), yField=$id('region-y');
   const status=$id('inspect-message'), report=$id('local-report'), run=$id('inspect-run');
@@ -174,8 +174,8 @@ function createInspector({evaluateArea,downloadCSV,safe,resultValue}) {
     const test=matcher(query.value), filtered=ids.filter(test);
     const body=$id('local-table').querySelector('tbody');
     body.innerHTML=filtered.map(id=>{
-      const m=Metrics.items.get(id),full=read(base,id),patch=read(local,id);
-      return `<tr><th scope="row"><a href="#definition-${id}">${id}</a> <small>${escape(m.name)}</small></th><td title="${full.csv}">${full.text}</td><td title="${patch.csv}">${patch.text}</td></tr>`;
+      const full=read(base,id),patch=read(local,id);
+      return `<tr><th scope="row"><a href="#definition-${id}">${metricLabel(id)}</a> <small>${escape(metricName(id))}</small></th><td title="${full.csv}">${full.text}</td><td title="${patch.csv}">${patch.text}</td></tr>`;
     }).join('')||'<tr><td colspan="3">当前范围没有符合条件的指标。</td></tr>';
     $id('local-table').scrollTop=0;
     $id('region-export').disabled=!filtered.length;
@@ -209,7 +209,7 @@ function createInspector({evaluateArea,downloadCSV,safe,resultValue}) {
   $id('region-export').onclick=()=>{
     if(!base||!local)return;
     const active=ids.filter(matcher(query.value));
-    const cols=['area','mode','IR','VIS','F','image_width','image_height','x','y','width','height',...active];
+    const cols=['area','mode','IR','VIS','F','image_width','image_height','x','y','width','height',...active.map(metricLabel)];
     const row=(label,area,r)=>[label,base.mode,safe(base.inputs.ir||''),safe(base.inputs.vis||''),safe(base.inputs.fused),
       base.width,base.height,...area,...active.map(id=>read(r,id).csv)];
     downloadCSV([cols,row('full',[0,0,base.width,base.height],base),row('region',shapes(),local)],'MMIF-region-'+x+'-'+y+'-'+size);
